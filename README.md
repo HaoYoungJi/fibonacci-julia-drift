@@ -4,7 +4,7 @@
 
 Research manuscript · Revision 3 · 104 pages
 
-[Read the paper](fibonacci_drift.pdf) · [LaTeX source](fibonacci_drift.tex) · [Full verification package](fibonacci-drift-v3-verification.zip) · [All numerical tables](results.json) · [Lean source](Crossing.lean) · [中文审阅说明](REVIEW.zh.md)
+[Read the paper](fibonacci_drift.pdf) · [LaTeX source](fibonacci_drift.tex) · [Verification code](verification/) · [Reproduction guide](REPRODUCING.md) · [Archive](fibonacci-drift-v3-verification.zip) · [All numerical tables](results.json) · [Lean source](Crossing.lean) · [中文审阅说明](REVIEW.zh.md)
 
 This repository studies the area of the Julia set of the real Fibonacci polynomial $P_\ell(z)=z^\ell+c_{\mathrm{Fib}}(\ell)$ for even critical degree $\ell\ge 4$. The manuscript is a research draft. The numerical verifiers check the stated finite inequalities. The analytic reductions remain subject to mathematical review.
 
@@ -59,19 +59,42 @@ The following estimates come from 600 orbits per degree, with two batches of 300
 
 [Orbit statistics](orbit-results.csv) · [All 18 tables, earlier runs and tail statistics](results.json)
 
-The verification archive also contains the original per-orbit histograms for 336 million recorded returns, an earlier 40-million-return experiment at degree 32, finite polynomial itineraries, interpolation diagnostics, discarded coarse trials and the original proof inputs. Tables A.1–A.12 are on pages 99–103.
+The [per-orbit histograms](verification/samples/) cover 336 million recorded returns. The [earlier experiments](verification/earlier/) include a separate 40-million-return run at degree 32, finite polynomial itineraries, interpolation diagnostics and exploratory fits. Tables A.1–A.12 appear on pages 99–103.
+
+## Verification code
+
+All source files, input tables and reference logs needed for the checks are available in this repository. The [original ZIP](fibonacci-drift-v3-verification.zip) remains available as a standalone snapshot with the split LaTeX source.
+
+| Calculation | Source and inputs | Recorded output |
+|---|---|---|
+| Tables, histograms and rounding | [results.py](results.py) · [data](data/) | [Table checks](logs/results.log) |
+| Limiting inverse branches | [Real comparison](verification/limit/) · [Coefficient bounds](verification/certificate/coeff_check.py) | [Inverse checks](logs/inverse.log) |
+| Large degrees, Sections 16–21 | [Interval verifier](verification/certificate/run_review.py) · [Matrix](verification/certificate/second_matrix.py) · [Scalar bounds](verification/bridge.py) | [Quadratic form](logs/functional.log) |
+| Degree 32 | [Original test](verification/finite32/) · [Tighter bounds](verification/ab32/run.py) | [Excursions](logs/ab32.log) |
+| Degrees 64 and 128 | [Driver](verification/high/run.py) · [Row checks](verification/high/code/) · [64](verification/high/64/) · [128](verification/high/128/) | [Full grid checks](logs/high160.log) |
+| Landing depths and partial quartic audit | [Depth bounds](verification/depth/check_depth.py) · [Scope](verification/depth/README.md) | [Depths](logs/depth.log) · [Quartic audit](logs/quartic.log) |
+| Orbit experiments | [C++ iteration](verification/samples/walk.cpp) · [Tail statistics](verification/samples/tails.py) | [Trajectory statistics](logs/experiments.log) |
 
 ## Reproduction
 
-Download and extract [the verification archive](fibonacci-drift-v3-verification.zip). Open `NUMERICS.html` locally for a page-by-page index. Use Python 3 with `python-flint==0.6.0` and assertions enabled. From the extracted directory containing `rerun.sh`, run
+Start with a clean clone. The reference environment used Python 3.9.6 and python-flint 0.6.0. Keep Python assertions enabled. These commands use a POSIX shell.
 
 ```sh
-python3 -B results.py
+git clone https://github.com/HaoYoungJi/fibonacci-julia-drift.git
+cd fibonacci-julia-drift
+python3 -m venv .venv
+. .venv/bin/activate
+python3 -m pip install -r requirements.txt
 sh rerun.sh --quick
+```
+
+The quick run checks input hashes, integer arithmetic, selected scalar inequalities, recorded trajectories and the published tables. To rebuild the interval matrix and evaluate the fixed-degree grids, use the full [replay script](rerun.sh). It writes logs to a new directory.
+
+```sh
 WORKERS=8 sh rerun.sh
 ```
 
-The first command compares the printed tables with the records. The second also checks file integrity, integer arithmetic and selected numerical data. The last regenerates the interval matrix and checks all three fixed-degree grids. It writes new logs to a separate directory. The archive README gives commands for individual tests and optional orbit experiments. Use [SHA256SUMS](SHA256SUMS) to verify the repository downloads.
+To inspect the results without repeating the full computations, run `python3 -B results.py` or open [NUMERICS.html](NUMERICS.html) locally. The [reproduction guide](REPRODUCING.md) lists individual commands, optional simulation dependencies and the scope of each check. [SHA256SUMS](SHA256SUMS) covers the distributed files. The [reference logs](logs/) are retained for comparison.
 
 ## Lean scope
 
