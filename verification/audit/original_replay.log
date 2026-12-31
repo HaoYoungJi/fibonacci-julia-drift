@@ -1,0 +1,118 @@
+Source tree without release manifest. Skipping integrity check.
+Python 3.9.6 python-flint 0.6.0
+Checking real_boxes
+adaptive rational subdivision, arb precision 156
+tested 56027 excluded 2088 retained 25926
+hulls of retained intervals
+rho [4.21905495476 +/- 6.70e-13] [4.24857205516 +/- 4.34e-12]
+m [0.0255011787310 +/- 2.49e-15] [0.0299340820863 +/- 3.43e-14]
+|E q*-.7| [-0.00226979981752 +/- 4.60e-15] [0.0133033796045 +/- 4.75e-14]
+E(q*-.7)^2 [-0.00492393423852 +/- 2.61e-15] [0.0278426702083 +/- 1.66e-14]
+E(xi-.0277)^2 [4.13435603792e-6 +/- 1.54e-18] [0.000575661353229 +/- 4.62e-16]
+All retained boxes satisfy all the stated initial bounds.
+Checking coeff_check
+prec 256 grid radius .255 upper points 27 coefficients 68 preconditioner rank 19
+round 1 rho, c2, c3 [0.0382327 +/- 3.84e-8] [9.19942 +/- 4.10e-6] [39.6534 +/- 3.71e-5]
+round 2 rho, c2, c3 [0.0151468 +/- 3.21e-8] [3.35649 +/- 1.89e-6] [15.2240 +/- 7.33e-6]
+round 3 rho, c2, c3 [0.00457059 +/- 4.89e-9] [0.992475 +/- 4.12e-7] [4.57372 +/- 2.31e-6]
+round 4 rho, c2, c3 [0.000453346 +/- 3.16e-10] [0.0975851 +/- 2.38e-8] [0.452003 +/- 4.58e-7]
+round 5 rho, c2, c3 [4.50389e-6 +/- 3.53e-12] [0.000968577 +/- 4.80e-10] [0.00449505 +/- 4.81e-9]
+round 6 rho, c2, c3 [4.87478e-10 +/- 4.13e-16] [1.07592e-7 +/- 4.19e-13] [4.76278e-7 +/- 2.11e-15]
+round 7 rho, c2, c3 [4.39126e-11 +/- 2.86e-17] [1.21652e-8 +/- 3.57e-14] [3.30775e-8 +/- 4.55e-14]
+round 8 rho, c2, c3 [4.39126e-11 +/- 3.44e-17] [1.21652e-8 +/- 3.69e-14] [3.30774e-8 +/- 4.88e-14]
+round 9 rho, c2, c3 [4.39126e-11 +/- 3.44e-17] [1.21652e-8 +/- 3.69e-14] [3.30774e-8 +/- 4.88e-14]
+round 10 rho, c2, c3 [4.39126e-11 +/- 3.44e-17] [1.21652e-8 +/- 3.69e-14] [3.30774e-8 +/- 4.88e-14]
+final bounds on rho and c2 ... c18
+rho [4.39125656762e-11 +/- 7.78e-24] ratio to target radius [0.8782513 +/- 1.36e-8]
+c2 [1.21651631573e-8 +/- 1.30e-20] ratio to target radius [0.5792935 +/- 1.64e-8]
+c3 [3.30774487935e-8 +/- 1.52e-20] ratio to target radius [0.8269362 +/- 1.99e-8]
+c4 [9.52269430902e-8 +/- 4.42e-20] ratio to target radius [0.1587116 +/- 2.82e-8]
+c5 [2.16703890552e-6 +/- 1.92e-18] ratio to target radius [0.5417597 +/- 2.64e-8]
+c6 [3.94453620325e-6 +/- 2.59e-18] ratio to target radius [0.4930670 +/- 2.55e-8]
+c7 [4.29154415626e-5 +/- 1.87e-17] ratio to target radius [0.3301188 +/- 1.88e-8]
+c8 [0.000250648808341 +/- 9.86e-17] ratio to target radius [0.5012976 +/- 1.67e-8]
+c9 [0.000544307108901 +/- 4.64e-16] ratio to target radius [0.7775816 +/- 1.59e-8]
+c10 [0.00249762014795 +/- 1.45e-15] ratio to target radius [0.2775133 +/- 4.98e-8]
+c11 [0.0124939611097 +/- 3.48e-14] ratio to target radius [0.3123490 +/- 2.78e-8]
+c12 [0.0424371129903 +/- 1.85e-14] ratio to target radius [0.5304639 +/- 1.24e-8]
+c13 [0.0831771495019 +/- 2.79e-14] ratio to target radius [0.4158857 +/- 4.76e-8]
+c14 [0.263139421028 +/- 4.69e-13] ratio to target radius [0.1461886 +/- 3.28e-8]
+c15 [2.21346567730 +/- 2.15e-12] ratio to target radius [0.2459406 +/- 3.09e-8]
+c16 [9.29731418547 +/- 3.27e-12] ratio to target radius [0.4427292 +/- 4.70e-8]
+c17 [20.8915418782 +/- 8.06e-12] ratio to target radius [0.4541640 +/- 4.62e-8]
+c18 [51.1981166055 +/- 3.75e-11] ratio to target radius [0.05224298 +/- 3.88e-9]
+PASS. All coefficient enclosures hold.
+Checking boundaries
+value check m, B, L, k [0.02761440620 +/- 6.21e-12] [0.26380720310 +/- 3.11e-12] [0.16704911554 +/- 1.83e-12] [11.9725267239 +/- 9.20e-11]
+real thresholds, directions and cut constants checked
+Laurent calculation c, C_2, C_4 [0.262666270 +/- 3.11e-10] [-0.37801545 +/- 3.12e-9] [-0.12855043 +/- 7.03e-9]
+first cut 31
+axis 11
+left 979
+right 300
+little 4
+top 5
+parabola 4181
+Checking rectangles
+polygon 0 retained rectangles 2088
+polygon 1 retained rectangles 2910
+polygon S retained rectangles 131
+Checking second_matrix
+value check m, B, L, k [0.02761440620 +/- 6.21e-12] [0.26380720310 +/- 3.11e-12] [0.16704911554 +/- 1.83e-12] [11.9725267239 +/- 9.20e-11]
+Fejer panels 174 order 58 analytic quadrature error [8.3239985e-9 +/- 3.37e-17]
+G nodes 111012 max |t| [0.721802760 +/- 3.36e-10] entry 00 [12.9505864 +/- 5.64e-8] truncation [8.4730294e-5 +/- 4.91e-13]
+PF tests, total, shifts 36 25092 9
+F nodes 25092 max |t| [0.721227841 +/- 4.70e-10] entry 00 [0.24 +/- 4.97e-3] truncation [1.2997458e-5 +/- 4.73e-13]
+paired j=0 moment [-2.9512 +/- 4.57e-5] Q 4096 tail width at most [3.05064e-5 +/- 4.54e-12]
+T00 [-4.1862 +/- 5.63e-5] T11 [-2.299263 +/- 5.39e-7]
+higher order tail error [1.01674233e-6 +/- 3.92e-15]
+G sum of radii [1.248808821e-6 +/- 1.36e-17]
+F sum of radii [0.006920864301 +/- 2.86e-13]
+T sum of radii [3.525148082e-5 +/- 4.72e-15]
+H sum of radii [0.006611321434 +/- 1.24e-13]
+centralization error [0.006611321442 +/- 1.01e-13]
+positive leading minors 61 first, last bit lengths 101 5704
+analytic errors [9.70862040e-5 +/- 3.84e-14] [1.016742334e-6 +/- 8.53e-17]
+lower bound [8.1532905756 +/- 1.18e-11]
+PASS. Quadratic form estimate certifies > 8.15 for the stated finite functional.
+Checking integer_test
+Exact positive definiteness checked in reverse order on all 61 coordinates.
+Reference and regenerated integer matrices match byte for byte.
+PASS. Finite certificate checked. Analytic steps require separate review.
+Completed limit in 28.3 seconds
+Python 3.9.6 (default, Apr 17 2026, 18:15:52) 
+[Clang 21.0.0 (clang-2100.1.1.101)] python-flint 0.6.0
+circle 0.56 passed
+circle 0.505 passed
+sector passed
+finite inverse and columns through 320 passed, error below [1.601956e-5 +/- 3.51e-12]
+analytic tails passed
+disk 0.65 polynomial errors 9.84890021842169e-16 1.3970828266482876e-13
+disk 0.68 polynomial errors 9.258093035172405e-14 1.405213981072581e-11
+disk 0.7 polynomial errors 1.8554655371048248e-12 2.7455011098708385e-10
+parameters [3.57902215471186371696890427 +/- 4.05e-27] [0.782007763092403359559698486 +/- 2.54e-28]
+MAP PASS
+Cell precision 160
+500 511590 (0.975481204646845, (-54, 75, 0, 0))
+1000 1023304 (0.975481204646845, (-54, 75, 0, 0))
+1500 1535164 (0.9754968329933217, (-117, 75, 0, 0))
+2000 2047055 (0.9754968329933217, (-117, 75, 0, 0))
+2500 2558983 (0.9755220523969453, (-124, 57, 0, 0))
+3000 3070956 (0.9755220523969453, (-124, 57, 0, 0))
+3500 3582915 (0.9755220523969453, (-124, 57, 0, 0))
+4000 4094856 (0.9755220523969453, (-124, 57, 0, 0))
+4500 4606833 (0.9755220523969453, (-124, 57, 0, 0))
+5000 5118814 (0.9755220523969453, (-124, 57, 0, 0))
+5500 5630804 (0.9755251354565835, (-124, 54, 0, 0))
+6000 6142794 (0.9755315665014387, (-137, 65, 0, 0))
+6500 6654790 (0.975555397548344, (-137, 52, 0, 0))
+7000 7166789 (0.9755642037916846, (-142, 52, 0, 0))
+7500 7678786 (0.975576009484129, (-142, 46, 0, 0))
+8000 8190784 (0.975576009484129, (-142, 46, 0, 0))
+8500 8702784 (0.9755790938715394, (-141, 41, 0, 0))
+9000 9214784 (0.9758144311018904, (-151, 39, 0, 0))
+9500 9726784 (0.9765345641507975, (-160, 32, 0, 0))
+FULL PASS 9826 10060608 (0.9768392889189914, (-164, 28, 0, 0))
+Both proof stages passed.
+Completed 32 in 57.5 seconds
+Both numerical checks passed. The analytical arguments require separate review.
