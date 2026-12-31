@@ -1,0 +1,40 @@
+{
+  "status": "PASS_EXACT_LAND_STAGES_1_TO_3",
+  "stages": [
+    {
+      "stage": 1,
+      "retained_cells": 2888818,
+      "upper_half_area": "360967/2097152"
+    },
+    {
+      "stage": 2,
+      "retained_cells": 1747238,
+      "upper_half_area": "1746263/16777216",
+      "excluded_cells": 1141580,
+      "removed_upper_half_area": "1141473/16777216"
+    },
+    {
+      "stage": 3,
+      "retained_cells": 1316413,
+      "upper_half_area": "1315579/16777216",
+      "excluded_cells": 430825,
+      "removed_upper_half_area": "107671/4194304"
+    }
+  ],
+  "koebe_intersection_exact": true,
+  "nested_direct_partitions_exact": true,
+  "duplicate_exclusions": 0,
+  "input_sha256": {
+    "headroom_work/land/combined_L13.json": "dbcb8250b4a2416dafdabfab671f456687edbf8b60030e68365057142cb2b8eb",
+    "headroom_work/direct_land/final_L13_certificate.json": "cdfc320b65e4425af00ac25c6c42fdd4c47f7acdbb18b836fe9e5a1861bcdf96",
+    "threshold_work/land/full_L13_vw9_certificate.json": "e52243bd38e2268f2597e7d7724606d3848899cee54b39336948d56475c7fba7",
+    "headroom_work/land/combined_L13_retained.bin": "02e18ebfbd07d38d797dc851235b724617e5a2f8eae0d9291dd6004b8a1a8172",
+    "headroom_work/direct_land/final_L13_retained.bin": "928720ec6761ea5a6e3fc18d467bdac06d94f88c1e26e081f1002fbaa114dd0d",
+    "threshold_work/land/full_L13_vw9_retained.bin": "8956b932080f7c7307a70eeba69c8dfe7c4da4ac4dfe8bae1ab94e5a21ba5c77",
+    "headroom_work/land/harvest_oldgeometry_L13_retained.bin": "81af75dd3f0deb7322651d2bc7d99999ec695c0b35b8f00e3261d394205204c8",
+    "headroom_work/land/geometry10_L13_leaves.bin": "8c212fe4001955c209b60db48b50340d8546ed6e2f937e0999e8023d5cf08ae8",
+    "headroom_work/direct_land/final_L13_excluded.bin": "09f512858ffbe26ed5af743dfeed557155c6ea4902d0f228ec08d1dc31f9913f",
+    "threshold_work/land/full_L13_vw9_leaves.bin": "3f74424bf2533a8b5ae6cf4e7a1fd1b7a700e99b3dcfff55e9d579f349a9794f"
+  },
+  "scope": "Exact dyadic masks and diagonal weights only. Does not rerun the historical Koebe or direct orbit certificates. Stages 4 and 5 are checked by the separate production geometry replay."
+}

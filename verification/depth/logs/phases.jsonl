@@ -1,0 +1,22 @@
+{"time_utc": "2026-12-30T09:09:42.105434+00:00", "status": 0, "seconds": 2.06, "job": "integrity0", "cmd": ["python3", "verify_release.py"], "cwd": "."}
+{"time_utc": "2026-12-30T09:09:43.987238+00:00", "status": 0, "seconds": 1.88, "job": "integrity1", "cmd": ["python3", "run.py", "check"], "cwd": "production/quartic_fibonacci_numerics"}
+{"time_utc": "2026-12-30T09:09:44.063865+00:00", "status": 0, "seconds": 0.08, "job": "integrity2", "cmd": ["python3", "run.py", "check"], "cwd": "numerical_update"}
+{"time_utc": "2026-12-30T09:09:45.819491+00:00", "status": 0, "seconds": 1.76, "job": "ikernel2", "cmd": ["python3", "independent_kernel.py"], "cwd": "."}
+{"time_utc": "2026-12-30T09:09:46.216286+00:00", "status": 0, "seconds": 0.4, "job": "ikernel3", "cmd": ["clang++", "-arch", "x86_64", "-O2", "-std=c++17", "-frounding-math", "-ffp-contract=off", "independent_kernel.cpp", "-o", "independent_kernel"], "cwd": "."}
+{"time_utc": "2026-12-30T09:10:09.879971+00:00", "status": 0, "seconds": 0.07, "job": "local0", "cmd": ["python3", "newton_candidate_demo.py"], "cwd": "numerical_update"}
+{"time_utc": "2026-12-30T09:10:11.053091+00:00", "status": 0, "seconds": 1.17, "job": "local1", "cmd": ["python3", "independent_local.py"], "cwd": "."}
+{"time_utc": "2026-12-30T09:10:13.909120+00:00", "status": 0, "seconds": 2.86, "job": "local2", "cmd": ["python3", "run.py", "identification"], "cwd": "numerical_update"}
+{"time_utc": "2026-12-30T09:10:14.411454+00:00", "status": 0, "seconds": 0.5, "job": "local3", "cmd": ["python3", "independent_checks.py", "geometry"], "cwd": "."}
+{"time_utc": "2026-12-30T09:10:39.541973+00:00", "status": 0, "seconds": 25.13, "job": "geometry0", "cmd": ["python3", "replay_legacy_geometry.py"], "cwd": "."}
+{"time_utc": "2026-12-30T09:10:52.004265+00:00", "status": 0, "seconds": 12.46, "job": "geometry1", "cmd": ["python3", "survivor_work/verify_inner.py", "coverage_upgrade_work/geometry/inner_L7_K10.json"], "cwd": "production/quartic_fibonacci_numerics/frozen/rigorous_l4"}
+{"time_utc": "2026-12-30T09:11:52.020502+00:00", "status": 0, "seconds": 125.8, "job": "ikernel4", "cmd": ["arch", "-x86_64", "./independent_kernel", "independent_kernel_inputs.bin", "independent_kernel_rows.txt"], "cwd": "."}
+{"time_utc": "2026-12-30T09:11:52.042037+00:00", "status": 0, "seconds": 0.02, "job": "ikernel5", "cmd": ["python3", "verify_kernel.py"], "cwd": "."}
+{"time_utc": "2026-12-30T09:11:52.929021+00:00", "status": 0, "seconds": 0.89, "job": "accounting0", "cmd": ["python3", "recount_land_stages_local.py"], "cwd": "."}
+{"time_utc": "2026-12-30T09:12:02.387157+00:00", "status": 0, "seconds": 9.46, "job": "accounting1", "cmd": ["python3", "recount_loss_union_local.py"], "cwd": "."}
+{"time_utc": "2026-12-30T09:12:07.478404+00:00", "status": 0, "seconds": 5.09, "job": "accounting2", "cmd": ["python3", "recount_loss_kernel_weights_local.py"], "cwd": "."}
+{"time_utc": "2026-12-30T09:12:26.612600+00:00", "status": 0, "seconds": 19.13, "job": "accounting3", "cmd": ["python3", "run.py", "geometry"], "cwd": "production/quartic_fibonacci_numerics"}
+{"time_utc": "2026-12-30T09:12:26.633729+00:00", "status": 0, "seconds": 0.02, "job": "accounting4", "cmd": ["python3", "independent_checks.py", "arithmetic"], "cwd": "."}
+{"time_utc": "2026-12-30T09:12:27.046755+00:00", "status": 0, "seconds": 0.41, "job": "accounting5", "cmd": ["python3", "run.py", "area-contract"], "cwd": "numerical_update"}
+{"time_utc": "2026-12-30T09:13:35.111792+00:00", "status": 0, "seconds": 163.11, "job": "geometry2", "cmd": ["python3", "threshold_work/physical_geometry/verify_geometry.py", "--include-baseline"], "cwd": "production/quartic_fibonacci_numerics/frozen/rigorous_l4"}
+{"time_utc": "2026-12-30T09:19:25.869305+00:00", "status": 0, "seconds": 350.76, "job": "geometry3", "cmd": ["python3", "replay_outer_geometry.py"], "cwd": "."}
+{"time_utc": "2026-12-30T09:19:25.932417+00:00", "status": 0, "seconds": 0.06, "job": "geometry4", "cmd": ["python3", "source_outer_work/scripts/verify_slit_endpoints.py", "--local-certificate", "map_work/certificates/local_radii_corrected.json", "--certificate", "source_outer_work/certificates/slit_endpoints.json"], "cwd": "production/quartic_fibonacci_numerics/frozen/rigorous_l4"}
