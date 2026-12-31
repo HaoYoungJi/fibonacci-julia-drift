@@ -1,0 +1,10 @@
+Shared coefficient inputs and degree 64/128 verification files agree.
+Boundary margins, d = [0.920150582 +/- 9.48e-10] p(-31.99) = [19.014626 +/- 4.05e-7]
+Limit constant lower bound [1.86681469282041352 +/- 3.08e-18]
+Finite-degree drift upper bound in units M_ell/c_ell [-1.83681469282041352 +/- 3.08e-18]
+Degree 32 rounded bounds and depths verified
+Degree 64 rounded bounds and depths verified
+Degree 128 rounded bounds and depths verified
+PASS. Scalar checks only.
+Revised exponents checked with strict inequalities.
+PASS. Exponent arithmetic and first 256 telescoping partial sums.

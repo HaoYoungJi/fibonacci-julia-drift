@@ -1,0 +1,7 @@
+A.4–A.7  3000 orbit histograms, 336000000 returns, quarter totals and CSV verified
+Table A.8 and subsection A.5  depth obstructions, quartic inputs and rate [0.0037258936279620 +/- 4.09e-17]
+3–6, A.1, A.2 and A.9  row counts, extrema, scalars and excursion bounds verified
+1–2, A.3  error budget, functional, exponent comparisons and sign margins verified
+A.10–A.12  earlier degree-32 runs, interpolation and finite itineraries verified
+Saved data agree.
+PASS. Table and record checks only. Analytic statements require separate review.

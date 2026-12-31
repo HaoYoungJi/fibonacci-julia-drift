@@ -1,0 +1,11 @@
+initial derivative bounds OK
+blocks 1876
+small ok
+normalization ok
+log I variation [1.517154111378063132091301093135778273091923730419982714 +/- 3.28e-55] contraction majorant [0.631660000000000000000000000000000000000000000000000000 +/- 1.54e-55]
+Independent shape enclosures [0.055 +/- 9.43e-4] [0.0004 +/- 5.29e-5] [3e-5 +/- 2.65e-6]
+[0.0548506636437 +/- 2.30e-15] [0.0559429959680 +/- 3.10e-14]
+[0.000347197731577 +/- 2.96e-16] [0.000430085017234 +/- 1.19e-17]
+[2.73506253208e-5 +/- 2.91e-17] [2.99917210327e-5 +/- 3.74e-17]
+Ternary subdivision count 2293
+PASS. Independent real comparison, conditional on coefficient input.
