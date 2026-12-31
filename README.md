@@ -14,7 +14,7 @@ This repository studies the area of the Julia set of the real Fibonacci polynomi
 - **Theorem B, p. 1.** Let $A_N$ and $B_N$ be the probabilities, under normalized planar area, of reaching depth $N$ in a positive or negative excursion before returning to or crossing the initial level. Positive area is characterized by the following series.
 
 $$
-\mathrm{area}\,J(P_\ell)>0
+\mathrm{area}(J(P_\ell))>0
 \quad\Longleftrightarrow\quad
 \sum_{N\ge1}\frac{B_N}{A_N}<\infty
 \quad\Longleftrightarrow\quad
