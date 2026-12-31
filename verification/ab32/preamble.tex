@@ -1,0 +1,44 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=28mm,top=26mm,bottom=26mm,headheight=15pt,headsep=8mm]{geometry}
+\usepackage{tikz}
+\usepackage{amsmath,amsthm,amssymb,mathtools,booktabs,enumitem}
+\usepackage{newtxtext,newtxmath,microtype,fancyhdr,xcolor}
+\definecolor{link}{HTML}{145354}
+\usepackage[colorlinks=true,linkcolor=link,citecolor=link,urlcolor=link,pdfencoding=auto]{hyperref}
+\hypersetup{pdftitle={Excursion bounds in degree 32}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\scshape Excursion bounds in degree 32}
+\fancyhead[R]{\small\itshape Research draft}
+\fancyfoot[C]{\thepage}\renewcommand\headrulewidth{.3pt}
+\setlength\emergencystretch{2em}\setlength\parindent{1.4em}
+\setlist{nosep,leftmargin=2em}\raggedbottom
+\newtheorem{mainthm}{Theorem}
+\renewcommand\themainthm{\Alph{mainthm}}
+\newtheorem{prop}{Proposition}[section]
+\newtheorem{lemma}[prop]{Lemma}
+\newtheorem{cor}[prop]{Corollary}
+\theoremstyle{definition}\newtheorem{definition}[prop]{Definition}
+\theoremstyle{remark}\newtheorem{remark}[prop]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\area}{\operatorname{area}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\Arg}{\operatorname{Arg}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\C}{\mathbb C}\newcommand{\R}{\mathbb R}\newcommand{\Z}{\mathbb Z}
+\newcommand{\D}{\mathbb D}\newcommand{\E}{\mathbb E}
+\newcommand{\ind}{\mathbf 1}\newcommand{\eps}{\varepsilon}
+\newcommand{\cD}{\mathcal D}\newcommand{\cW}{\mathcal W}
+\newcommand{\cS}{\mathcal S}\newcommand{\cP}{\mathcal P}
+\newcommand{\cA}{\mathcal A}\newcommand{\cN}{\mathcal N}
+\newcommand{\GG}{\mathcal G}\newcommand{\FF}{\mathcal F}
+\newcommand{\TT}{\mathcal T}\newcommand{\HH}{\mathcal H}\newcommand{\MM}{\mathcal M}
+\newcommand{\wh}{\widehat h_\ell}\newcommand{\hlog}{h_{\log}}
+\newcommand{\Dr}{\mathfrak D_\ell}
+\newcommand{\cl}[1]{\overline{#1}}
+\newcommand{\sectref}[1]{Section~\ref{#1}}
+\newcommand{\subhead}[1]{\par\smallskip\noindent\textit{#1.}\enspace}
+\begin{document}

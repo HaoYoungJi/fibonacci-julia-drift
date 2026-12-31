@@ -1,0 +1,163 @@
+\section{Verification of the weighted inequality at degree 32}\label{app:32}
+
+\subsection{The local inverse equation}
+Use $\lambda=e^{-\rho/16}$. Choose a fixed $h$ equal to the 384-bit midpoint
+of $\exp(-3.579022154710143511/16)$ in \texttt{map32.py}. Define
+\[
+ \phi(t)=\frac{\sqrt{1+ht}-\sqrt{1-h^2t}}{\sqrt{1+ht}+\sqrt{1-h^2t}},
+ \qquad \psi(w)=\frac{4w}{h(1-w)^2+h^2(1+w)^2}.
+\]
+These are inverse maps between the plane slit at $-1/h$ and $1/h^2$ and the unit disk.
+For $R=1/2$ write $U(t)=p(\phi(t)/R)$ with
+$p(z)=1+\sum_{k\ge1}c_k z^k$. The unknown $X=(\rho,s,(c_k)_{k\ge1})$ has
+the sum norm. We seek a solution of
+\begin{equation}\label{u32}
+ U(t')=e^\rho U\big((e^{-s}U(-\lambda t'))^{1/32}\big),\qquad U(1)=0 .
+\end{equation}
+With $t'=\psi(Rz)$ put
+\[
+ t=-\lambda t',\quad v=\phi(t)/R,\quad Y=p(v),\quad b=\exp((\log Y-s)/32),
+ \quad w=\phi(b)/R,\quad F_*=e^\rho p(w).
+\]
+The equation is $\Phi=(F_*-p,p(z_1))=0$, where $z_1=\phi(1)/R$.
+Count every Taylor coefficient of the first component starting at zero.
+Writing $D_*=e^\rho p'(w)\phi'(b)b/(32R)$ and $H_*=D_*/Y$, the columns
+of $DF_*$ for $\rho,s,c_k$ are respectively
+\[
+ F_*-H_*p'(v)\phi'(t)t/(16R),\qquad -D_*,\qquad H_*v^k+e^\rho w^k .
+\]
+Subtract $z^k$ in the coefficient columns and include the scalar row $z_1^k$.
+
+\subhead{A posteriori bounds}
+Read the 142 midpoint entries in \texttt{center140.txt} at 384 bits and append
+zeros, obtaining $X_*$. Use the first 141 Taylor equations and the scalar
+equation for the finite block $A$ of $D\Phi(X_*)$. Let $T$ be the midpoint
+of the interval inverse of $A$ and $L=T\oplus(-I)$ on the remaining rows.
+The checks in \texttt{checkmap.py} give
+\[
+ \|T\|_1<32,\quad \|I-TA\|_1<10^{-45},\quad
+ \|L\Phi(X_*)\|_1<2\cdot10^{-43},\quad \|I-LD\Phi(X_*)\|_1<0.011.
+\]
+For clarity we give the tail estimates behind the last two bounds.
+On $|z|=1.12$ check at the center that $|v|<1.08$, $|w|<0.81$,
+$\Re Y>0.05$, $|F_*|<100$, $|H_*|<20$ and both parameter columns have
+modulus below 100. Cover each circle by 4096 closed arcs. The poles of $\psi$
+lie on the unit circle. The square-root arguments have positive real parts.
+The maximum principle applied in composition order gives the bounds on the
+disk. Compute through coefficient 1099. The finite residual is below $10^{-60}$
+and the sum for coefficients 141 through 1099 of $F_*$ is below $10^{-43}$.
+For $k\le320$ the column errors through degree 1099 are below $0.001$,
+including the factor 32 on the finite block for $k>140$. The tail starting
+at 1100 is bounded by
+\[
+ (20\cdot1.08^{320}+37)\frac{1.12^{-1100}}{1-1/1.12}<10^{-39}.
+\]
+For the function and parameter columns replace the numerator factor by 100.
+
+On $|z|=1.01$ and the complex ball of radius $10^{-6}$ about $X_*$ the
+corresponding bounds are $|v|<0.95$, $|w|<0.81$, $\Re Y>0.05$ and
+$|F_*|<100$. Coefficient perturbations change evaluations inside the unit
+disk by at most $10^{-6}$ at fixed argument. At the center $|H_*|<20$ and
+$|z_1|<0.8$. After cancelling the identity, the column error for $k>320$ is below
+\[
+ 32\left(101(20\cdot0.95^{320}+37\cdot0.81^{320})+0.8^{320}\right)<0.01 .
+\]
+The sum norm uses the supremum of column sums. Cauchy's estimate on the
+smaller circle gives $\|\Phi\|_1<11000$ on the $10^{-6}$ ball.
+Two circles of radius $4\cdot10^{-7}$ in arbitrary unit directions then
+give $\|LD^2\Phi\|<3\cdot10^{18}$ on the $10^{-38}$ ball. There $X-L\Phi(X)$
+has Lipschitz constant below $0.012$ and maps the closed ball into itself.
+Invertibility of $T$ and conjugation symmetry give a real zero with
+\[
+\begin{aligned}
+3.57902215471186371696&<\rho<3.57902215471186371698,\\
+0.78200776309240335955&<s<0.78200776309240335957 .
+\end{aligned}
+\]
+
+\subsection{Identification of the germ}
+On $|z|\le0.92$, the center satisfies
+$c_1+\sum_{k\ge2} k|c_k|0.92^{k-1}<-0.1$.
+The derivative perturbation is at most $10^{-38}/(1-0.92)^2$.
+Thus $\Re p'<0$ there, giving univalence and interchange of half-planes.
+Using $256\times8$ closed polar boxes and conjugation, check that
+$|b|\le1.11$, $|\arg b|\le\pi/32$ imply $|\phi(b)|<0.46$ and $|U(b)|<1.15$.
+Also $e^\rho 1.15<42$ and $(42e^{-s})^{1/32}<1.11$.
+
+Start with a small disk about zero where $U$ interchanges half-planes and
+$|U|<42$. Extend first in the open half-planes by \eqref{u32}, increasing
+the radius by $1/\lambda$ at each step. The inner value $U(-\lambda t')$
+has the same sign of imaginary part as $t'$. Its scaled principal root lies
+in the verified sector. Thus the new value has the required opposite sign
+and remains bounded by 42. Overlaps agree by analytic continuation.
+The initial real interval includes $0,1$ and $-\lambda$ by the disk checks.
+On every interval of real analyticity an anti-Herglotz function of this
+kind has strictly negative derivative. Its only zero there is $1$.
+For $-1/\lambda<t'<1/\lambda^2$ we have $-1/\lambda<-\lambda t'<1$.
+Iterating until the argument lies in the initial interval and then extending
+back along the real interval gives positive inner values at each step.
+This proves continuation to $\Delta$.
+
+Set $x_0=e^{-\rho-s}$ and $u=x_0U$. The equation at $1$ and sector univalence
+give $u(-\lambda)=a$. The inverse $E$ is defined along $[0,a]$.
+Near $t'=1$ the equation reads $u(-\lambda t')=aE(a u(t'))^{32}$.
+Substitution of $t'=E(z^{32})$ gives the equation of Section 1,
+with $E'(0)<0$. Hence $q_\alpha$ solves the universal equation of
+\cite[Section 3.3]{Buff} for exponent $1/2$, with anti-Herglotz inverse $u/a$
+in the power coordinate. Theorem 1, Theorems B and C and the uniqueness
+corollary at the end of Section 4.4 of \cite{Buff} identify the canonical germ.
+This step is an analytic input to the cell calculation.
+
+\subsection{Checking one row and summing the tail}
+In \texttt{candidate24.txt} a row $i,j,l,p,H$ specifies the rectangle
+$([i,i+1]\times[j,j+1])/(24\cdot2^l)$ in $(\Re z,|\Im z|)$, a state $p$
+and a positive integer weight. Divide that weight by $10^{10}$ for Section 5. Use the part with $|\Im z|\le\pi$ and its
+reflection. In the branch formulas below, $j$ again denotes the ascent count.
+
+The real endpoints show $\psi(\{|w|\le0.98\})\subset\Delta$.
+Thus the coefficients of $U\circ\psi$ satisfy the bound $42/0.98^k$,
+at most $3k/0.98^{k-1}$ for $k\ge101$. On $|w|\le0.65$ the degree-100
+center has value and derivative errors below $10^{-14}$ and $10^{-12}$.
+Using the derivative tail on radius $0.66$ and Cauchy's estimate gives
+second derivative bounds $5.2,8,17$ on radii $0.30,0.45,0.65$ respectively.
+The shorter polynomials used in the code have both errors below $\eps=2\cdot10^{-10}$.
+
+Let $z_c$ be the cell center, $r_c$ its half-diagonal, $t_c=t_{jk}(z_c)$
+and $w_c=\phi(t_c)$. Set $d=|t_c|(e^{r_c/32}-1)$ and
+\[
+ L=\frac{h(1+h)}{4(|1+ht_c|-hd)(|1-h^2t_c|-h^2d)},\quad
+ d_0=2Ld,\quad d_w=(|1-w_c^2|+d_0(2|w_c|+d_0))Ld.
+\]
+The radicands have positive real parts throughout the $t$ disk. Use
+$|\phi'|\le L|1-\phi^2|$ and $|\phi|<1$ to bound the variation first by
+$d_0$, then by $d_w$. Check $|w_c|+d_w<0.65$. For polynomial value $g$ and
+derivative $g'$ at $w_c$, let $D_1=|g'|+\eps$ and take the second derivative
+bound $M_2$ on the whole disk. Check $m=|g|-\eps-d_w(D_1+M_2d_w/2)>0$. Then
+\[
+ |W_{jk}'|\le J=\frac{(D_1+M_2d_w)(|1-w_c^2|+d_w(2|w_c|+d_w))L(|t_c|+d)}{32m}.
+\]
+Enclose the image by a box of half-width $r_cJ+\eps/(|g|-\eps)$ centered
+at $\log g$ after folding the angle. Distance to $2\pi\Z$ is 1-Lipschitz,
+including across the cut. Use the largest weight on every box intersected,
+times $e^{(j-2)/10}J^2$. An uncovered point in the outward grid enclosure
+causes failure.
+
+Each cell satisfies $\Re z<1.6$. Put $t_*=\exp((1.6-s-31\rho)/32)<0.033$.
+For $j\ge32$, $|t|\le t_*\alpha^{j-32}$ and
+$|\phi(t)|\le w_*=h(1+h)t_*/(4(1-0.8t_*))<0.013$.
+Bound $|(U\circ\psi)'|$ by the absolute coefficient sum $M$ for the derivative
+on this disk. Then $|U|\ge1-Mw_*$ and
+\[
+ |U'/U|\le D_\infty=\frac{M(1+w_*^2)h(1+h)}
+ {4(1-Mw_*)(1-ht_*)(1-h^2t_*)},\quad D_\infty t_*<0.04 .
+\]
+Integrating from zero bounds $|\log U|$ by $0.04$. Use the largest state-1
+weight on the entire central square multiplied by the geometric sum
+\[
+ \frac{D_\infty^2 t_*^2 e^3}{32(1-e^{1/10}\alpha^2)}<0.0082 .
+\]
+The verifier checks coverage of this square and the remaining inverse images
+as it evaluates all 9826 rows and 10060608 finite terms. The largest displayed
+ratio is about $0.9768393$. Each row passes a separate strict interval
+comparison with $977/1000$ before conversion to a display value.
+

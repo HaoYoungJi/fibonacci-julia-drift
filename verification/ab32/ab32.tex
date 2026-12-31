@@ -1,0 +1,363 @@
+\input{preamble}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries Excursion bounds in degree 32}\\[5pt]
+{\large A direct use of the weighted transfer operator}\\[4pt]
+{\small Supplement to \emph{Excursions and the area of Fibonacci Julia sets}}
+\end{center}
+\begin{abstract}
+We turn a finite inverse-branch computation into explicit bounds on ordinary planar area.
+A covering argument based on Schwarz--Pick removes the comparison of conditional
+densities over the entire return domain. A single inequality for the maximum of future displacements controls both excursions.
+\end{abstract}
+\section{Statement and normalization}
+Use the canonical degree-$32$ Fibonacci renormalization cycle of Buff \cite{Buff}, with
+the sign convention of \cite[\S2]{Zhang}. Write
+\[
+ f(0)=1,\quad f(y)=E(y^{32}),\quad
+ f(\alpha f(\alpha y))=-\alpha^2 f(y),\quad 0<\alpha<1.
+\]
+\[
+ \quad G(y)=f(\alpha^2 y),\quad q_\alpha(y)=f(\alpha y).
+\]
+Let $B$ be the immediate attracting basin of $G$, $V=\alpha B$ and $S=B\setminus V$.
+The walk on $B\times\Z$ sends $(y,i)$ to $(y/\alpha,i+1)$ on $V$, and to
+$(G(y),i-2)$ on $S$. Start at level zero with normalized area $m_B$ on $B$.
+Write $A_N$ for the probability of reaching $N$ while staying strictly above zero
+after departure, and $B_N$ for the probability of reaching or crossing $-N$ while
+staying strictly below zero after departure. All boundary curves and their iterated
+preimages may be discarded. The curves here are quasicircles or their analytic images
+and have area zero.
+
+\begin{mainthm}[Computer-assisted bounds for the canonical map]\label{main}
+For every integer $N\ge1$,
+\[
+ A_N<23 e^{-N/10},\qquad B_N>9\cdot10^{-5},\qquad
+ \boxed{\frac{A_N}{B_N}<9600 e^{-N/10}.}
+\]
+In particular the ratio tends to zero. The third bound uses a common integral in
+the two estimates and is stronger than division of the first two bounds.
+\end{mainthm}
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}\toprule
+$N$ &92&100&120&150\\\midrule
+Upper bound on $A_N/B_N$ &0.971&0.436&0.059&0.003\\\bottomrule
+\end{tabular}
+\end{center}
+The comparison at $92$ is a consequence of the all-depth estimate. An isolated
+inequality $A_N<B_N$ has no such implication in this argument. The index $N$ counts
+levels of the walk. The landing index $n$ of \cite[Theorem 7.3]{Zhang} uses a
+different stopping rule.
+
+Put $\lambda=\alpha^2$. At $y\in S$ a block consists of a descent by two and then
+$r(y)=\max\{j\ge0:G(y)\in\alpha^j B\}$ ascents, ending at
+$F(y)=\alpha^{-r(y)}G(y)$. Write
+\[
+ D_0=0,\qquad D_n=\sum_{i=0}^{n-1}(r\circ F^i-2).
+\]
+The countably many exceptional points and preimages where a block never ends have
+zero area. The proof below needs no stationary density.
+
+\section{The geometric input and the finite computation}\label{sec:cells}
+By \cite[Theorems B and C, Lemmas 6--8]{Buff} and \cite[\S2.2]{Zhang},
+$V\Subset B$, $Z_B=\alpha^2B$ and $U_1=G(V)=q_\alpha(Z_B)$ are such that
+$Z_B$ and $U_1$ are disjoint, both compactly contained in $V$.
+The maps $G:B\to B$ and $q_\alpha:V\to B$ are proper of degree $32$ with
+only critical point $0$, and $q_\alpha:U_1\to Z_B$ is conformal. Thus
+\[
+ G_B^{-1}(U_1)=V,\qquad G:\mathcal R=\alpha^{-1}U_1\to Z_B
+ \text{ is conformal},\qquad \mathcal R\subset S.
+\]
+Here and below only inverse images in the given proper domain are taken.
+
+\subsection{Coordinates and labels}
+Put $a=\alpha^{32}$, $\rho=-\log a$, $u=E^{-1}$, $x_0=u(0)>0$,
+$s=\log(a/x_0)$ and $U=u/x_0$. The inverse is taken at $1$ and continued to the slit domain
+$\Delta=\C\setminus(( -\infty,-1/\lambda]\cup[1/\lambda^2,\infty))$.
+The projection and the logarithmic coordinate are
+\[
+ X=(\alpha^2 y)^{32}=u(G(y)),\qquad z=\log(X/x_0),\qquad -\pi<\Im z\le\pi.
+\]
+Write $\Sigma$ for the logarithmic image of $S$. The label $p$ equals $1$
+when $X\in P=u(Z_B)$ and $0$ otherwise, so $p=\ind_{\{r\ge2\}}$.
+The label is determined almost everywhere on $\Sigma$. The projected dynamics
+is well defined since $G$ is constant on the fibers. We use $F,r,D_n$ also on
+this quotient. For a terminal point $(z,p)$ the inverse branches are
+\begin{equation}\label{branch}
+ t_{jk}=\exp((z-s-(j-1)\rho+2\pi i k)/32),\qquad
+ W_{jk}=\log U(t_{jk}),\qquad p_j=\ind_{\{j\ge2\}}.
+\end{equation}
+Here $j\ge0$, $0\le k<32$, and $(1,0)$ is omitted exactly for $p=1$.
+Indeed $t_{jk}$ ranges over $\alpha^j$ times the terminal fiber. A lift
+must be omitted precisely when $t_{jk}\in U_1$, possible only at $j=1$.
+The map $X=u\circ G$ restricts on $\mathcal R$ to a conformal map onto $P$.
+This accounts for one exclusion. Its index is zero since $U_1$ lies in the
+principal root sector. In fact $U_1$ is connected, conjugation invariant and contains
+$1$. If it met either ray of argument $\pm\pi/32$, the point and its conjugate
+would be distinct points in $U_1$ with the same $32$nd power. This contradicts
+injectivity of $q_\alpha$ on $U_1$.
+
+\subsection{A weighted transfer inequality}
+For $\theta=1/10$, define the positive operator
+\[
+ (\mathcal L_\theta H)(z,p)
+ =\sum_{j,k}^{*}e^{\theta(j-2)}
+ \left|\frac{t_{jk}U'(t_{jk})}{32U(t_{jk})}\right|^2 H(W_{jk},p_j)
+\]
+with the omission just described. The factor in absolute values is the derivative
+in \eqref{branch}. The log coordinate is on a cylinder with period $2\pi i$.
+The sum includes all inverse images in the quotient. There is no additional
+fiber multiplicity.
+
+The computation in Appendix~\ref{app:32} supplies a closed finite union $\mathcal K$
+of labeled cells on the logarithmic cylinder, a positive step function $H$ on them and $Q=977/1000$ with
+\begin{equation}\label{verify}
+ \{|z|<0.04\}\times\{1\}\subset\mathcal K,\quad
+ (W_{jk},p_j)\in\mathcal K\quad ((z,p)\in\mathcal K),\quad
+ \mathcal L_\theta H\le QH .
+\end{equation}
+The inclusion holds for every allowed branch. The inequality is used away from
+cell edges. We divide the integer weights by $10^{10}$ throughout. Cells may include
+points outside the actual phase space. The next lemma explains why no part of the
+actual domain is missed.
+
+\section{Covering the return domain without a distortion bound}\label{cover}
+\begin{lemma}\label{coverlemma}
+Every point with an infinite itinerary avoiding boundaries and exceptional fibers in $\Sigma$ with its actual label belongs to $\mathcal K$.
+\end{lemma}
+\begin{proof}
+We first work on $S$ before passing to the quotient. Write $S'=S\setminus\mathcal R$.
+The terminal domain of a block with $r=1$ is $S'$, and the terminal domain for
+any other $r$ is $S$. Indeed its inverse equation is
+\[
+ G(y)=\alpha^r w,\qquad w\in S.
+\]
+For $r=1$ the value must miss $U_1$. For $r=0$ or $r\ge2$ it already does.
+If the starting point is required to be in $S'$, there is one excluded lift
+into $\mathcal R$ for $r\ge2$, and none for $r=0,1$.
+
+\subhead{Enlarged domains}
+Use $D_k=G_B^{-(k+1)}V$ and $D_{-1}=V$. These nested Jordan disks exhaust $B$
+and $\overline{D_{k-1}}\subset D_k$ by \cite[Lemma 8]{Buff}.
+Choose $k\ge1$ so that $V_0=\alpha D_k\Subset V$ contains
+$\overline Z_B\cup\overline{U_1}$. Put $R_*=\alpha^{-1}G(V_0)\Subset\mathcal R$.
+The power factorization and rotational symmetry of $V_0$ make this a Jordan disk.
+The identity $q_\alpha\circ G=-\alpha^2 q_\alpha$ on $B$ gives
+\[
+ G(\overline{R_*})=-\alpha^2 q_\alpha(\overline{V_0})
+ =-\alpha^2\overline{D_{k-1}}\Subset\alpha V_0.
+\]
+Choose a Jordan disk $R_0$ slightly larger than $R_*$ with
+$\overline{R_*}\subset R_0\Subset\mathcal R$ and
+$G(\overline{R_0})\subset\alpha V_0$. In particular
+$G(\overline{V_0})\Subset\alpha R_0$. The strict inclusion here matters for $r=1$.
+
+The polynomial-like extension of $G$ has filled set $\overline B$
+\cite[Theorem B and proof of Lemma 7]{Buff}. By pulling its range back
+sufficiently many times we obtain a Jordan disk $O\supset\overline B$ with
+$G^{-1}\overline O\Subset O$ in that restriction,
+$\alpha\overline O\subset B$ and
+$\alpha^2\overline O\cap G(\overline{V_0})=\varnothing$.
+The last choice is possible because $G(\overline{V_0})\Subset U_1$, disjoint
+from $\overline Z_B$. These pullbacks are disks since the critical orbit stays
+in the filled set and the extension has one critical point.
+Set $O_S=O\setminus\overline{V_0}$ and $O_{S'}=O_S\setminus\overline{R_0}$.
+They are connected hyperbolic domains containing respectively
+$\overline S$ and $\overline{S'}$ as compact subsets.
+
+\subhead{Lifting paths}
+An allowed inverse germ from the appropriate terminal domain continues
+along any path in its enlarged domain. Its image stays in a fixed compact
+subset of the preceding enlarged domain. Here are the checks.
+\begin{itemize}
+\item For $r=0$, $\overline{O_S}$ misses $G(\overline{V_0})\cup G(\overline{R_0})$
+since these compact sets are inside $V_0$.
+\item For $r=1$, $\alpha\overline{O_{S'}}$ misses the same two sets, by the
+strict inclusions in $\alpha R_0$ and $\alpha V_0$.
+\item For $r\ge2$, $\alpha^r\overline O$ misses $G(\overline{V_0})$, including
+the critical value $1$. The disk $\alpha^2O$ contains $Z_B$ and is simply
+connected, so the lift taking $Z_B$ to $\mathcal R$ is distinguished throughout.
+If the preceding domain is $O_{S'}$, this lift is omitted. The other lifts
+of $\alpha^2\overline O$ avoid $\overline{R_0}$, since its image is inside $Z_B$.
+One may first extend the lifts to a slightly larger disk missing $1$.
+This compact containment is uniform in $r$, since
+$\alpha^r\overline O\subset\alpha^2\overline O$ for $r\ge2$.
+\end{itemize}
+In all cases the lift stays inside $G^{-1}\overline O\Subset O$.
+At an actual terminal point the lifts return to the actual preceding set,
+because $G:B\to B$ already accounts for the full degree.
+
+\subhead{Shrinking and density}
+Lift a universal covering disk of the terminal domain by any of these inverse
+germs. All such maps into the preceding domain have images in a common compact
+subset for each pair of domains. Their hyperbolic derivative norms at the center
+are bounded by some $\kappa<1$ uniformly. Otherwise a normal limit would attain
+equality in Schwarz--Pick, hence be a covering of the preceding domain, which
+is impossible for an image in that compact set. Centering the disk at any
+terminal point gives the same bound along every path.
+
+Choose $w_*\in S'$ over $X=x_0$ with $G(w_*)=0$. Of the $32$ lifts of $0$,
+only one belongs to $\mathcal R$, and none lies in $V$. This is only a terminal
+point, so no further iterate there is required. One may equally take a nearby
+regular point in $S'$ projecting to the state-$1$ disk in \eqref{verify}.
+Fix such a regular point. For a regular $y\in S$ follow its first $n$ blocks.
+Join $F^n y$ to the chosen point in the corresponding enlarged terminal domain
+by a path of hyperbolic length bounded independently of $n$. This is possible by
+compact containment and connectedness. Lift the path backwards through the
+given itinerary. At each stage the label of the preceding domain is dictated by
+the previous block, with the initial domain $O_S$. The lifted path starts at
+$y$ and its length is at most $C\kappa^n$. Its other endpoint is an actual
+$n$-fold preimage of the chosen point. The endpoints belong to the same
+initial label $p=\ind_{\{r(y)\ge2\}}$ for $n\ge1$. Under projection these
+preimages belong to $\mathcal K$ by \eqref{verify}. Taking the limit on the
+logarithmic cylinder proves the claim by closedness.
+\end{proof}
+The argument uses contraction of distances only. In particular there is no
+comparison of Jacobians at the two endpoints of a long history.
+
+\section{A bound using the future maximum}
+Write $dA$ for area on $\Sigma$, set $x=\Re z$, and put
+\[
+ L=\int_\Sigma H\dd A,\quad v(z)=e^{x/16},\quad Z=\int_\Sigma v\dd A.
+\]
+The projection of normalized area on $S$ is $v\,dA/Z$, by the
+$32$-to-one change of variables. Indeed the Jacobian of the projection
+in the $y$ coordinate is $32^2/|y|^2$. Also
+\begin{equation}\label{logarea}
+ \area(\Sigma)=2\pi\rho .
+\end{equation}
+To check this without a radial graph assumption, the sets $\alpha^j S$,
+$j\in\Z$, tile $\C\setminus\{0\}$ up to boundaries, by nesting and exhaustion.
+The projection identifies only rotations preserving $S$, and multiplication
+by $\alpha$ is translation by $-\rho$ in the cylinder. Thus almost every
+translation orbit has one representative in $\Sigma$.
+
+\begin{lemma}\label{max}
+Let $M=\sup_{n\ge0}D_n$, $E_-=\{D_n<0\text{ for every }n\ge1\}$ and
+$Y=\int_{E_-}H\dd A$. Then $D_n\to-\infty$ almost everywhere and
+\[
+ L\le \int_\Sigma e^{\theta M}H\dd A\le C Y,\qquad
+ C=\frac{1-e^{-2\theta}}{1-Q}.
+\]
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{coverlemma}, \eqref{verify} applies at almost every actual endpoint.
+For every nonnegative measurable $g$ we have
+\[
+ \int_\Sigma e^{\theta D_1}\,g\circ F\,H\dd A
+ =\int_\Sigma g\,\mathcal L_\theta H\dd A
+ \le Q\int_\Sigma g H\dd A .
+\]
+Iteration gives $\int e^{\theta D_n}H\dd A\le Q^n L$. Summing over $n\ge0$
+shows that $\sum_n e^{\theta D_n}$ is finite almost everywhere and
+$e^{\theta M}$ is integrable against $H\,dA$. In particular $M$ is attained
+and $D_n\to-\infty$. Write $T=D_1+M\circ F=\sup_{n\ge1}D_n$.
+We have $M=\max(0,T)$ and $T\ge-2$. Hence
+\[
+ e^{\theta M}-e^{\theta D_1}e^{\theta M\circ F}
+ =(1-e^{\theta T})\ind_{E_-}\le(1-e^{-2\theta})\ind_{E_-}.
+\]
+Integrating and taking $g=e^{\theta M}$ gives the result.
+\end{proof}
+
+\subhead{Negative excursions}
+Write $J=\int_{E_-}v\dd A$. On $E_-$ every block ends below zero and
+the initial descent is followed only by ascents. The walk stays strictly
+negative from departure and eventually reaches every lower barrier.
+In fact
+\begin{equation}\label{negative}
+ B_N\ge B_\infty:=\lim_{k\to\infty}B_k=(1-\lambda)J/Z .
+\end{equation}
+The reverse inclusion for the limit follows because a finite first return
+precludes success at all sufficiently large depths. Here $1-\lambda=m_B(S)$.
+
+\subhead{Positive excursions}
+For a random initial point in $B$ let $k$ be the number of ascents before first
+reaching $S$. Its law is $(1-\lambda)\lambda^k$, $k\ge0$, and conditional
+on each $k$ the new point has normalized area on $S$. If $N\ge3$, a successful
+path must have $k\ge3$, since a descent from $1$ or $2$ terminates the excursion.
+The highest level attained in a block is at one of its endpoints. Thus success
+requires $k\ge\max(3,N-M)$, including paths with $k\ge N$. This is only a
+necessary condition since a return to zero may occur earlier.
+Set $\beta=\lambda e^\theta<1$. Summing the geometric tail at fixed $M$ gives
+\[
+ \lambda^{\max(3,N-M)}\le\beta^3 e^{-\theta N}e^{\theta M}.
+\]
+The cell check below gives $H\ge0.98v$. Therefore, for $N\ge3$,
+\begin{equation}\label{positive}
+ A_N\le \frac{\beta^3 e^{-\theta N}}{0.98 Z}\int_\Sigma e^{\theta M}H\dd A
+ \le \frac{\beta^3 C Y}{0.98 Z}e^{-\theta N}.
+\end{equation}
+Combining \eqref{negative} and \eqref{positive} keeps the same $Y$ in the ratio.
+
+\section{Conversion to ordinary area}
+For each cell $i$ let $h_i$ be its rescaled weight, $x_i^-,x_i^+$ the horizontal
+endpoints, $p_i$ its label and $b_i$ twice its full rectangular area.
+This counts both reflected cells, with a harmless overestimate in rows cut by
+$\pi$. Cell edges have measure zero. Put $D=2\pi\rho$ and use $t_+=\max(t,0)$.
+The file \texttt{excursions.py} verifies
+\begin{align*}
+ -7\le x_i^-&<x_i^+\le4/3,\qquad h_i>0.98e^{x_i^+/16},\\
+ L_-&=2.18D-\sum_i b_i(2.18-h_i)_+>29.93,\qquad
+ L_+=\sum_i b_i h_i<58.23,\\
+ R&=\sum_{p_i=0}b_i(h_i-120e^{x_i^-/16})_+<2.472.
+\end{align*}
+By \eqref{logarea}, $L_-\le L\le L_+$ and $Z_-=D e^{-7/16}\le Z\le
+D e^{1/12}=Z_+$. The constants $2.18$ and $120$ are freely chosen cutoffs.
+Subtracting the total possible deficit from a constant gives the lower
+bound on $L$, even though the union of rectangles is larger than $\Sigma$.
+
+The first block on $E_-$ has $r\le1$, since $D_1<0$. Thus $p=0$ there, and
+\[
+ Y\le120J+R,\qquad Y\ge Y_-=L_-/C>R,\qquad
+ \frac{Y}{J}\le\frac{120}{1-R/Y_-}.
+\]
+Only the excess over $120v$ is charged to $R$. Taking the maximum of $H/v$
+on the entire domain would lose this improvement.
+\begin{proof}[Proof of Theorem~\ref{main}]
+Using the unrounded interval bounds gives
+\begin{align*}
+ B_N &\ge \frac{(1-\lambda)(Y_--R)}{120Z_+}>9\cdot10^{-5},\\
+ e^{\theta N} A_N &\le\frac{\beta^3 C L_+}{0.98 Z_-}<23,\qquad N\ge3,\\
+ e^{\theta N}\frac{A_N}{B_N}
+ &\le\frac{\beta^3 C}{0.98(1-\lambda)}\frac{120}{1-R/Y_-}<9600,\qquad N\ge3.
+\end{align*}
+For $N=1,2$, $A_N\le1$ and $B_N=1-\lambda>0.2$ suffice.
+\end{proof}
+
+\begin{cor}
+For any invariant probability on $S$ absolutely continuous with respect to area
+and with $r$ integrable, the drift satisfies
+$d_{32}=\int_S(r-2)\dd\nu\le10\log(0.977)<-0.2326$.
+\end{cor}
+\begin{proof}
+For every rational $b>\log Q/\theta$,
+$\int_{\{D_n\ge bn\}}H\dd A\le L (Qe^{-\theta b})^n$.
+By Borel--Cantelli, $\limsup D_n/n\le\log Q/\theta$ almost everywhere
+for area and hence for $\nu$. Apply the pointwise ergodic theorem and
+integrate the conditional expectation. No ergodicity is required.
+\end{proof}
+This corollary assumes the invariant probability specified in its statement.
+The excursion proof is independent of that assumption. Transfer from the canonical
+map to a polynomial is a separate issue treated in the main draft.
+
+\clearpage
+\appendix
+\input{verification}
+\subhead{Reproduction}
+With Python assertions enabled and \texttt{python-flint} 0.6.0, run
+\texttt{python3 -B run.py}. The first stage checks the germ and every labeled
+row. The second checks all scalar estimates and the four displayed examples.
+The program verifies interval inequalities. The geometric and measure-theoretic
+arguments require mathematical review.
+\begin{thebibliography}{9}
+\bibitem{Buff}
+X. Buff, \href{https://doi.org/10.1017/S0143385700000705}{Fibonacci fixed point of renormalization},
+\emph{Ergodic Theory Dynam. Systems} \textbf{20} (2000), 1287--1317.
+We use the numbering of the
+\href{https://www.math.univ-toulouse.fr/~buff/Preprints/Fibonacci/Fibonacci.pdf}{author's preprint}.
+\bibitem{Zhang}
+R. Zhang, \href{https://arxiv.org/abs/2611.18993v1}{Zero area of quartic Fibonacci Julia sets},
+arXiv:2611.18993v1 (2026).
+\end{thebibliography}
+\end{document}
