@@ -1,0 +1,265 @@
+\documentclass[UTF8,12pt,a4paper,fontset=fandol,scheme=plain]{ctexart}
+\usepackage[left=22mm,right=22mm,top=22mm,bottom=20mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,mathtools,booktabs,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{183652}\definecolor{teal}{HTML}{006964}
+\usepackage[unicode,colorlinks=true,linkcolor=teal,urlcolor=teal]{hyperref}
+\hypersetup{pdftitle={32 阶 Fibonacci 重整模型的复 drift}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{ink}Fibonacci renormalization \quad / \quad $\ell=32$}
+\fancyhead[R]{\small\color{ink}复 drift 的计算机辅助证明草稿}\fancyfoot[C]{\small\thepage}
+\setlength{\parskip}{3pt}\setlength{\parindent}{2em}\linespread{1.17}\raggedbottom
+\newcommand{\step}[1]{\par\addvspace{5pt}\noindent{\color{teal}\bfseries #1}\enspace}
+\newcommand{\page}[2]{\newpage\pdfbookmark[1]{#2}{p#1}\noindent{\color{ink}\Large\bfseries #1\quad #2}\par\smallskip}
+\newcommand{\ar}{\operatorname{area}}\newcommand{\dd}{\,\mathrm d}
+\newcommand{\cc}{\Subset}\newcommand{\Lop}{\mathcal L_\theta}
+\newcommand{\D}{\mathcal D}\newcommand{\C}{\mathbb C}
+\begin{document}
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+\setlength{\abovedisplayshortskip}{2pt}\setlength{\belowdisplayshortskip}{3pt}
+\pdfbookmark[1]{结论与归一化}{main}
+\noindent{\Large\color{ink}\bfseries 32 阶 Fibonacci 重整模型的复 drift}\par
+\medskip
+\noindent 取经典 $(2,1)$ 组合，考虑 Buff 的实对称 renormalization two-cycle，固定侧分支取正号的相位。以下所有面积都指平面 Lebesgue 测度。本文只处理这一固定阶的重整模型。
+
+\step{归一化} 写 $f(z)=E(z^{32})$，$f(0)=1$，$0<\alpha<1$，并令
+\[
+ f(\alpha f(\alpha z))=-\alpha^2 f(z),\qquad q(z)=f(\alpha z),\qquad G(z)=q(\alpha z).
+\]
+记 $B$ 为 $G$ 的 immediate attracting basin，$V=\alpha B$，$Z=\alpha^2 B$，
+$S=B\setminus\overline V$。令 $U_1=G(V)$，$U_0=\alpha^2G_B^{-1}(V)$。
+canonical map 为 $D:U_0\sqcup U_1\to V$，两支分别为 $f$ 与 $q/\alpha$。
+下标 $B$ 限制在 $B$ 内取逆像。忽略边界及其有限次原像。
+
+\step{层数约定} 在 $V$ 取 $(y,i)\mapsto (y/\alpha,i+1)$，在 $S$ 取
+$(y,i)\mapsto(G(y),i-2)$。层数越大，实际位置越接近临界点。在 $S$ 上每次记一个完整的返回段，略去 $G(y)=0$ 及其逆像，
+\[
+ r(y)=\max\{j\ge0:G(y)\in\alpha^j B\},\qquad F(y)=\alpha^{-r(y)}G(y),\qquad
+ D_n(y)=\sum_{i=0}^{n-1}(r(F^iy)-2).
+\]
+从第零层及 $B$ 上归一化面积 $m$ 出发，$A_N,B_N$ 分别是首次返回或穿过零层之前，到达或穿过 $N,-N$ 的概率。令 $m_S$ 为 $S$ 上归一化面积，$\nu$ 为 $(F^i)_*m_S$ 的任一 Cesàro 极限，下文证明其存在。
+
+\step{定理} 存在与 $n,N$ 无关的有限常数 $C$，使
+\begin{align}
+ \int_S e^{D_n/10}\dd m_S &\le C(0.98)^n ,\label{mgf}\\
+ d_{32}=\int_S(r-2)\dd\nu &\le 10\log(0.98)<-0.202,\label{sign}\\
+ A_N&\le C e^{-N/10},\qquad \inf_{N\ge1} B_N>0 . \label{ab}
+\end{align}
+尤其 $A_N/B_N\to0$，且 $\ar K(D)=\ar J(D)=0$。数值实验中每段约 $-1.099$ 的均值没有用作输入。
+
+\step{方法} 沿用 Zhang 在四阶情形使用的解析解验证和整格估计。这里将 landing 与 loss 的面积比较换成带权 Perron--Frobenius 算子的上界。先在一小片终点上验证所有逆历史，再用一次 Koebe 比较得到 \eqref{mgf}。第 2--4 页给出动力系统部分，第 5--7 页验证真实映射和算子不等式，第 8 页处理实际映射的定义域并列出复算方法。
+
+\page{1}{对数坐标下的逆支}
+\step{几何输入} 用 Buff 的 Theorems B、C 和 Lemmas 6--9，亦见 Zhang §2.2 的 P1--P3。$B$ 是 quasidisk，$V\cc B$，$G:B\to B$ 和 $q:V\to B$ 都是 $32$ 次 proper map，唯一临界点为 $0$，$q\circ G=-\alpha^2q$。
+$B$ 在复共轭和 $32$ 次单位根作用下不变。$U_1\cc V$，$1\in U_1$，$U_1\cap Z=\varnothing$，$q:U_1\to Z$ 双全纯。由于 $G(V)=U_1$ 且 $0\in V$，由覆盖次数得 $G_B^{-1}(U_1)=V$。于是
+\[
+ R=\alpha^{-1}U_1\subset S,\qquad G:R\longrightarrow Z\quad\text{双全纯}.
+\]
+令 $u=E^{-1}$，$x_0=u(0)$，$\lambda=\alpha^2$，$a=\alpha^{32}$，
+$\rho=-\log a$，$s=\log(a/x_0)$。$u$ 在
+$\Delta=\C\setminus(({-\infty},-1/\lambda]\cup[1/\lambda^2,\infty))$ 上单叶，交换上下半平面，$\overline B\subset\Delta$。
+
+\step{旋转取商} 令 $\Pi(y)=(\alpha^2 y)^{32}$。由 $G=E\circ\Pi$ 和 properness，
+$\Pi(B)=u(B)$。记 $\mathcal S=\Pi(S)$，并分成两种状态
+\[
+ P=u(Z)=\{\Pi(y):r(y)\ge2\},\qquad C=\mathcal S\setminus P.
+\]
+这里 $Z\cap U_1=\varnothing$ 保证 $G_B^{-1}(Z)\subset S$。在对数坐标 $z=\log(\Pi(y)/x_0)$ 中，状态也记作 $P,C$。取 $-\pi<\Im z\le\pi$。$F$ 在商空间上诱导一个映射 $T$。
+给定终点 $z$，枚举 $j\ge0$，$0\le k<32$，得到
+\begin{equation}\label{branch}
+ t=\exp\frac{z-s-(j-1)\rho+2\pi i k}{32},\quad
+ W_{jk}(z)=\log\frac{u(t)}{x_0},\quad
+ |W_{jk}'|^2=\left|\frac{t u'(t)}{32u(t)}\right|^2.
+\end{equation}
+$W_{jk}$ 的状态为 $P$ 当且仅当 $j\ge2$。终点在 $P$ 时删去 $(1,0)$，终点在 $C$ 时全部保留。
+
+\step{删支的理由} 若终点来自 $y$，则 $t$ 遍历 $\alpha^j y$ 的旋转像。它的所有 $G$ 原像落入 $V$ 当且仅当 $t\in U_1$。因 $U_1\subset V$ 且 $U_1\cap Z=\varnothing$，只可能在 $j=1$ 删支。此时某一旋转像落入 $R$ 当且仅当 $G(y)\in Z$，而且只有一个。为识别其编号，对 $X=u(v)$，$v\in B$，有
+\[
+ aE(aX)^{32}=u(-\lambda v).
+\]
+该式先由重整方程在 $v=1$ 附近得到，再由解析延拓成立。选取 $y_1\in B$ 使 $X=\Pi(y_1)$，则 $aX=\Pi(\alpha y_1)$，故 $E(aX)$ 有定义。右边在 $v$ 非实时非实，实截面上为正，因为 $-\lambda B=Z$ 避开 $1$。故 $E(aX)$ 是 $u(-\lambda v)/a$ 的连续主值根，在 $X=0$ 处为 $1$。这给出 $U_1=E(a\Pi(B))$ 中的点都属于主值扇形，删去的恰为 $k=0$。等式 \eqref{branch} 已经在商空间中枚举全部 $32$ 个根，故不再另乘 $32$。
+
+\page{2}{从一小片终点控制全部历史}
+\step{算子} 取 $\theta=1/10$。对对数坐标的平面面积，定义
+\[
+ (\Lop H)(z)=\sum_{j,k}^{*}e^{\theta(j-2)}|W_{jk}'(z)|^2 H(W_{jk}(z)).
+\]
+星号表示第 2 页的删支规则。第 7 页用区间运算给出有限个带状态的格子，其并集记为 $\mathcal K$，以及格上的正函数 $H$，满足
+\begin{equation}\label{sup}
+ \{z:|z|<0.04\}\times\{P\}\subset\mathcal K,\qquad
+ W_{jk}(\mathcal K)\subset\mathcal K\quad\text{对允许的支},\qquad
+ \Lop H\le 0.98H .
+\end{equation}
+式中取共轭对称的格子并集，按各格的状态判断允许的支。格子可以跨出实际区域，各支只须给实际逆像的上界。取 $0<\delta<0.04$，使 $|z|<\delta$ 位于 $P$ 内，这由 $x_0=u(0)\in u(Z)$ 得到。令 $E_*$ 为这片区域在 $S$ 内的全部原像。它在 $S'=S\setminus\overline R$ 中也有正面积，因为 $G$ 在 $Z$ 上方有 $32$ 个原像，仅一个在 $R$。
+
+\step{局部估计} $m_S$ 在商空间的对数坐标中的密度为
+$h_0(z)=\alpha^{-4}|x_0e^z|^{2/32}/(32\ar S)$，在实际区域有界。因 $H$ 在有限个格子上有正下界，由换元公式和 \eqref{sup} 归纳即得
+\begin{equation}\label{patch}
+ \int_{F^{-n} E_*} e^{\theta D_n}\dd m_S
+ =\int_{|z|<\delta}\Lop^n h_0(z)\dd A(z)\le C_0(0.98)^n .
+\end{equation}
+归纳只从终点向后取原像，不要求 $\mathcal K$ 覆盖整个 $\mathcal S$。
+
+\step{有限历史的终点分布} 固定正面积的 cylinder $I=\{r_0=j_0,\ldots,r_{n-1}=j_{n-1}\}$，其中 $r_i=r\circ F^i$。在 $I$ 上作条件化，$F^n$ 的像分布在 $T_I$ 上的密度与归一化面积之比在 $[K^{-1},K]$ 内，$K$ 与历史无关。$T_I=S'$ 当末项为 $1$，其余为 $S$。证明见下一页。
+
+特别地 $m_S(I\cap F^{-n}E_*)\ge c\,m_S(I)$，其中
+$c=\ar(E_*\cap S')/(K\ar S)>0$。同一 $I$ 上 $D_n$ 为常数，因此对所有 $I$ 求和，式 \eqref{patch} 即给出 \eqref{mgf}。这个步骤允许 $K$ 很大，它不随 $n$ 累乘。
+
+\step{平稳 drift} 上述条件分布还给出 $(F^n)_*m_S$ 的密度一致有界，故 Cesàro 平均有弱星极限，且任一极限 $\nu$ 都不变。$G$ 在 $0$ 的各原像处导数非零，故 $m_S\{r\ge j\}=O(\alpha^{2j})$。因此 $r$ 可积。用 $\nu\le C_1m_S$ 和 Jensen 不等式得
+\[
+ \exp(\theta n d_{32})\le\int_S e^{\theta D_n}\dd\nu\le C_1 C(0.98)^n .
+\]
+取对数并除以 $\theta n$，令 $n\to\infty$ 得 \eqref{sign}。
+
+\page{3}{统一的 Koebe 估计与两种 excursions}
+\step{条件分布的证明} 从 $S$ 或 $S'$ 开始，按 $r$ 给定一个返回段，逆像数如下。均略去边界。
+\[
+\begin{array}{c|c|cc}
+r&\text{终点域}&\text{起点在 }S&\text{起点在 }S'\\\hline
+0&S&32&32\\
+1&S'&32&32\\
+\ge2&S&32&31
+\end{array}
+\]
+第一行的目标避开 $U_1,Z$。第二行使 $\alpha S'$ 避开 $U_1,Z$。第三行在 $Z$ 中取逆像，从 $S'$ 出发须删去 $R$ 内一支。
+
+以下说明为何可以对整个复合只作一次 Koebe 比较。令
+$\D_k=G_B^{-(k+1)}V$，$\D_{-1}=V$。由 Buff Lemma 8，这些 quasidisk 递增穷尽 $B$。取 $k$ 足够大，使 $V_0=\alpha\D_k\cc V$ 包含 $\overline Z\cup\overline{U_1}$，置 $R_0=\alpha^{-1}G(V_0)\cc R$。这两个 Jordan 域闭包不交，后一域的 Jordan 性由旋转取商后 $E$ 的单叶性给出。由 $q\circ G=-\lambda q$ 和 $G(\overline{\D_k})\subset\D_k$，
+\[
+ G(\overline{V_0})\subset U_1\subset V_0,\qquad
+ G(\overline{R_0})=-\lambda q(\overline{V_0})\subset\alpha V_0\subset V_0 .
+\]
+取略大于 $\overline B$ 的 Jordan 域 $O$，使 $G^{-1}(O)\cc O$，$\alpha\overline O\subset B$，$\alpha^2\overline O\cap G(\overline{V_0})=\varnothing$。这里用 $G$ 的 polynomial-like restriction，外域逐次拉回趋于 $K(G)=\overline B$。记
+$O_S=O\setminus\overline{V_0}$，$O_{S'}=O_S\setminus\overline{R_0}$。
+
+$r=0$ 时 $O_S$ 避开两个被删闭域的 $G$ 像。$r=1$ 时 $\alpha O_{S'}$ 避开 $\alpha\overline{R_0}$ 和 $\alpha V_0$。$r\ge2$ 时 $\alpha^r O$ 避开 $G(\overline{V_0})$，因而也避开临界值 $1$。它与 $Z$ 嵌套，故 $Z$ 上属于 $R$ 的一支在公共部分有一致编号。需要时删去这支，其余支避开 $\overline{R_0}$。三种情况下都避开了临界值 $1$。这就保证了每段的全部合法逆支可以沿对应终点邻域的路径延拓，落在前一个邻域内。两个邻域均连通，且分别包含 $\overline S$ 和 $\overline{S'}$。对整个历史的复合，在终点的单连通小圆盘上各支单叶。用有限条有放大空间的圆盘链连接 $\overline{T_I}$，对全部支的导数模平方求和。延拓只会重排各支，Koebe distortion 给出上一页所需的 $K$。
+
+\step{正向} 初始连续升 $k$ 层才到 $S$ 的面积为 $(1-\alpha^2)\alpha^{2k}$，该时刻条件分布为 $m_S$。若 $k<N$ 而成功到达 $N$，则有某个 $n\ge1$ 使 $D_n\ge N-k$，因为每段的最高点在端点。忽略此前回零的限制，用 \eqref{mgf} 得
+\[
+ A_N\le\alpha^{2N}+C e^{-\theta N}\sum_{k=1}^{N-1}(\alpha^2e^\theta)^k\sum_{n\ge1}0.98^n .
+\]
+$\alpha^2e^\theta<0.884$，故得 \eqref{ab} 的上界。
+
+\step{负向} 对每个整数 $b$，$\sum_n m_S\{D_n\ge b\}<\infty$，故 $D_n\to-\infty$ 几乎处处。取 $D_0=0$，从最后一次全局最大值之后所有段末都严格低于该高度，段内也不会回到它。由于 $F$ 在各开分支上导数非零，满足从一开始即如此且趋于 $-\infty$ 的起点集必有正面积，否则其可数个原像不能覆盖几乎所有点。这一面积给出全部 $B_N$ 的共同正下界。
+
+\page{4}{逆函数方程的无穷维验证}
+\step{变量} 令 $h$ 等于 \texttt{map32.py} 中的 $\mathtt{l0}$。它由程序以 384 bit 精度计算下式的中点，
+\[\exp(-3.579022154710143511/16).\]
+始终固定这个数，$\lambda=e^{-\rho/16}$ 则随未知量变化。置 $R_*=1/2$，
+\[
+ \phi(t)=\frac{\sqrt{1+ht}-\sqrt{1-h^2t}}{\sqrt{1+ht}+\sqrt{1-h^2t}},
+ \qquad \psi(w)=\phi^{-1}(w)=\frac{4w}{h(1-w)^2+h^2(1+w)^2}.
+\]
+$\phi$ 将相应的双割平面映到单位圆盘。用
+$U(t)=p(\phi(t)/R_*)$，$p(z)=1+\sum_{k\ge1}c_kz^k$。未知量
+$X=(\rho,s,(c_k)_{k\ge1})$ 取 $\ell^1$ 范数。定义
+\[
+ \begin{gathered}
+ t=-\lambda\psi(R_* z),\quad v=\phi(t)/R_*,\quad Y=p(v),\\
+ b=\exp((\log Y-s)/32),\quad w=\phi(b)/R_*,\quad F_*=e^\rho p(w).\end{gathered}
+\]
+要求 $\Phi(X)=(F_*-p,\ p(z_1))=0$，其中 $z_1=\phi(1)/R_*$。即
+\begin{equation}\label{ue}
+ U(t')=e^\rho U\left((e^{-s}U(-\lambda t'))^{1/32}\right),\qquad U(1)=0 .
+\end{equation}
+这里 $t'=\psi(R_*z)$。代码里的局部变量 \texttt{u,v} 依次对应上式的 $v,w$。方程的第一项按 $z$ 的全部 Taylor 系数计量，从常数项开始。
+
+\step{有限逆与导数} 以 \texttt{center140.txt} 在 384 bit 下读取的中点作 $X_*$，其余系数为零。取前 141 个输出系数和 $p(z_1)$，以对应的 $142\times142$ 导数矩阵 $A$ 为有限块。令 $T$ 是 $A^{-1}$ 的区间中点，余下输出系数用 $-I$，得到算子 $L=T\oplus(-I)$。记
+\[
+ D_* =e^\rho p'(w)\phi'(b)b/(32R_*),\qquad H_*=D_*/Y.
+\]
+$F_*$ 对 $\rho,s,c_k$ 的导数列依次为
+\[
+ F_*-H_* p'(v)\phi'(t)t/(16R_*),\qquad -D_*,\qquad H_*v^k+e^\rho w^k .
+\]
+$-p$ 的导数和标量方程的 $z_1^k$ 单独计入。\texttt{checkmap.py} 以 Arb 运算验证
+\[
+ \|T\|_1<32,\quad \|I-TA\|_1<10^{-45},\quad
+ \|L\Phi(X_*)\|_1<2\cdot10^{-43},\quad \|I-LD\Phi(X_*)\|_1<0.011 .
+\]
+下面列出尾项如何纳入后两式。
+
+\step{Taylor 尾项} 在 $|z|=1.12$，中心多项式满足
+$|v|<1.08, |w|<0.81,\ \Re Y>0.05, |F_*|<100, |H_*|<20$，前两参数导数模小于 $100$。每圈由 4096 个闭弧覆盖。$\psi$ 的极点都在单位圆上。平方根的被开方量实部为正，逐层用调和函数极值原理与最大模原理即可向内延拓。直接计算到次数 $1099$。对 $1\le k\le320$，第 $1100$ 次起导数列的尾和至多
+\[
+ (20\cdot1.08^{320}+37)1.12^{-1100}/(1-1/1.12)<10^{-39}.
+\]
+$F_*$ 及参数列用分子 $100$，界为 $10^{-49}$。程序逐列计算的有限误差小于 $0.001$，其中 $k>140$ 也计入有限块上的 $32$ 倍误差。中心有限残差小于 $10^{-60}$，第 $141$ 至 $1099$ 次系数绝对值和小于 $10^{-43}$。
+
+\page{5}{由解析解识别 Buff 的模型}
+\step{无穷多列与非线性项} 在 $|z|=1.01$ 上，对 $\|X-X_*\|_1\le10^{-6}$ 的复扰动，逐弧验证 $|v|<0.95,\ |w|<0.81,\ \Re Y>0.05,\ |F_*|<100$。当 $|v|,|w|<1$，系数扰动在这些点的模至多 $10^{-6}$。和上一页一样，按复合顺序逐层证明解析性。中心处 $|H_*|<20$，$|z_1|<0.8$，故 $k>320$ 的误差列有统一上界
+\[
+ 32\left(101(20\cdot0.95^{320}+37\cdot0.81^{320})+0.8^{320}\right)<0.01 .
+\]
+其中 $101=(1-1/1.01)^{-1}$，恒等部分已抵消。核对 $\ell^1$ 算子范数只需对列取上确界。
+
+由 Cauchy 估计，半径 $10^{-6}$ 的复球上 $\|\Phi\|_1<11000$，因为 $\|p\|_1<4$。半径 $10^{-38}$ 的小球内，在任意两个单位方向各取半径 $4\cdot10^{-7}$ 的复参数圆，得 $\|LD^2\Phi\|<3\cdot10^{18}$。故 $X\mapsto X-L\Phi(X)$ 在小闭球上 Lipschitz 常数小于 $0.012$，并将其映入自身。$T$ 可逆，故所得不动点满足 $\Phi=0$。由实对称性，解的参数和系数为实数。所得包围区间为
+\[
+ \begin{split}
+ 3.57902215471186371696&<\rho<3.57902215471186371698,\\
+ 0.78200776309240335955&<s<0.78200776309240335957 .
+ \end{split}
+\]
+
+\step{anti-Herglotz 性质} 由 $c_1+\sum_{k\ge2} k|c_k|0.92^{k-1}<0$，$\Re p'<0$ 于 $|z|\le0.92$。检查中心时留出 $0.1$ 的余量，扰动由 $10^{-38}/(1-0.92)^2$ 控制。故 $p$ 单叶并交换半平面。对
+$|b|\le1.11, |\arg b|\le\pi/32$，用 $256\times8$ 个闭扇形小块及共轭验证
+$|\phi(b)|<0.46, |U(b)|<1.15$。此外 $e^\rho 1.15<42$ 且 $(42e^{-s})^{1/32}<1.11$。
+
+从原点的小圆盘开始，$U$ 交换上下半平面，且 $|U|<42$。按 \eqref{ue} 将圆盘半径反复乘 $1/\lambda$，每次先只在两个开半平面上延拓。内层 $U(-\lambda t')$ 与 $t'$ 的虚部同号，主值根落在上述扇形中，因此外层 $U$ 使虚部变号，且新值仍小于 $42$。各次延拓由恒等定理相容。跨实轴时从含 $0,1$ 的原区间开始。每次延拓的实段上 $U$ 严格递减，因为非恒定的 anti-Herglotz 函数在实解析段上导数严格为负。故唯一零点为 $1$。在 $-1/\lambda<t'<1/\lambda^2$ 内有 $-1/\lambda<-\lambda t'<1$，故内层值为正，可以逐次跨过实轴。各次延拓在原区间上相容，因在非实侧均由同一解析函数给出。由此 $U$ 在 $\Delta$ 上 anti-Herglotz。
+
+\step{识别} 置 $u=x_0 U$，$x_0=e^{-\rho-s}$。在 $t'=1$，式 \eqref{ue} 及外层在扇形上的单叶性给 $u(-\lambda)=a$。实段上 $u'$ 非零，故逆函数 $E$ 沿 $[0,a]$ 存在。在 $t'$ 近 $1$ 时，
+$u(-\lambda t')=aE(a u(t'))^{32}$。代入 $t'=E(z^{32})$ 得第 1 页的方程，且 $E'(0)<0$。于是 $q$ 是 Buff §3.3 的 universal equation 的解，参数 $\nu_{\rm exp}=1/2$，其幂坐标逆函数为 $u/a$，具有所需的 anti-Herglotz 性质。由 Theorem 1、Theorems B、C 及 §4.4 末的唯一性推论，得到指定的 canonical germ。该识别在使用 slit plane 单叶性和实际域之前完成。
+
+\page{6}{验证全部格子的算子上界}
+\step{格子与正函数} 利用共轭对称性，只保存 $(\Re z,|\Im z|)$，保留 $P,C$ 两种状态。\texttt{candidate24.txt} 每行五个整数 $i,j,l,p,H$ 表示
+\[
+ \frac{[i,i+1]\times[j,j+1]}{24\cdot2^l},\qquad
+ p=1\ \text{表示 } P,\quad p=0\ \text{表示 }C,\quad H>0.
+\]
+函数取这一行的整数值。不同格子内部互不相交，边界可以按半开约定分配。以下只用 $|\Im z|\le\pi$ 的部分。
+
+\step{逆函数的误差} $\psi(\{|w|\le0.98\})\subset\Delta$，只需核对实直径的两个端点。由第 6 页，$U(\psi(w))$ 的第 $k$ 个系数模至多 $42/0.98^k$。$k\ge101$ 时可放宽为 $3k/0.98^{k-1}$。前 $100$ 次用小球中的系数误差，故 $|w|\le0.65$ 上，中心的百次多项式对函数和一阶导数的误差分别小于 $10^{-14},10^{-12}$。对二阶导数，在 $0.66$ 圆盘上先估一阶余项再用 Cauchy 估计。所得二阶导数模在半径 $0.30,0.45,0.65$ 的子盘上分别小于 $5.2,8,17$。程序按 $|w|$ 缩短多项式，每次都验证函数和一阶导数的误差小于 $\epsilon=2\cdot10^{-10}$。
+
+\step{一个格子和一个逆支} 以 $z_c$ 为中心，$r_c$ 为半对角线长。按 \eqref{branch} 在中心取 $t_c$，则 $|t-t_c|\le d=|t_c|(e^{r_c/32}-1)$。置 $w_c=\phi(t_c)$，
+\[
+ L=\frac{h(1+h)}{4(|1+ht_c|-hd)(|1-h^2t_c|-h^2d)},\quad
+ d_0=2Ld,\qquad d_w=(|1-w_c^2|+d_0(2|w_c|+d_0))Ld.
+\]
+两个平方根的被开方量实部在整盘为正。由 $|\phi'|\le L|1-\phi^2|$ 和 $|\phi|<1$，先得 $|\phi-w_c|\le d_0$，再代回得 $|\phi-w_c|\le d_w$。程序核对 $|w_c|+d_w<0.65$。令 $g,g'$ 为近似多项式在 $w_c$ 的值与导数，$M_2$ 为上述二阶界。置 $D_1=|g'|+\epsilon$，$m=|g|-\epsilon-d_w(D_1+M_2 d_w/2)>0$，则
+\[
+ |W'|\le J=\frac{(D_1+M_2d_w)(|1-w_c^2|+d_w(2|w_c|+d_w))L(|t_c|+d)}{32m}.
+\]
+以 $\log g$ 为中心，取半径 $r_cJ+\epsilon/(|g|-\epsilon)$ 的外接方框。折回的角度是到 $2\pi\mathbb Z$ 的距离，在分支割线上也为 $1$-Lipschitz。对所有可能相交的目标格取 $H$ 的最大值，乘 $e^{(j-2)/10}J^2$。程序以整数向外覆盖方框，遇到任何未覆盖部分即停止。
+
+\step{无限尾项} 每格 $\Re z<1.6$。记 $t_*=\exp((1.6-s-31\rho)/32)<0.033$。当 $j\ge32$，$|t|\le t_*\alpha^{j-32}$。在 $|t|\le t_*$ 上令 $w_*=h(1+h)t_*/(4(1-0.8t_*))$，由两平方根的实部下界得 $|\phi(t)|\le w_*<0.013$。在此子盘用系数绝对值和界住 $|(U\circ\psi)'|\le M$，则 $|U|\ge1-Mw_*$。取 $D_{\infty}=M(1+w_*^2)h(1+h)/(4(1-Mw_*)(1-ht_*)(1-h^2t_*))$ 为 $|U'/U|$ 的上界。验证得到
+\[
+ D_{\infty}t_*<0.04,\qquad \frac{D_{\infty}^2t_*^2 e^3}{32(1-e^{1/10}\alpha^2)}<0.0082 .
+\]
+故尾项落入 $P$ 的中心方框，代价至多为其中 $H$ 最大值的 $0.0082$ 倍。合并有限项，对全部 $9826$ 格逐行验证了 \eqref{sup}，共检查 $10\,060\,608$ 个有限项。
+
+\page{7}{实际映射与复算}
+\step{零面积推论} 补充证明从辅助系统到实际映射所需的方向。令 $S_0=1,S_1=2$，$S_{n+2}=S_{n+1}+S_n$。由 Buff Lemma 9，对 $i\ge2$，
+\[
+ D^{S_{i-2}}(\pm\alpha^iy)=\pm\alpha^{i-2}G(y),
+ \qquad
+ \begin{cases}
+ y\in B,&i\text{ 为奇数},\\
+ y\in\D_{k-1},&i=2k .
+ \end{cases}
+\]
+符号由迭代决定，保留实际位置的符号。必须检查偶数层的定义域。
+
+若 $\pm\alpha^{2k}y\in K(D)$ 且 $y\in B$，则 $y\in\D_{k-1}$。当 $k=1$，用 $K(D)\cap Z\subset U_0$。当 $k\ge2$，先在奇数层 $2k-1$ 用坐标 $\pm\alpha y$，得到
+\[
+ z'=\pm\alpha^{2k-3}G(\alpha y)\in K(D)\cap\alpha^{2k-2}B
+\]
+因为 $G(\alpha y)\in U_1\subset V$。用归纳假设可在第 $2k-2$ 层继续，利用
+$G(\alpha^{-1}G(\alpha y))=-\alpha^2G(y)$，实际位置变成
+$\pm\alpha^{2k-2}G(y)\in K(D)$。再用归纳假设即有 $G(y)\in\D_{k-2}$，得证。
+
+从 $x\in K(D)$ 以 $y=x/\alpha$ 在第 $1$ 层出发。每次位于第 $i\ge2$ 层时，升层不改变实际位置，退层由上式给出合法的实际迭代。在第 $1$ 层，若实际位置 $x'$ 在 $U_0$ 则升层。若 $x'\in U_1$，则 $G(y)=q(x')=\alpha D(x')\in Z$，退至 $-1$ 后至少连升两次，回到 $1$ 时实际位置为 $D(x')$。若从 $2$ 退到 $0$，实际位置仍在 $K(D)\subset V$，可立即升至 $1$。故辅助轨道有下界 $-1$。但由第 4 页，$S$ 上几乎每点 $D_n\to-\infty$，按初始连续升层次数分解可知 $B$ 上几乎每点的层数也趋于 $-\infty$。从而 $\ar K(D)=0$，由紧性得 $\ar J(D)=0$。本文不处理向单个多项式的转移。
+
+\step{复算} 文件夹 \texttt{certified32} 中，安装 \texttt{python-flint==0.6.0} 并启用 Python 的断言，执行
+\begin{center}\texttt{python3 replay.py 4}\end{center}
+末尾的 $4$ 是进程数。输入仅有 \texttt{center140.txt}、\texttt{candidate24.txt} 及验证程序。\texttt{checkmap.py} 判定无穷维估计，\texttt{verifycells.py} 从解析中心重新构造整格包围。计算使用 Arb 球运算，最终判定直接比较区间与 $98/100$。显示的最大比值约 $0.97683929$，仅便于核对。拟合程序和候选函数的搜索均不参与通过判定。格子验证分别用 96 bit 和 160 bit 精度复算，尚无第三方独立复核。
+
+\step{出处和范围} X. Buff，\href{https://www.math.univ-toulouse.fr/~buff/Preprints/Fibonacci/Fibonacci.pdf}{\emph{Fibonacci fixed point of renormalization}}，ETDS 20 (2000)，§§3.3、4.2--4.4。R. Zhang，\href{https://arxiv.org/pdf/2611.18993v1}{\emph{Zero area of quartic Fibonacci Julia sets}}，arXiv:2611.18993v1，§§2、8--9、11--13。Zhang 的数值结论适用于四阶。本文对 $32$ 阶另行建立并验证了带权算子不等式。$A_N,B_N$ 与组内稿《复 Fibonacci 映射的正负 excursions 与面积》同义。
+\end{document}
