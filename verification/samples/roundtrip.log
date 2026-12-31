@@ -1,0 +1,10 @@
+32 a inverse/forward points 8192 max deviation 2.14033e-08 on r>=.003 2.13174e-13
+32 b inverse/forward points 8192 max deviation 2.14033e-08 on r>=.003 1.95698e-13
+64 a inverse/forward points 16384 max deviation 3.4688e-10 on r>=.003 5.42806e-13
+64 b inverse/forward points 16384 max deviation 3.4688e-10 on r>=.003 5.32914e-13
+128 a inverse/forward points 32768 max deviation 2.58116e-11 on r>=.003 1.44966e-12
+128 b inverse/forward points 32768 max deviation 2.52965e-11 on r>=.003 1.46723e-12
+256 a inverse/forward points 65536 max deviation 1.16633e-11 on r>=.003 2.38856e-12
+256 b inverse/forward points 65536 max deviation 1.17193e-11 on r>=.003 2.39953e-12
+512 a inverse/forward points 131072 max deviation 1.5263e-11 on r>=.003 1.32512e-11
+512 b inverse/forward points 131072 max deviation 1.43588e-11 on r>=.003 1.3312e-11
