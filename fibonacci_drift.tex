@@ -111,17 +111,256 @@ For every even $\ell\ge\ell_0$ one has
  \keyeq{\area J(P_\ell)=0,\qquad \ell_0=10^{1\,000\,000}.}
 \]
 \end{mainthm}
-This threshold is sufficient. We make no assumption of monotonicity
-in $\ell$. To test the area at a fixed degree, we compare the
-probabilities of crossing a given number of levels in opposite directions.
+Theorem~\ref{thm:exc} characterizes positive area at a fixed degree by two
+excursion probabilities. Neither result assumes monotonicity in $\ell$.
 
-\subsection{An excursion criterion for positive area}
-Let $f$ be the central branch of the canonical Fibonacci renormalization two-cycle~\cite{Buff}. Following \cite[Section~2]{Zhang}, we normalize $f$ to have a maximum at the critical point. With $0<\alpha<1$,
+\subsection{Two-branch box mappings and the principal nest}\label{sec:nest}
+We use a two-branch complex box mapping \cite[Definition~1.1]{CDKS}
 \[
- f(0)=1,\qquad f(z)=E(z^\ell),\quad E'(0)<0,\qquad
- f(\alpha f(\alpha z))=-\alpha^2 f(z).
+ D:U_0\sqcup U_1\longrightarrow V .
 \]
-Let $B$ be the immediate basin of the attracting fixed point of $G(z)=f(\alpha^2 z)$ and set $V=\alpha B$. On $B\times\Z$ consider the map
+Here $V,U_0,U_1$ are bounded Jordan disks, $U_0,U_1\Subset V$ and
+$\cl{U_0}\cap\cl{U_1}=\varnothing$.
+Each branch maps properly and holomorphically onto $V$. The central branch
+$D_{\rm c}=D|_{U_0}$ has degree $\ell$ and its only critical point is $0$.
+The lateral branch $D_{\rm s}=D|_{U_1}$ is conformal. The critical orbit
+stays in $U_0\sqcup U_1$ and visits both components. This gives an
+$L$-map in the sense of \cite[Definitions 3 and 4]{Buff}.
+
+Put $\operatorname{Dom}(D^0)=V$. For $k\ge1$, $D^k(z)$ is defined
+exactly when $D^j(z)\in U_0\sqcup U_1$ for $0\le j<k$.
+Write $K(D)=\bigcap_{k\ge0}\operatorname{Dom}(D^k)$ and $J(D)=\partial K(D)$.
+For $d\ge0$, a \emph{puzzle piece} of depth $d$ is a component of
+$\operatorname{Dom}(D^{d+1})$. Write $P_d(D,x)$ for the piece containing $x$,
+$C_d=P_d(D,0)$ and $C_{-1}=V$.
+
+\subhead{Fibonacci combinatorics}
+For $m>d\ge-1$, $C_m$ is a \emph{child} of $C_d$ if
+\[
+ D^{m-d}(C_m)=C_d,\qquad 0\notin D^j(C_m)\quad(0<j<m-d).
+\]
+Following \cite[Definitions 12--14]{Buff}, we call $D$ a \emph{Fibonacci map}
+if each $C_d$ has exactly two children and $D^{m-d}(0)\in C_d\setminus C_m$
+for every child $C_m$ of $C_d$. We assume real symmetry of the domains and
+$D(\bar z)=\overline{D(z)}$. The central branch has the form
+$D_{\rm c}(z)=E(z^\ell)$ with $E$ holomorphic and $E'(0)\ne0$.
+
+\subhead{Principal nest}
+Start with $I^0=V$. For $x\in I^n$ let $\tau_n(x)$ be the least
+$k\ge1$ for which $D^k(x)$ is defined and lies in $I^n$, or $\infty$
+if there is no such $k$. The first return map is $x\mapsto D^{\tau_n(x)}(x)$
+on $\{\tau_n<\infty\}$. Write $\operatorname{Comp}_x$ for the component
+containing $x$. The \emph{central return domain} is
+\[
+ I^{n+1}=\operatorname{Comp}_0\{x\in I^n:\tau_n(x)<\infty\},
+ \qquad I^1=U_0 .
+\]
+The \emph{principal nest} $I^0\supset I^1\supset\cdots$ is infinite by
+\cite[Proposition~6 and Lemma~2]{Buff}.
+
+\clearpage
+\subsection{Fibonacci renormalization and the two-cycle}\label{sec:renorm}
+\subhead{The two return branches}
+By \cite[Propositions 6 and 7]{Buff}, $D(0)\in U_1$ and
+$D^2(0),D^3(0)\in U_0$. Thus $\tau_1(0)=2$ and $\tau_1(D^2(0))=1$.
+Buff's canonical renormalization retains the two return domains visited
+by the critical orbit. Before rescaling, with $U_1^1=P_1(D,D^2(0))$, it is
+\[
+ T_1:I^2\sqcup U_1^1\longrightarrow I^1,\qquad
+ T_1|_{I^2}=(D_{\rm s}\circ D_{\rm c})|_{I^2},\qquad T_1|_{U_1^1}=D_{\rm c}|_{U_1^1}.
+\]
+Here $I^2=C_2$. We omit all other return branches.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=stealth,font=\small]
+\filldraw[fill=wash,draw=mute,line width=.65pt] (0,0) ellipse (3.52 and 1.37);
+\filldraw[fill=white,draw=link,line width=.85pt] (0,0) ellipse (1.98 and .97);
+\filldraw[fill=hair!54,draw=link] (0,0) ellipse (.65 and .48);
+\filldraw[fill=orange!10,draw=orange!58!black] (-1.25,0) ellipse (.42 and .43);
+\filldraw[fill=orange!10,draw=orange!58!black] (2.66,0) ellipse (.47 and .55);
+\draw[hair] (-3.39,0)--(3.39,0);
+\node[text=mute] at (-2.56,.53) {$I^0=V$};
+\node[text=link] at (-.11,.72) {$I^1=U_0$};
+\node[text=link] at (0,.23) {$I^2$};
+\node at (-1.25,.21) {$U_1^1$};
+\node at (2.66,.27) {$U_1$};
+\foreach \x in {-1.25,0,2.66}{\fill[ink] (\x,0) circle(1.55pt);}
+\node[below,inner sep=2pt] at (-1.14,-.037) {$-\alpha$};
+\node[below,inner sep=2pt] at (-.10,-.014) {$0$};
+\node[below,inner sep=2pt] at (2.66,-.014) {$1$};
+\draw[->,link,thick] (.09,-.005) .. controls (1.02,-.78) and (1.88,-.82) .. (2.57,-.02);
+\draw[->,orange!58!black,thick] (2.76,-.02) .. controls (3.06,-1.68) and (-2.15,-1.59) .. (-1.37,-.018);
+\draw[hair] (3.95,-1.15)--(3.95,1.15);
+\node[anchor=west,font=\footnotesize\sffamily\bfseries,text=link] at (4.36,.93) {Central return};
+\node[anchor=west] at (4.36,.38) {$I^2 \xrightarrow{\ D_{\rm c}\ } D_{\rm s}^{-1}(I^1) \xrightarrow{\ D_{\rm s}\ } I^1$};
+\node[anchor=west,font=\footnotesize\sffamily\bfseries,text=orange!58!black] at (4.36,-.40) {Lateral return};
+\node[anchor=west] at (4.36,-.95) {$U_1^1 \xrightarrow{\ D_{\rm c}\ } I^1$};
+\end{tikzpicture}
+\caption{The two returns to $I^1=U_0$ (schematic). The arrows follow
+$0\mapsto1\mapsto-\alpha$ in the phase chosen below. The intermediate domain
+$D_{\rm s}^{-1}(I^1)$ lies in $U_1$.}\label{fig:box}
+\end{figure}
+
+Iterate the construction without rescaling. The return times $(a,b)$
+become $(a+b,a)$ by Figure~\ref{fig:box}. These are first returns
+for $D$ since between successive visits to the old range the orbit
+cannot enter the new range contained in it. Return times are locally constant on the return set since a point
+on the boundary of a puzzle piece cannot later enter it. Each source
+is a whole component by properness of its return branch.
+Starting with $(1,1)$ gives $(S_n,S_{n-1})$ at stage $n\ge1$.
+Thus $I^n$ is Buff's $V_n$ and \cite[Lemma~2]{Buff} gives
+\[
+ I^n=C_{S_{n+1}-3},\qquad
+ T_n:I^{n+1}\sqcup U_n^1\longrightarrow I^n,\qquad
+ T_n|_{I^{n+1}}=D^{S_n},\quad T_n|_{U_n^1}=D^{S_{n-1}},
+\]
+where $U_n^1=P_{S_{n+1}+S_{n-1}-3}(D,D^{S_n}(0))$.
+
+\subhead{Normalization}
+Assume $D(0)=1$. Put $\sigma_D=T_1(0)=D^2(0)$ and
+$M_D(z)=\sigma_D z$. Fibonacci renormalization
+\cite[Definition~15]{Buff} is
+\[
+ \mathcal R_{(2,1)}D=M_D^{-1}\circ T_1\circ M_D:
+ M_D^{-1}(I^2\sqcup U_1^1)\longrightarrow M_D^{-1}(I^1).
+\]
+Its critical value is again $1$. Two representatives define the same
+germ if their filled Julia sets agree and their restrictions to that
+set agree \cite[Definition~7]{Buff}.
+
+\subhead{The two-cycle}
+For each even $\ell\ge4$ there is a unique two-cycle of normalized real
+Fibonacci germs. The phases have the same central germ $f$ at $0$
+and opposite lateral germs at $1$ \cite[Theorem~3 and Theorem~A]{Buff}.
+Choose $D_\ell$ with $D_\ell^2(0)<0$ and write $\varphi$ for its
+lateral branch. In the normalization of \cite[Section~2]{Zhang},
+\[
+ \keyeq{\alpha=\alpha_\ell=-D_\ell^2(0)\in(0,1),\qquad
+         f(0)=1,\qquad f(z)=E(z^\ell),\quad E'(0)<0.}
+\]
+
+\subhead{The Cvitanovi\'c--Fibonacci equation}
+Here $M_{D_\ell}(z)=-\alpha z$. One renormalization sends
+$(f,\varphi)$ to $(f,-\varphi)$ as germs. Thus
+\[
+ f(z)=-\frac{1}{\alpha}\,\varphi(f(-\alpha z))\quad(z\text{ near }0),
+ \qquad -\varphi(w)=-\frac{1}{\alpha}\,f(-\alpha w)\quad(w\text{ near }1).
+\]
+Since $\ell$ is even, $f(-z)=f(z)$ and $\varphi(w)=f(\alpha w)/\alpha$
+near $1$. Substituting $w=f(\alpha z)$ in the latter identity and using
+the central branch equation gives \cite[Section~4.2]{Buff}
+\[
+ \keyeq{f(\alpha f(\alpha z))=-\alpha^2 f(z).}
+\]
+
+\clearpage
+\subsection{The scaling factor and the canonical domains}\label{sec:basin}
+\subhead{Successive critical returns}
+The preceding equation holds as an identity of germs at $0$.
+The two-branch germ $[D_\ell]$ is fixed by $\mathcal R_{(2,1)}^2$.
+For the canonical representative constructed in \cite[Theorem~C]{Buff},
+write $c_k=D_\ell^k(0)$. By \cite[Lemma~9]{Buff},
+\[
+ c_{S_n}=(-1)^{\lfloor(n+1)/2\rfloor}\alpha^n,\qquad
+ \keyeq{\frac{|c_{S_{n+1}}|}{|c_{S_n}|}=\alpha}\quad(n\ge0).
+\]
+In particular $c_1=1$, $c_2=-\alpha$, $c_3=-\alpha^2$ and $c_5=\alpha^3$.
+Thus $\alpha$ is a ratio of distances to $0$ along the critical orbit.
+No ratio of diameters of return domains is assumed.
+
+\subhead{The immediate basin of $G$}
+Use the analytic continuation of $f$ from \cite[Theorem~B]{Buff} and put
+\[
+ q_\alpha(z)=f(\alpha z),\qquad G(z)=f(\alpha^2 z).
+\]
+In Buff's polynomial-like restriction $G:\Omega_G\to G(\Omega_G)$,
+the first positive zero $p_G$ of $q_\alpha$ is an attracting fixed point
+of $G$ \cite[proof of Theorem~B]{Buff}. Here $\Omega_G$ is Buff's
+$W_{\alpha^2}$, given explicitly in Section~\ref{sec:density}. Define
+\[
+ B=\operatorname{Comp}_{p_G}\{y\in\Omega_G:G^k(y)\in\Omega_G\ (k\ge0),
+                  \ G^k(y)\longrightarrow p_G\}.
+\]
+Thus $B$ is the \emph{immediate basin} of $p_G$ for $G$.
+It contains $0$, is a quasidisk and satisfies $G(B)=B$. Substituting
+$\alpha z$ for $z$ in the renormalization equation gives
+$q_\alpha\circ G=-\alpha^2q_\alpha$ near $0$. The identity extends to
+$B$ by \cite[Theorem~B and Lemma~7]{Buff}. Since $p_G$ is a simple zero,
+differentiation at $p_G$ yields $G'(p_G)=-\alpha^2$.
+
+\subhead{The range of the box mapping}
+In the canonical representative the range $V$ is the maximal domain of
+analytic continuation of $f$. By \cite[Theorem~C]{Buff} and
+\cite[(2.5)--(2.8)]{Zhang}, the domains in Figure~\ref{fig:domains} satisfy
+\[
+ \keyeq{V=\alpha B,\qquad
+ U_0=\alpha^2(G|_B)^{-1}(V),\qquad U_1=G(V).}
+\]
+Here $V\Subset B$ and the preimage is taken in $B$. Put $Z_B=\alpha V$.
+Then $0\in U_0\Subset Z_B$ and $U_1$ is the component of
+$(q_\alpha|_V)^{-1}(Z_B)$ containing $1$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\filldraw[draw=mute,fill=wash,line width=.65pt] (0,0) ellipse (3.52 and 1.74);
+\filldraw[draw=link,fill=white,line width=.8pt] (0,0) ellipse (2.71 and 1.34);
+\draw[mute,dashed] (0,0) ellipse (1.96 and .97);
+\filldraw[draw=link,fill=hair!45,line width=.72pt] (0,0) ellipse (1.39 and .68);
+\filldraw[draw=orange!58!black,fill=orange!10,line width=.72pt] (2.30,0) ellipse (.29 and .40);
+\fill[ink] (0,0) circle (1.5pt) (2.30,0) circle (1.5pt);
+\node[below,inner sep=2pt] at (0,0) {$0$};
+\node[below,inner sep=1.5pt] at (2.30,0) {$1$};
+\node at (0,.34) {$U_0=I^1$};
+\node[text=orange!58!black] at (2.18,.55) {$U_1$};
+
+
+\node[text=mute,inner sep=1pt] at (-1.65,.05) {$Z_B$};
+\node[text=link] at (0,1.16) {$V=\alpha B$};
+\node[text=mute] at (0,1.55) {$B$};
+\draw[hair] (3.96,-1.52)--(3.96,1.52);
+\begin{scope}[shift={(7.24,0)}]
+\node[text=mute,font=\footnotesize\sffamily\bfseries] at (0,1.44) {Critical puzzle pieces};
+\draw[mute,semithick] (0,-.17) ellipse (2.57 and 1.19);
+\filldraw[draw=link,fill=wash,semithick] (0,-.17) ellipse (1.82 and .78);
+\filldraw[draw=mute,fill=white,semithick,dashed] (0,-.17) ellipse (1.2 and .50);
+\draw[draw=link,fill=hair!65,semithick] (0,-.17) ellipse (.75 and .27);
+\node[fill=white,inner sep=1pt] at (0,1.02) {$V=I^0=W_0$};
+\node[fill=white,inner sep=1pt,text=link] at (0,.61) {$I^1=C_0$};
+\node[fill=white,inner sep=1pt,text=mute] at (0,.30) {$W_1=C_1$};
+\node[text=link,inner sep=1pt] at (0,-.17) {$I^2=C_2$};
+\end{scope}
+\end{tikzpicture}
+\caption{The canonical domains (left) and the first critical pieces (right),
+shown schematically. Both $U_0$ and $U_1$ map onto $V$ under $D_\ell$.
+The scaled copy $W_1=\alpha^2 V$ lies strictly between $I^1$ and $I^2$.}
+\label{fig:domains}
+\end{figure}
+
+\subhead{The two sequences of critical pieces}
+The lateral sign changes, so the next scale is $+\alpha$.
+Their product is $-\alpha^2$. Since $-V=V$, put $W_j=(-\alpha^2)^jV=\alpha^{2j}V$.
+By \cite[Lemmas 2 and 10]{Buff},
+\[
+ I^n=C_{S_{n+1}-3}\quad(n\ge0),\qquad
+ W_j=C_{S_{2j}-2}\quad(j\ge0).
+\]
+In particular $I^0=W_0=V$. For $j\ge1$, the inequality
+$S_{2j}-3<S_{2j}-2<S_{2j+1}-3$ and nesting \cite[Section~2.3]{Zhang} give
+\[
+ \keyeq{I^{2j}\Subset W_j\Subset I^{2j-1}.}
+\]
+
+\clearpage
+\subsection{An excursion criterion for positive area}
+We use the scales $\alpha^i B$, $i\in\Z$. The odd levels $i=2j+1$
+with $j\ge0$ are precisely the domains $W_j$.
+When $y\in V$, an ascent preserves the point since
+$\alpha^i y=\alpha^{i+1}(y/\alpha)$. For a descent,
+$D_\ell(\alpha^2 y)=G(y)$ whenever $\alpha^2 y\in U_0$. This is a
+change from level $2$ to level $0$. Formula~\eqref{iterate} specifies the
+corresponding iterates and domains at higher levels. Define the walk on $B\times\Z$ by
 \begin{equation}\label{walk}
  (y,i)\longmapsto
  \begin{cases}
@@ -129,13 +368,13 @@ Let $B$ be the immediate basin of the attracting fixed point of $G(z)=f(\alpha^2
  (G(y),i-2),& y\in B\setminus V .
  \end{cases}
 \end{equation}
-An ascent corresponds to a smaller spatial scale. Choose $y$ with
-normalized area $m_B$ on $B$. Write $I_n$ for the level after $n$ steps
-from $(y,0)$. For $N\ge1$ define the two unconditional probabilities
+Write $m_B(E)=\area(E)/\area(B)$ for measurable $E\subset B$.
+Let $L_n=L_n(y)$ be the level after $n$ steps from $(y,0)$, with $L_0=0$.
+For $N\ge1$ define the two unconditional probabilities
 \begin{equation}\label{ab}
 \begin{aligned}
- A_N&=m_B\{y:\ \exists n\ge1,\ I_n\ge N,\ I_j>0\ (1\le j\le n)\},\\
- B_N&=m_B\{y:\ \exists n\ge1,\ I_n\le-N,\ I_j<0\ (1\le j\le n)\}.
+ A_N&=m_B\{y\in B:\ \exists n\ge1,\ L_n\ge N,\ L_j>0\ (1\le j\le n)\},\\
+ B_N&=m_B\{y\in B:\ \exists n\ge1,\ L_n\le-N,\ L_j<0\ (1\le j\le n)\}.
 \end{aligned}
 \end{equation}
 An excursion ends on returning to or crossing zero. In particular,
@@ -160,9 +399,9 @@ A comparison in the opposite direction at one depth gives a sufficient
 condition for zero area.
 
 \begin{cor}[A sufficient condition for zero area]\label{intro:neg}
-Let $K_*$ bound $|\varphi'(z)/\varphi'(w)|^2$ for all $z,w\in V$
-and all univalent $\varphi$ on the slit plane $\Omega_*$ of
-\sectref{app:local}. If for some integer $n\ge2$
+Set $\xi=f(\alpha^2)$ and $\Omega_*=\C\setminus((-\infty,-\xi/\alpha^2]\cup[\xi/\alpha,\infty))$.
+Let $K_*$ bound $|\psi'(z)/\psi'(w)|^2$ for all $z,w\in V$ and all univalent
+$\psi$ on $\Omega_*$ as in \sectref{app:local}. If for some integer $n\ge2$
 \begin{equation}\label{intro:single}
  \keyeq{K_* A_{2n+3}<\alpha^{10}B_{2n+3},}
 \end{equation}
@@ -172,13 +411,16 @@ A single inequality $A_N<B_N$ omits the distortion factor.
 Proposition~\ref{prop:pair} gives geometric tests for either strict
 sign, and Proposition~\ref{tree} uses only local distortion estimates.
 
-Put $S_B=B\setminus V$. A first return of the position coordinate to
-$S_B$ consists of a descent and $r(y)$ successive ascents. The
-return count and return map are given by
+\subhead{Displacement per return}
+Start at $y\in S_B=B\setminus V$. After one descent the position is $G(y)$.
+If $G(y)\ne0$, there is a unique $r=r(y)\ge0$ with
+$G(y)\in\alpha^r S_B$ since $\alpha^j B$ decreases to $\{0\}$.
+Thus the first return of the position to $S_B$ takes $1+r$ steps and
+changes the level by $r-2$. Its return map $F_B:S_B\to S_B$ is given by
 \begin{equation}\label{induce}
  r(y)=\max\{j\ge0:G(y)\in\alpha^j B\},\qquad F_B(y)=\alpha^{-r(y)}G(y).
 \end{equation}
-We omit boundaries, zero and all their preimages, a null set.
+We omit zero, the boundaries and their iterated preimages, a null set.
 Proposition~\ref{stationary} constructs an absolutely continuous
 $F_B$-invariant probability $\nu_\ell$ by Cesàro averaging. The mean
 displacement per return is
@@ -215,7 +457,6 @@ converges for negative drift and both diverge for zero drift
 gives a criterion on selected levels. By Proposition~\ref{converse},
 \eqref{intro:single} holds at some depth exactly when $d_\ell<0$.
 
-\clearpage
 \subsection{The limit drift}
 All logarithms are natural. The time unit is one return to $S_B$ throughout.
 \begin{mainthm}[Logarithmic drift]\label{thm:limit}
@@ -254,6 +495,7 @@ These imply zero area at the three degrees. They leave the
 intervening degrees open. Appendix~\ref{sec:experiments} separates
 interval bounds from estimates along finite orbits.
 
+\clearpage
 \subsection{Background and comparison with landing areas}
 The quadratic case follows from the zero-area theorem of Lyubich~\cite{Lyubich}
 and the Fibonacci analysis in~\cite{LM}. For the general area problem,
@@ -277,7 +519,10 @@ to $S_B$ and the reference measure is planar area.
 
 Runze Zhang~\cite[Sections 2--7]{Zhang} gives a sufficient condition for zero area for the canonical Fibonacci map of each even degree $\ell\ge4$. The condition compares a landing area with a distortion-weighted loss area. He verifies it in degree four \cite[Proposition 12.1]{Zhang}. The possibility of positive area at high degrees is discussed in \cite[Remark 1.2]{Zhang}. A gap in an earlier argument is recorded in \cite{NS}.
 
-To compare the two stopping rules, write $W_j=(-\alpha^2)^j V=\alpha^{2j+1}B$ and let $D_\ell$ denote the canonical two-branch map in \eqref{canonical}. In the notation of \cite[(6.1)--(6.2)]{Zhang},
+For the canonical map $D_\ell$ the homothetic neighborhoods used by
+Zhang are $W_j=(-\alpha^2)^jV=\alpha^{2j+1}B$ for $j\ge0$.
+See Figure~\ref{fig:domains} for their relation to the principal nest.
+In the notation of \cite[(6.1)--(6.2)]{Zhang},
 \[
  2\alpha^4 a_j=\area\{z\in W_1:D_\ell^n(z)\in W_j
                   \text{ for some defined }n\ge0\}.
@@ -289,6 +534,7 @@ The convergence $a_j\to0$ characterizes zero area, while
 $\sum_j a_j<\infty$ characterizes strictly negative drift.
 In the latter case $a_j\asymp_\ell e^{-2j\chi_\ell}$.
 
+\Needspace{8\baselineskip}
 \subsection{Structure of the proofs}
 \subhead{At fixed degree}
 Sections~\ref{sec:branches}--\ref{sec:cross} compare successive excursion probabilities, pass between the canonical map and the polynomial, and prove Theorems~\ref{thm:exc} and~\ref{thm:sign}. Section~\ref{app:local} gives finite-depth versions. A second test uses a weighted Perron--Frobenius inequality on the actual return domain. Proposition~\ref{weightediff} gives its converse.
@@ -304,6 +550,7 @@ at three fixed degrees. The only appendix, Appendix~\ref{sec:experiments},
 collects numerical results and diagnostics. The proofs of the interval
 bounds are in the main text.
 
+\clearpage
 \subsection{Notation}
 For positive quantities, $U\asymp_\ell V$ means that $U/V$ is bounded
 above and away from zero by constants allowed to depend on $\ell$.
@@ -312,8 +559,16 @@ above and away from zero by constants allowed to depend on $\ell$.
 \begin{tabular}{@{}p{.31\linewidth}p{.64\linewidth}@{}}
 \toprule
 Symbol & Meaning\\\midrule
-$B,\ V=\alpha B,\ S_B=B\setminus V$ & Basin, inner domain and first return domain in the $y$ coordinate.\\
-$I_n,\ r,\ d_\ell,\ \chi_\ell$ & Level at step $n$, ascents per return, mean displacement per return and exponential rate of $B_N/A_N$ per level.\\
+$D_\ell:U_0\sqcup U_1\to V$ & Canonical box mapping with $D_\ell(0)=1$ and $D_\ell^2(0)=-\alpha$.\\
+$S_0=1,\ S_1=2,\ S_{n+2}=S_{n+1}+S_n$ & Fibonacci return times, with the indexing used throughout.\\
+$T_n,\ I^{n+1},\ U_n^1$ & Two-branch restriction of first return to $I^n$, its central and lateral domains ($n\ge1$).\\
+$\sigma_D=D^2(0),\ M_D(z)=\sigma_D z$ & Signed scale and change of coordinates for one renormalization. For $D_\ell$ the scale is $-\alpha$.\\
+$I^n=C_{S_{n+1}-3},\ W_j=C_{S_{2j}-2}$ & Principal nest and homothetic neighborhoods, respectively. Both start at $V$.\\
+$q_\alpha(z)=f(\alpha z),\ G(z)=f(\alpha^2z)$ & Auxiliary maps. On $B$ they satisfy $q_\alpha\circ G=-\alpha^2q_\alpha$.\\
+$Z_B=\alpha V,\ U_1=q_\alpha(Z_B)$ & Components of the immediate basin of a two-cycle of $q_\alpha:V\to B$.\\
+$B,\ V=\alpha B,\ S_B=B\setminus V$ & Immediate basin for $G$, range of $D_\ell$ and return domain for the walk.\\
+$A_N,\ B_N$ & Probabilities under $m_B$ of a positive or negative excursion to depth $N$, respectively, as in \eqref{ab}.\\
+$L_n,\ r,\ d_\ell,\ \chi_\ell$ & Level at step $n$, ascents per return, mean displacement per return and exponential rate of $B_N/A_N$ per level.\\
 $m_B,\ \nu_\ell,\ \mu_\ell$ & Normalized area on $B$, invariant probability on $S_B$ and its projection under $\pi_\ell$.\\
 $a=\alpha^\ell,\ \rho=-\log a$ & Scale and logarithmic scale in the power coordinate $X=\pi_\ell(y)$.\\
 $u=E^{-1},\ x_0=u(0),\ ax_0$ & Inverse, center of normalization and projection of the attracting fixed point of $G$, respectively.\\
@@ -325,7 +580,12 @@ $\Lambda_\ell=\log\ell,\ L$ & Logarithm of the degree and the limit of $c_\ell x
 \bottomrule
 \end{tabular}
 \end{center}
-The auxiliary set $S$ of Section~\ref{sec:tails} is in the $X$ coordinate. Section~\ref{app:local} uses $S$ locally for $S_B$.
+\subhead{Local notation}
+Sections~\ref{sec:cross}, \ref{app:local} and~\ref{abhigh} abbreviate
+$S_B$ to $S$ when working on the return domain. The auxiliary set $S$
+in Section~\ref{sec:tails}, equation~\eqref{disk}, is in the $X$ coordinate. In Section~\ref{sec:polynomial},
+$W^0,W^1$ denote the two source domains for a restriction of the
+polynomial. The index in $W_j$ always denotes a depth for $D_\ell$.
 
 \subhead{Numerical results}
 The cell counts for the fixed-degree inequalities are in Table~\ref{tab:verified}.
@@ -351,12 +611,13 @@ For the restrictions on the depth in Zhang's test see Table~\ref{tab:depth}.
 \division{I}{Excursions and area}{Excursions, Julia sets and drift at fixed degree}
 % ---- excursions ----
 \section{First passages and the canonical map}\label{sec:branches}
-\subsection{The two branches}
-We recall the construction in \cite[Theorems B and C, Lemmas 6--9]{Buff}. All domains in this section refer to a fixed even order $\ell\ge4$. Write
-\[
- q_\alpha(z)=f(\alpha z),\qquad Z_B=\alpha V=\alpha^2B .
-\]
-The domains $B$ and $V$ are quasidisks, $V\Subset B$, and $B$ is invariant under multiplication by an $\ell$th root of unity. The maps $G:B\to B$ and $q_\alpha:V\to B$ are proper of degree $\ell$, ramified only at zero. The canonical map with positive lateral sign is
+\subsection{The canonical domains and the two branches}\label{sec:canonical}
+Recall the immediate basin $B$ of $G$ and the range $V=\alpha B$ from
+Section~\ref{sec:basin}. They are quasidisks invariant under multiplication
+by any $\ell$th root of unity. The maps $q_\alpha:V\to B$ and $G:B\to B$
+are proper of degree $\ell$ and ramified only at zero. Put $Z_B=\alpha V=\alpha^2 B$.
+By \cite[Theorems B and C, Lemmas 6--9]{Buff}, the canonical representative
+with $D_\ell^2(0)=-\alpha$ is
 \begin{equation}\label{canonical}
 \begin{gathered}
  D_\ell:U_0\sqcup U_1\longrightarrow V,\qquad
@@ -364,14 +625,22 @@ The domains $B$ and $V$ are quasidisks, $V\Subset B$, and $B$ is invariant under
  D_\ell|_{U_0}=f,\qquad D_\ell|_{U_1}=q_\alpha/\alpha .
 \end{gathered}
 \end{equation}
-This is Zhang's $D$ in \cite[(2.7)--(2.8)]{Zhang}, with $Z_B$ denoting his $Z$. Here $U_0\Subset Z_B$, $U_1\Subset V$, $Z_B\cap U_1=\varnothing$, $1\in U_1$, and $q_\alpha:U_1\to Z_B$ is conformal. Denote by $K(D_\ell)$ the set on which all iterates are defined. It is compact by properness and compact containment. We write $J(D_\ell)=\partial K(D_\ell)$. The physical iterate $D_\ell^n$ is defined only when the first $n$ steps are taken in the indicated source domains. An analytic continuation of a branch need not be an iterate on its enlarged domain.
+Here $(G|_B)^{-1}(V)$ is the full preimage in $B$.
+The two components of the immediate basin of the attracting two-cycle of
+$q_\alpha:V\to B$ are $Z_B$ and $U_1$. In particular $Z_B\cap U_1=\varnothing$,
+$1\in U_1\Subset V$, and $q_\alpha:U_1\to Z_B$ is conformal.
+Moreover $U_0\Subset Z_B$. This is Zhang's $D$ in \cite[(2.7)--(2.8)]{Zhang},
+with $Z_B$ denoting his $Z$. The compact containment of the sources
+and properness give compactness of $K(D_\ell)$. When iterating $D_\ell$
+we use only the two sources in \eqref{canonical}. Analytic continuation
+of $f$ to $V$ does not enlarge the domain of an iterate.
 
 The identities
 \begin{equation}\label{special}
  (G|_B)^{-1}(U_1)=V,\qquad G:\mathcal R=\alpha^{-1}U_1\longrightarrow Z_B
  \ \text{is conformal}
 \end{equation}
-follow from the degree of $G|_V$ and $G(y)=q_\alpha(\alpha y)$. In particular $\mathcal R\subset S_B$. We always take preimages of subsets of $B$ under $G|_B$. A branch in a first-passage problem is called full if the position at the end of the passage ranges over $B$.
+follow from the degree of $G|_V$ and $G(y)=q_\alpha(\alpha y)$. In particular $\mathcal R\subset S_B$. Unless stated otherwise, $G^{-1}$ denotes full preimage in $B$. A branch in a first-passage problem is called full if the position at the end of the passage ranges over $B$.
 
 \begin{figure}[ht]
 \centering
@@ -399,7 +668,13 @@ follow from the degree of $G|_V$ and $G(y)=q_\alpha(\alpha y)$. In particular $\
 \end{figure}
 
 \subsection{Inverse branches for first passages}
-Let $H$ denote an inverse branch of the first passage from a level to the next higher level. Let $L$ denote an inverse branch of a completed negative excursion, from its starting level back to that level. Here we consider only completed passages. Reading the subscripts in forward time gives
+Start the walk \eqref{walk} at level $0$. Stop at its first visit to $1$.
+On the set of points that reach $1$, the initial and final positions
+define a map into $B$. Write $H$ for any of its inverse branches.
+For a negative excursion, stop at the first return to $0$ after an
+initial descent. Write $L$ for an inverse branch of this second map.
+Both constructions are unchanged by translation of the levels.
+With subscripts in forward order,
 \begin{equation}\label{decomp}
  H=P_{\rm up}\ \text{or}\ H=L\circ H_3,\qquad
  P_{\rm up}(w)=\alpha w,\qquad G\circ L=H_1\circ H_2 .
@@ -617,6 +892,7 @@ $c=K_{\rm dis}^{-1}$ and $C=K_{\rm dis}$, and $b=\alpha^2$.
 For a general complex nest, the uniform first-hit estimates and the
 identification of the surviving set must be established separately.
 
+\Needspace{10\baselineskip}
 \subsection{The filled Julia set}
 \begin{prop}[Area of the nonescaping set]\label{KvsA}
 We have $K(D_\ell)=J(D_\ell)$ and
@@ -627,8 +903,14 @@ We have $K(D_\ell)=J(D_\ell)$ and
 \]
 \end{prop}
 \begin{proof}
-Let $\cA$ be the intersection of the decreasing positive events in \eqref{ab}. Put
-$\mathcal V_j=(G|_B)^{-(j+1)}V$ for $j\ge-1$. These domains contain $V$ and coincide with $A_j$ of \cite[(2.7)]{Zhang}. We reserve $A_N$ for the probabilities in \eqref{ab}. In the indexing of the introduction, Buff's Lemma~9 gives
+Let $\cA$ be the intersection of the decreasing positive events in \eqref{ab}.
+For the even levels define $\mathcal V_{-1}=V$ and
+$\mathcal V_j=(G|_B)^{-1}(\mathcal V_{j-1})$ for $j\ge0$.
+Since $G(V)=U_1\subset V$, they increase and contain $V$.
+These are Zhang's $A_j$ \cite[(2.7)]{Zhang}. We reserve $A_N$ for \eqref{ab}.
+By \cite[Lemma~10]{Buff}, the critical piece of depth $S_{i-1}-2$
+is $\alpha^i B=W_k$ for $i=2k+1\ge3$ and $\alpha^{2k}\mathcal V_{k-1}$
+for $i=2k\ge2$. On these pieces \cite[Lemma~9]{Buff} gives
 \begin{equation}\label{iterate}
  D_\ell^{S_{i-2}}(\pm\alpha^i y)=
  (-1)^{\lfloor(i-1)/2\rfloor}\alpha^{i-2}G(y)
@@ -637,7 +919,10 @@ $\mathcal V_j=(G|_B)^{-(j+1)}V$ for $j\ge-1$. These domains contain $V$ and coin
  y\in\mathcal V_{k-1},&i=2k\ge2 .
  \end{cases}
 \end{equation}
-At level $i$ the position $y$ represents a point $\pm\alpha^i y$. Keep the sign of the actual point until the next descent. An ascent preserves the represented point. A descent realizes the iterate in \eqref{iterate}. Both input signs give the same image.
+Indeed the central iterate at time $S_{i-2}$ has absolute scale $\alpha^{i-2}$.
+In its source coordinate, $\pm\alpha^iy/\alpha^{i-2}=\pm\alpha^2y$,
+so evenness gives $f(\pm\alpha^2y)=G(y)$. This explains the change
+$i\mapsto i-2$. At level $i$ the position $y$ represents a point $\pm\alpha^i y$. Keep the sign of the actual point until the next descent. An ascent preserves the represented point. A descent realizes the iterate in \eqref{iterate}. Both input signs give the same image.
 
 For $y\in\cA$, start at level $1$ with point $\alpha y$. After the first ascent the level stays at least $2$. At even level $2k$ there must be an ascent after at most $k-1$ consecutive descents. Hence some $G^j(y)$ of the current coordinate lies in $V$ with $0\le j\le k-1$. Since $G(V)\subset V$, the even-level domain condition holds. Infinitely many descents give unbounded iteration times. An infinite final run of ascents represents zero. Thus $\alpha\cA\subset K(D_\ell)$ modulo null sets.
 
@@ -673,8 +958,10 @@ The landing sets decrease with $j$. A point with only finitely many defined iter
 For fixed even $\ell\ge4$, $\area J(P_\ell)>0$ if and only if $\area K(D_\ell)>0$.
 \end{prop}
 
-Following the return times in \cite[Section~4.1, after Definition~14]{Buff},
-we construct a restriction $R$ of two iterates of $P_\ell$.
+We first construct a two-branch restriction with times $(5,3)$,
+following \cite[Section~4.1, after Definition~14]{Buff}. The return to
+its central domain gives the pair $(5+3,5)=(8,5)$ as in
+Section~\ref{sec:renorm}. We denote this second restriction by $R$.
 We will show that its critical tableau agrees with that of $D_\ell$.
 This permits us to compare $K(R)$ and $K(D_\ell)$ by quasiconformal
 conjugacy. A separate argument identifies $J(P_\ell)$, up to a null
@@ -708,46 +995,48 @@ exactly that $u(t)$ lies in the disk of diameter $[u(1),u(-1)]$.
 Use reflection for the lower half and monotonicity for the diameter.
 \end{proof}
 
-Let $\mathcal B=\{|w|<e_0\}$ and put
+Our first range is the disk $\mathbb B_P=\{w:|w|<e_0\}$. To construct
+the branches of $P^5$ and $P^3$ over this disk, we solve for $z^\ell$
+on the central branch and for $z$ on the univalent branch. Put
 \[
  A(w)=r_0(r_0(w)),\quad J_0(w)=r_0(-r_0(w)),\quad
- L_0(w)=-r_0(-A(w)),\quad C_0(w)=c-A(J_0(w)).
+ \Psi_s(w)=-r_0(-A(w)),\quad \Psi_c(w)=c-A(J_0(w)).
 \]
 On $[-a_0,a_0]$, $J_0$ decreases from $a_0$ to $e_0$. The strictly concave increasing function $A$ satisfies $A(-a_0)=b_0$, $A(z_3)=c$ and $A(a_0)=r_0(b_0)$. Thus $r_0(b_0)+b_0<2A(0)<2c$. Consequently $b_0<A(J_0(w))<2c-b_0$ for real
 $|w|\le e_0$. Together with $e_0<z_3$ this gives
 \[
  e_0<J_0(w)<a_0,\qquad b_0<A(w)<c,\qquad
- -e_0<L_0(w)<0,\qquad |C_0(w)|<c-b_0=e_0^\ell .
+ -e_0<\Psi_s(w)<0,\qquad |\Psi_c(w)|<c-b_0=e_0^\ell .
 \]
-The indicated compositions are univalent on a neighborhood of $\cl{\mathcal B}$, since each root is univalent off its cut, all intermediate real arguments are admissible, and nonreal arguments remain nonreal. Lemma~\ref{disklemma} gives
+The indicated compositions are univalent on a neighborhood of $\cl{\mathbb B_P}$, since each root is univalent off its cut, all intermediate real arguments are admissible, and nonreal arguments remain nonreal. Lemma~\ref{disklemma} gives
 \[
- L_0(\cl{\mathcal B})\subset\mathcal B,\qquad
- |C_0|< e_0^\ell,\quad \Re J_0>e_0\quad\text{on }\cl{\mathcal B}.
+ \Psi_s(\cl{\mathbb B_P})\subset\mathbb B_P,\qquad
+ |\Psi_c|< e_0^\ell,\quad \Re J_0>e_0\quad\text{on }\cl{\mathbb B_P}.
 \]
-Since $J_0(z_5)=z_3$, we have $C_0(z_5)=0$. Set
+Since $J_0(z_5)=z_3$, we have $\Psi_c(z_5)=0$. Set
 \[
- U^0=\{z:z^\ell\in C_0(\mathcal B)\},\qquad U^1=L_0(\mathcal B).
+ U^0=\{z:z^\ell\in \Psi_c(\mathbb B_P)\},\qquad U^1=\Psi_s(\mathbb B_P).
 \]
-The full preimage of the Jordan disk $C_0(\mathcal B)$ under the power map is a single Jordan disk containing zero. Both domains are compactly contained in $\mathcal B$. If $z^\ell=C_0(w)$, then $P(z)=-A(J_0(w))$, $P^2(z)=r_0(J_0(w))$, $P^3(z)=J_0(w)$ and $P^5(z)=w$. If $z=L_0(w)$, then $P^3(z)=w$. On $\cl{U^0}$ the third image
+The full preimage of the Jordan disk $\Psi_c(\mathbb B_P)$ under the power map is a single Jordan disk containing zero. Both domains are compactly contained in $\mathbb B_P$. If $z^\ell=\Psi_c(w)$, then $P(z)=-A(J_0(w))$, $P^2(z)=r_0(J_0(w))$, $P^3(z)=J_0(w)$ and $P^5(z)=w$. If $z=\Psi_s(w)$, then $P^3(z)=w$. On $\cl{U^0}$ the third image
 therefore has real part greater than $e_0$, whereas $P^3(\cl{U^1})
-=\cl{\mathcal B}$. In particular the two closed domains are disjoint. The maps
+=\cl{\mathbb B_P}$. In particular the two closed domains are disjoint. The maps
 \[
- F_c=P^5:U^0\to\mathcal B,\qquad F_s=P^3:U^1\to\mathcal B
+ F_c=P^5:U^0\to\mathbb B_P,\qquad F_s=P^3:U^1\to\mathbb B_P
 \]
 are proper of degrees $\ell$ and $1$, respectively.
 
 \subsection{The return times and the phase}
-For comparison with \cite{LM} write $u_i=S_{i-1}$, $i\ge1$. Let $\lambda(n)$ be the least index in the expansion of $n>0$ as a sum of nonconsecutive $u_i$, with $\lambda(0)=+\infty$. This notation is confined to this section. Put $T_m=\{n\ge0:\lambda(n)\ge m\}$. The $j$th element of $T_m$, starting with $j=0$, is obtained by increasing every index of $j$ by $m-1$. Indeed the largest differing digit determines the order. For $m\ge2$, the gap following $n\in T_m$ is $u_{m-1}$ if $\lambda(n)=m$, and $u_m$ otherwise. To see this, add $1$ before shifting indices. A vacant first digit allows insertion of $u_1$, after which adjacent digits are carried using the Fibonacci recurrence. An occupied first digit requires $u_1+1=u_2$ first. After shifting, this changes the sum by $u_{m+1}-u_m=u_{m-1}$. In the latter case the next time lies in $T_{m+1}$.
+For comparison with \cite{LM} write $u_i=S_{i-1}$, $i\ge1$. Let $\lambda(n)$ be the least index in the expansion of $n>0$ as a sum of nonconsecutive $u_i$, with $\lambda(0)=+\infty$. This notation is confined to this section. Put $\mathcal N_m=\{n\ge0:\lambda(n)\ge m\}$. The $j$th element of $\mathcal N_m$, starting with $j=0$, is obtained by increasing every index of $j$ by $m-1$. Indeed the largest differing digit determines the order. For $m\ge2$, the gap following $n\in \mathcal N_m$ is $u_{m-1}$ if $\lambda(n)=m$, and $u_m$ otherwise. To see this, add $1$ before shifting indices. A vacant first digit allows insertion of $u_1$, after which adjacent digits are carried using the Fibonacci recurrence. An occupied first digit requires $u_1+1=u_2$ first. After shifting, this changes the sum by $u_{m+1}-u_m=u_{m-1}$. In the latter case the next time lies in $\mathcal N_{m+1}$.
 
 By \cite[Remark 3.1 and Lemma 3.2]{LM}, the leftmost and rightmost
-points with indices in $T_4$ are $z_5$ and $z_{13}$. The involution
+points with indices in $\mathcal N_4$ are $z_5$ and $z_{13}$. The involution
 exchanging the real branches is $x\mapsto-x$, so
-$0<z_{13}<|z_5|<e_0$. Thus all $z_n$ with $n\in T_4$ lie in
-$\mathcal B$. For $n>0$, \cite[Lemma 2.1]{LM} gives $z_n<0$
+$0<z_{13}<|z_5|<e_0$. Thus all $z_n$ with $n\in \mathcal N_4$ lie in
+$\mathbb B_P$. For $n>0$, \cite[Lemma 2.1]{LM} gives $z_n<0$
 precisely when $\lambda(n)$ is $0$ or $1$ modulo $4$.
 
 If $\lambda(n)=4$, the signs at $n,n+1,n+2$ are $-,-,+$.
-Consequently $z_n=L_0(z_{n+3})\in U^1$.
+Consequently $z_n=\Psi_s(z_{n+3})\in U^1$.
 If $\lambda(n)\ge5$, including $n=0$, the signs at
 $n+1,\ldots,n+4$ are $-,+,+,-$. Writing $w=z_{n+5}$ and taking
 the corresponding real inverse branches gives
@@ -755,23 +1044,34 @@ the corresponding real inverse branches gives
  z_{n+4}=-r_0(w),\quad z_{n+3}=J_0(w),\quad
  z_{n+2}=r_0(J_0(w)),\quad z_{n+1}=-A(J_0(w)).
 \]
-It follows that $z_n^\ell=C_0(w)$, so $z_n\in U^0$.
+It follows that $z_n^\ell=\Psi_c(w)$, so $z_n\in U^0$.
 The map with branches $F_c,F_s$ therefore follows the critical orbit
-at exactly the successive times in $T_4$.
+at exactly the successive times in $\mathcal N_4$.
 
-To obtain the phase of \eqref{canonical} take
+The critical value of $F_c$ is $z_5\in U^1$, and $F_s(z_5)=z_8\in U^0$.
+The next return from $z_8$ uses $F_c$ alone. Pulling back $U^0$ along
+these two itineraries gives
 \[
  Y=F_s^{-1}(U^0),\qquad W^0=F_c^{-1}(Y),\qquad
  W^1=\operatorname{Comp}_{z_8}F_c^{-1}(U^0).
 \]
-Here $\operatorname{Comp}_x$ denotes the component containing $x$. Since $F_s(z_5)=z_8\in U^0$, the domain $Y\Subset U^1$ contains the critical value of $F_c$, and $W^0$ is a single disk. Since $z_5\notin\cl{U^0}$ and $F_c(z_8)=z_{13}\in U^0$, the specified component $W^1$ maps conformally onto $U^0$. The two closures are disjoint and compactly contained in $U^0$. In particular the two branches have a common range,
+These choices give the itineraries of Figure~\ref{fig:box},
+\[
+ W^0\xrightarrow{\ F_c\ }Y\xrightarrow{\ F_s\ }U^0,\qquad
+ W^1\xrightarrow{\ F_c\ }U^0 .
+\]
+Since $Y\Subset U^1$ contains the critical value of $F_c$, $W^0$ is a single disk. Since $z_5\notin\cl{U^0}$ and $F_c(z_8)=z_{13}\in U^0$, the specified component $W^1$ maps conformally onto $U^0$. The two closures are disjoint and compactly contained in $U^0$. In particular the two branches have a common range,
 \begin{equation}\label{polyR}
  R:W^0\sqcup W^1\to U^0,\qquad R|_{W^0}=F_s\circ F_c=P^8,\qquad R|_{W^1}=P^5.
 \end{equation}
-When $\lambda(n)=5$, $z_n<0$ and $n+5\in T_6$. All such $z_n$ belong to the same negative real branch $W^1$.
+For this box mapping the principal nest starts at $I^0(R)=U^0$ and
+$I^1(R)=W^0$. The superscripts in $W^0,W^1$ label branches of $R$.
+The subscript in $W_j$ always denotes a depth for $D_\ell$.
+
+When $\lambda(n)=5$, $z_n<0$ and $n+5\in \mathcal N_6$. All such $z_n$ belong to the same negative real branch $W^1$.
 Indeed $U^0\cap\R$ is an interval to the right of $z_5$. On this interval
-$C_0$ is positive, since it is increasing and $C_0(z_5)=0$. Thus
-$w\mapsto-C_0(w)^{1/\ell}$ gives a single continuous lift through $z_8$. When $\lambda(n)\ge6$, $\lambda(n+5)=4$ and $n+8\in T_5$, so $z_{n+5}\in Y$ and $z_n\in W^0$. Hence $R^j(0)=z_{t_j}$, where $(t_j)_{j\ge0}$ enumerates $T_5$. The critical orbit of $R$ stays in the domain and visits both branches.
+$\Psi_c$ is positive, since it is increasing and $\Psi_c(z_5)=0$. Thus
+$w\mapsto-\Psi_c(w)^{1/\ell}$ gives a single continuous lift through $z_8$. When $\lambda(n)\ge6$, $\lambda(n+5)=4$ and $n+8\in \mathcal N_5$, so $z_{n+5}\in Y$ and $z_n\in W^0$. Hence $R^j(0)=z_{t_j}$, where $(t_j)_{j\ge0}$ enumerates $\mathcal N_5$. The critical orbit of $R$ stays in the domain and visits both branches.
 
 \begin{lemma}[Intermediate images]\label{firstpoly}
 For $z\in W^i$ the first return time to $U^0$ is $\sigma_i$, where
@@ -786,17 +1086,17 @@ $\mathcal T_R\cap U^0=K_R$ and
 $\mathcal T_R\subset\bigcup_{j=0}^7P^{-j}(K_R)$.
 \end{lemma}
 \begin{proof}
-Put $w=F_c(z)\in\mathcal B$. The first four images of $z$ are
+Put $w=F_c(z)\in\mathbb B_P$. The first four images of $z$ are
 \[
  -A(J_0(w)),\quad r_0(J_0(w)),\quad J_0(w),\quad -r_0(w).
 \]
-Each lies outside $\cl{\mathcal B}$. Indeed $\Re J_0(w)>e_0$ and
+Each lies outside $\cl{\mathbb B_P}$. Indeed $\Re J_0(w)>e_0$ and
 for $\Re t>-a_0$ one has $|r_0(t)|>a_0$ and $\Re r_0(t)>0$, since
 $c-a_0=a_0^\ell$. This also gives $|A(t)|>a_0$.
 For $z\in W^1$ the fifth image belongs to $U^0$.
 For $z\in W^0$ it belongs to $Y\subset U^1$, disjoint from $U^0$.
-Writing $w=L_0(w')$ with $w'\in U^0$, the next two images are
-$-A(w')$ and $r_0(w')$, both outside $\cl{\mathcal B}$.
+Writing $w=\Psi_s(w')$ with $w'\in U^0$, the next two images are
+$-A(w')$ and $r_0(w')$, both outside $\cl{\mathbb B_P}$.
 The eighth image is $w'$.
 
 Properness and compact containment give compactness of $K_R$ and of
@@ -809,13 +1109,10 @@ steps remain to $K_R$.
 
 \subsection{Fibonacci combinatorics}
 We verify the hypotheses of \cite[Theorem 3, first assertion]{Buff}.
-For either $R$ or $D_\ell$ a puzzle piece of depth $d\ge0$ is a
-component of the domain of the $(d+1)$st iterate. Write $C_d$ for
-the piece containing zero and $C_{-1}$ for the range. A child $C_l$
-of $C_d$ maps onto it in $l-d>0$ iterates, with no intermediate image
-containing zero. By \cite[Definition~13]{Buff} we must check that each
-$C_d$ has exactly two children and that for each child the return of
-zero lies in $C_d\setminus C_l$.
+Use the puzzle pieces and children of Section~\ref{sec:nest} for
+both $R$ and $D_\ell$, with $C_{-1}$ equal to the respective range.
+For $R$ we must check that every $C_d$ has exactly two children and
+$R^{m-d}(0)\in C_d\setminus C_m$ for each child $C_m$.
 
 \subhead{Signs and branch labels}
 Let $j>0$. Apply \eqref{iterate} successively to the summands
@@ -859,6 +1156,9 @@ central return we further check that the last point and zero lie in
 different pieces of depth $l$. Both tests agree for the two maps.
 Since $D_\ell$ is Fibonacci by \cite[Theorem C]{Buff}, so is $R$.
 Its central branch factors through $z^\ell$ and has local degree $\ell$.
+With the initialization of Section~\ref{sec:nest}, $I^0(R)=U^0$ and
+$I^1(R)=W^0$. Here $W^0,W^1$ are the source domains of $R$, whereas
+the subscripted $W_j$ are the scaled domains of $D_\ell$.
 
 \begin{proof}[Proof of Proposition~\ref{transfer}]
 Both maps are real-symmetric Fibonacci maps of degree $\ell$ and
@@ -919,36 +1219,72 @@ branches will account for the two functions in the
 Perron--Frobenius equation.
 
 \subsection{The power coordinate}
-Set $\lambda=\alpha^2$, $a=\alpha^\ell$, $\rho=-\log a$ and
+The return in \eqref{induce} depends on $y$ through $G(y)=E((\alpha^2 y)^\ell)$.
+We therefore identify points related by multiplication by an $\ell$th root
+of unity. Put $\lambda=\alpha^2$, $a=\alpha^\ell$, $\rho=-\log a$ and
 \[
- \begin{gathered}\pi_\ell(y)=(\alpha^2 y)^\ell,\qquad
- u=E^{-1},\quad x_0=u(0),\\ H(X)=E(X)^\ell,\quad
- g(X)=aH(aX),\quad v(Y)=a^{-1}u((Y/a)^{1/\ell}).\end{gathered}
+ X=\pi_\ell(y)=(\alpha^2 y)^\ell,\qquad
+ \cD=\pi_\ell(B),\qquad \cS=\pi_\ell(S_B)=\cD\setminus a\cD .
 \]
-Write $X=\pi_\ell(y)$. For the stationary probability $\nu_\ell$
-constructed below we write $\mu_\ell=(\pi_\ell)_*\nu_\ell$, or simply
-$\mu$ at a fixed degree. Powers of maps such as $g^2$ denote iterates. The power in the definition of $H$ is pointwise. All roots and logarithms are principal unless a sheet is specified.
-The domain information used here comes from the canonical solution. By the Epstein class property in \cite[Theorem 1, Theorem B]{Buff}, $u$ is univalent and interchanges the half-planes on
-\[
- \Delta=\C\setminus((-\infty,-\lambda^{-1}]\cup[\lambda^{-2},\infty)).
-\]
-Put $\cW=u(\Delta)$ and $W=\{z:z^\ell\in\cW\}$. In the notation of \cite[(2.2)--(2.5)]{Zhang}, $\iota=u/a$, $\Delta_\alpha=\Delta$ and $E_\alpha=W/\alpha$. The basin inclusions in \cite[Lemmas 6--8]{Buff} give
-\[
- W\subset V\Subset W/\alpha,\quad B\Subset W/\alpha^2\Subset\Delta,\quad
- \cD:=\pi_\ell(B)=u(B),\quad a\cW\subset\cD\Subset\cW .
-\]
-Here $E\circ\pi_\ell=G$, $G(B)=B$ and $E(a\cD)=U_1$.
+Indeed $V=\alpha B$ gives $\pi_\ell(V)=a\cD$, and both $V$ and $B$
+contain entire fibers. In particular $\cS$ is the domain of the
+projected first return.
 
-Let $r_f=x_0^{1/\ell}$ be the positive zero of $f$. The positive zero of $q_\alpha$ is $r_f/\alpha$ and is the attracting fixed point of $G$. Its projection is $a x_0$. By \cite[Proposition 5]{Buff} applied to $q_\alpha$,
+\subhead{The analytic inverse}
+Let $u$ be the inverse germ of $E$ at $1$ with $u(1)=0$.
+By the Epstein class property in \cite[Theorem~1 and Theorem~B]{Buff},
+$u$ extends univalently to the slit plane
+\[
+ \Delta=\C\setminus((-\infty,-\lambda^{-1}]\cup[\lambda^{-2},\infty))
+\]
+and interchanges the two half-planes. Set
+\[
+ x_0=u(0),\qquad \cW=u(\Delta),\qquad
+ W=\{z:z^\ell\in\cW\},\qquad \Omega_G=W/\alpha^2 .
+\]
+Thus $G:\Omega_G\to\Delta$ is the polynomial-like restriction used
+in Section~\ref{sec:basin}. In \cite[(2.2)--(2.5)]{Zhang} the corresponding
+symbols are $\iota=u/a$, $\Delta_\alpha=\Delta$ and $E_\alpha=W/\alpha$.
+The inclusions of \cite[Lemmas 6--8]{Buff} give
+\[
+ W\subset V\Subset W/\alpha,\qquad B\Subset W/\alpha^2\Subset\Delta .
+\]
+Since $E\circ\pi_\ell=G$ on $B$ and $G(B)=B$, we have
+$\cD=u(B)$. Likewise $E(a\cD)=G(V)=U_1$.
+The inclusions above imply $a\cW\subset\cD\Subset\cW$.
+
+\subhead{The descent and a local inverse}
+Define $H(X)=E(X)^\ell$ on $\cW$. In the power coordinate a descent
+acts by $\mathfrak T_0(X)=a^2H(X)$, since $\pi_\ell(G(y))=a^2H(X)$.
+An ascent divides $X$ by $a$. For the renormalization identity we also use
+\[
+ g(X)=aH(aX),\qquad v(Y)=a^{-1}u\big((Y/a)^{1/\ell}\big).
+\]
+Solving $g(X)=Y$ on the positive root branch near $x_0$ gives $X=v(Y)$.
+Powers of maps denote iterates, except for the pointwise power defining
+$H$. Roots and logarithms are principal unless a sheet is specified.
+
+Let $r_f=x_0^{1/\ell}$ be the positive zero of $f$. The attracting fixed point of $G$ from Section~\ref{sec:basin} is $p_G=r_f/\alpha$. Its projection is $a x_0$. By \cite[Proposition 5]{Buff} applied to $q_\alpha$,
 \[
  E(a)=-\lambda,\quad E(x_0/a)=-1/\lambda,\quad
  E(ax_0)=r_f/\alpha,\quad 0<x_0<a .
 \]
-The second identity is a boundary value. Differentiating $q_\alpha\circ G=-\lambda q_\alpha$ at the simple zero gives multiplier $-\lambda$. In the power coordinate, $g(x_0)=x_0$, $g'(x_0)=-\lambda$, and
+The second identity is a boundary value. The renormalization equation
+at $z$ with $X=z^\ell$ gives $E(aE(aX)^\ell)=-\lambda E(X)$
+as an identity of germs at $X=0$. In inverse coordinates we obtain
 \begin{equation}\label{vg}
  g(u(t))=u(-\lambda t),\qquad v(u(t))=u(-t/\lambda).
 \end{equation}
-The first identity holds initially near zero by the functional equation and then on $\Delta$ since $a\cW\subset\cW$ and $-\lambda\Delta\subset\Delta$. The second follows by local inversion and continuation on each open half-plane. In particular $v$ is univalent there and interchanges the two half-planes. We distinguish the fixed point $x_0$ of $g$ from the projection $ax_0$ of the attracting fixed point of $G$.
+For the first equality, apply $u$ near $t=E(0)=1$, using
+$E(a)=-\lambda$ and $u(-\lambda)=a$. Continue to $\Delta$ using
+$a\cW\subset\cW$ and $-\lambda\Delta\subset\Delta$.
+At $t=0$ this gives $g(x_0)=x_0$ and differentiation gives
+$g'(x_0)=-\lambda$. Here $E(ax_0)=p_G>0$ selects the principal
+root in $v$. Local inversion at $x_0$ and continuation on the open
+half-planes give the second equality. On each half-plane $v$ is
+univalent and takes values in the opposite half-plane.
+The fixed point of $g$ is $x_0$ while $\pi_\ell(p_G)=ax_0$ is
+fixed by $\mathfrak T_0$.
 
 Let $r_B$ be the right endpoint of $B\cap\R$. The real trace is an interval by symmetry and simple connectivity. From $1\in V$ and $\cl B\subset\Delta$ we get $\alpha^{-1}<r_B<\alpha^{-2}$. Thus the right endpoint of $\cD\cap\R$ is
 \[
@@ -962,26 +1298,71 @@ In particular $a^2<ab<x_0$ and $G>0$ on $[-1,1]$. We shall need
 Indeed $H(aX)$ decreases on $[0,x_0/a]$ and crosses the diagonal at $b'\in(x_0,x_0/a)$ since $H(ax_0)=x_0/a$. Equation~\eqref{vg} gives $H(b')=b'/a^2$. Both $b'$ and $b$ are fixed by $\gamma(Y)=u(-\alpha^{-2}Y^{1/\ell})$. This univalent self-map of $(\C\setminus\R)\cup(0,1)$ maps the real interval onto $(x_0,x_0/a)$ and preserves the half-planes. It is not an automorphism. Schwarz's lemma gives $b'=b$ and $b<\gamma(Y)<Y$ for $b<Y<1$. Also $E(g(a))=\lambda^2$, so $T_a=u(\alpha^4)/a=v(a^5)$. Use $a^5<ab$ and monotonicity of $v$ on $(0,a)$ to finish.
 
 \subsection{Allowed inverse branches}
-Write $\cS=\pi_\ell(S_B)=\cD\setminus a\cD$ and $P=u(Z_B)$. Here $r(X)$ denotes the value of $r(y)$ on the fiber $\pi_\ell(y)=X$. Since $E(a\cD)=U_1$ misses $Z_B$, $P\subset\cS$ and $P=\{r\ge2\}$ in this coordinate. Both $r$ and $F_B$ are constant on fibers of $\pi_\ell$. The factor map is
+For $y\in S_B$, both $r(y)$ and $F_B(y)$ are constant on each fiber
+of $\pi_\ell$. We write $r(X)$ for the common count at $X=\pi_\ell(y)$.
+The $r(X)$ ascents after a descent give the factor map
 \[
- \mathfrak T(X)=a^{2-r(X)}H(X),\qquad \pi_\ell\circ F_B=\mathfrak T\circ\pi_\ell .
+ \mathfrak T:\cS\longrightarrow\cS,\qquad
+ \mathfrak T(X)=a^{-r(X)}\mathfrak T_0(X)=a^{2-r(X)}H(X),\qquad
+ \mathfrak T\circ\pi_\ell=\pi_\ell\circ F_B .
 \]
+Let $P=\{X\in\cS:r(X)\ge2\}$. The condition is $E(X)\in Z_B$,
+so $P=u(Z_B)$ since $E(a\cD)=U_1$ misses $Z_B$.
+For any $F_B$-invariant probability $\nu_\ell$ on $S_B$ write
+$\mu_\ell=(\pi_\ell)_*\nu_\ell$. It is $\mathfrak T$-invariant.
+We abbreviate $\mu_\ell$ to $\mu$ at a fixed degree.
+
 For nonreal $Y\in\cS$ put $\zeta_\ell=e^{2\pi i/\ell}$. The candidates with $r=j$ are
 \[
  \beta_{j,k}(Y)=u(\alpha^{j-2}\zeta_\ell^kY^{1/\ell}),\qquad
  j\ge0,\quad 0\le k<\ell.
 \]
 Indeed, $\mathfrak T(X)=Y$ on the branch of count $j$ means
-$E(X)^\ell=a^{j-2}Y$. The arguments of $u$ in the formula for
-$\beta_{j,k}$ belong to $\alpha^j S_B$. A candidate must be deleted precisely when this argument belongs to $U_1$. Only $j=1$ is possible. By \eqref{special}, $\pi_\ell=u\circ G$ maps $\mathcal R$ conformally onto $P$. Thus exactly one branch is deleted for $Y\in P$ and none otherwise. It is the branch $k=0$. In fact $E(aX)^\ell=g(X)/a$ is nonreal for nonreal $X\in\cD$ by \eqref{vg}, and $E(aX)>0$ on the real trace by $ab<x_0$. Hence $U_1$ is in the principal root sector. The chosen preimage belongs to $P$ precisely for $j\ge2$. This determines the deletion at the next inverse step.
+$E(X)^\ell=a^{j-2}Y$. As $Y=\pi_\ell(y')$ with $y'\in S_B$, these roots are exactly
+$\alpha^j\zeta_\ell^k y'$ up to permutation. Thus each root lies in
+$\alpha^jS_B$, and $u$ takes it into $\cD$. We must retain only the
+preimages in $\cS$.
+
+\subhead{Which inverse branch is omitted}
+A candidate lies in $a\cD$ exactly when its root belongs to $U_1=E(a\cD)$.
+Since $U_1\subset V\setminus Z_B=\alpha S_B$, this can occur only for
+$j=1$. In this case $G:\mathcal R\to Z_B$ is conformal by \eqref{special},
+so $\pi_\ell=u\circ G$ maps $\mathcal R=\alpha^{-1}U_1$ conformally
+onto $P$. Exactly one lift of $Y$ lies in $\mathcal R$ when $Y\in P$,
+and none when $Y\notin P$.
+
+To identify the root, observe that the connected domain $U_1$ contains
+$1$ and is invariant under conjugation. If it met either ray
+$\arg z=\pm\pi/\ell$, it would contain two conjugate points with the
+same $\ell$th power. This contradicts injectivity of $q_\alpha$ on $U_1$.
+It follows that $U_1$ lies in the principal root sector. The rule is
+\[
+ \keyeq{\text{Omit }(j,k)=(1,0)\ \text{exactly when }Y\in P.}
+\]
+For each retained branch the preimage belongs to $P$ exactly when
+$j\ge2$. Thus the label $j$ determines the rule at the next inverse step.
 
 \subsection{Distortion along complete histories}
-We first fix $\ell$. A complete inverse history is a composition of
-inverse branches with the deletion rule imposed at each step.
-Use the pullback notation $\beta^*h=|\beta'|^2 h\circ\beta$ and $\mathcal U_j=\sum_k\beta_{j,k}^*$. Let $h_n,w_n$ be the sums over all inverse histories of length $n$ with the first deletion imposed or omitted, respectively, and subsequent deletions as above. The projection of normalized area on $S_B$ gives
+Fix $\ell$. A complete inverse history is a sequence of inverse
+branches with the preceding rule applied at each step. For a density
+$b_1$ the Jacobian of a holomorphic inverse branch gives the pullback
+\[
+ \beta^* b_1=|\beta'|^2(b_1\circ\beta),\qquad
+ \mathcal U_j=\sum_{k=0}^{\ell-1}\beta_{j,k}^*,\qquad
+ A_0=\beta_{1,0}=a v .
+\]
+The sum $\mathcal U_j$ includes all root labels before any omission.
+Write $m_S=m_B|_{S_B}/m_B(S_B)$. Under $X=\pi_\ell(y)$ each of
+the $\ell$ lifts has inverse Jacobian
+$\alpha^{-4}|X|^{2/\ell-2}/\ell^2$. Thus $(\pi_\ell)_*m_S$ has density
 \[
  h_0=w_0=C_\ell|X|^{2/\ell-2},\qquad C_\ell=\frac{\alpha^{-4}}{\ell\,\area S_B}.
 \]
+For $n\ge1$, let $h_n$ and $w_n$ be the sums of pullbacks of this density
+over histories of length $n$. For $h_n$ we omit $(1,0)$ at the first
+step, and for $w_n$ we allow it. At every later step we use the count
+on the preceding inverse branch. These prescriptions also define the
+two sums off the real axis outside the actual return domain.
 In particular, for $n\ge0$ the sums on the open half-planes satisfy
 \[
  w_{n+1}=\mathcal U_0w_n+\mathcal U_1w_n+\sum_{j\ge2}\mathcal U_j h_n,
@@ -1010,7 +1391,7 @@ The positive trace of $\cl{\cS}$ is $[ab,b]\Subset I_h$. The real trace of $Z_B$
 $E$ decreases from $b^{1/\ell}$ to $-\lambda>-b^{1/\ell}$, since
 $\lambda^\ell=a^2<b$. Thus $(ab,a]\subset P$. In particular every
 point of $(ab,a]$ has a relative neighborhood in $\cS$ on which the
-actual density is $h_n$. For $w_n$ it remains to consider $ab$. Put $A_0=\beta_{1,0}=a v$. This univalent self-map of $(\C\setminus\R)\cup(0,a)$ has real image interval $(0,x_0)$ and fixes $ab$. Schwarz's lemma gives a closed disk about $ab$ mapped into itself with $\sup|A_0'|\le\kappa<1$. On its nonreal part iterate
+actual density is $h_n$. For $w_n$ it remains to consider $ab$. Recall $A_0=\beta_{1,0}=a v$. This univalent self-map of $(\C\setminus\R)\cup(0,a)$ has real image interval $(0,x_0)$ and fixes $ab$. Schwarz's lemma gives a closed disk about $ab$ mapped into itself with $\sup|A_0'|\le\kappa<1$. On its nonreal part iterate
 $w_n=h_n+A_0^*w_{n-1}$. The resulting geometric sum is bounded. The same compact bounds cover both boundary curves since their positive endpoints are $ab,b$.
 \end{proof}
 
@@ -1062,14 +1443,14 @@ $w=L_a^*w$. Indeed $A_0=L_a\circ v$ then implies $A_0^*w=v^*w$,
 while the last expression for $h$ follows from \eqref{rec}.
 For the scaling identity, $L_a^*\mathcal U_j=\mathcal U_{j+1}$ gives
 \[
- D_0:=w-L_a^*w=\mathcal U_0w-\mathcal U_2 A_0^*w=\mathcal U_0D_0 .
+ \delta_w:=w-L_a^*w=\mathcal U_0w-\mathcal U_2 A_0^*w=\mathcal U_0\delta_w .
 \]
-Indeed $A_0\circ\beta_{2,k}=L_a\circ\beta_{0,k+\ell/2}$ by \eqref{vg}, with indices modulo $\ell$. The operator $\mathcal U_0$ enumerates all inverse branches of $\mathfrak T_0=a^2H$ in $\cD$. As $\mathfrak T_0\circ\pi_\ell=\pi_\ell\circ G$, its iterates converge locally uniformly to $ax_0\in a\cD$ by properness of $\pi_\ell:B\to\cD$. The sets $E_n=\mathfrak T_0^{-n}(\cS)\cap\cD$ eventually lie in any neighborhood of $\partial\cD$, and their areas tend to zero. Both $w(X)$ and $w(aX)$ are bounded there by Lemma~\ref{continuation}. Iterating the last equality for $D_0$, taking absolute values and
+Indeed $A_0\circ\beta_{2,k}=L_a\circ\beta_{0,k+\ell/2}$ by \eqref{vg}, with indices modulo $\ell$. The operator $\mathcal U_0$ enumerates all inverse branches of $\mathfrak T_0=a^2H$ in $\cD$. As $\mathfrak T_0\circ\pi_\ell=\pi_\ell\circ G$, its iterates converge locally uniformly to $ax_0\in a\cD$ by properness of $\pi_\ell:B\to\cD$. The sets $E_n=\mathfrak T_0^{-n}(\cS)\cap\cD$ eventually lie in any neighborhood of $\partial\cD$, and their areas tend to zero. Both $w(X)$ and $w(aX)$ are bounded there by Lemma~\ref{continuation}. Iterating the last equality for $\delta_w$, taking absolute values and
 changing variables on all inverse branches gives
 \[
- \int_{\cS}|D_0|\dd A\le
- \int_{\cS}\mathcal U_0^n |D_0|\dd A
- =\int_{E_n}|D_0|\dd A\longrightarrow0.
+ \int_{\cS}|\delta_w|\dd A\le
+ \int_{\cS}\mathcal U_0^n |\delta_w|\dd A
+ =\int_{E_n}|\delta_w|\dd A\longrightarrow0.
 \]
 Real analytic continuation proves scaling on both half-planes. Now $A_0=L_a\circ v$ gives \eqref{pf}.
 \end{proof}
@@ -1082,7 +1463,10 @@ Fix $\ell$ and a probability $\nu_\ell$ as in Proposition~\ref{stationary}. Writ
 Here $G$ has at most $\ell$ preimages and its derivative is bounded away from zero on $\cl{S_B}$.
 
 \subsection{An identity for stationary crossings}
-Split each displacement $r(s)-2$ into two successive negative unit steps followed by $r(s)$ positive ones. No choice is made between the two negative steps. On
+A return of the position to $S_B$ takes $1+r(s)$ steps in \eqref{walk}.
+For counting crossings we split its descent into two negative unit
+steps, followed by $r(s)$ positive unit steps. There is no choice at
+the intermediate level. This gives a tower of height $2+r(s)$. On
 \[
  \{(s,i):s\in S_B,\ 0\le i<r(s)+2,\ i\in\Z\}
 \]
@@ -1147,7 +1531,8 @@ Write $F(s)=\alpha^{-r(s)}G(s)$ and
  R=\alpha^{-1}U_1,\qquad S'=S\setminus R.
 \]
 For holomorphic maps we work on interiors.
-A \emph{history} specifies $r(s),\ldots,r(F^{k-1}s)$, without fixing sheets.
+Here we condition only on the counts. A \emph{history of return counts}
+specifies $r(s),\ldots,r(F^{k-1}s)$, leaving all root labels free.
 Start with normalized area on $S$. On a history of positive measure the
 terminal density $p$ of $F^ks$, relative to $m_B$, is supported on $T=S'$
 if the last value is $1$, and on $T=S$ otherwise. Include the
@@ -1604,7 +1989,9 @@ Set $s=\log(a/x_0)$, $\tau=\log(b/x_0)$ and $t_0=e^{-s/\ell}$. Define
  R_\ell(h)=u(t_0(1+h))/(ax_0),\qquad
  p_\ell(z)=R_\ell(e^{z/\ell}-1)=v(x_0e^z)/x_0\quad (|\Im z|<\pi).
 \]
-Outside this strip the exponential formula defines $p_\ell$ wherever its argument is admissible. By \eqref{vg}, $R_\ell(0)=1$, $R_\ell'(0)=-\ell/\lambda$.
+The exponential parametrization $R_\ell(e^{z/\ell}-1)$ extends $p_\ell$
+to all $z$ with $t_0e^{z/\ell}\in\Delta$. The formula using the principal
+root in $v$ is used only in the displayed strip. By \eqref{vg}, $R_\ell(0)=1$, $R_\ell'(0)=-\ell/\lambda$.
 The Herglotz representation applied to $1-R_\ell$ gives
 \begin{equation}\label{herg}
  R_\ell(h)=1-\frac{\ell}{\lambda}\int\frac{h}{1-\theta h}\dd\sigma_\ell(\theta),\qquad
@@ -1719,7 +2106,10 @@ Write
  t=\pm e^{-\rho Z/\ell},\quad Z=x+iy,\quad |y|<\pi\ell/(2\rho),\quad
  X_\pm(Z)=u(t),\quad \omega_\pm(Z)=(X_\pm(Z)-x_0)^{-2}.
 \]
-These two charts cover the plane off a null set. We use them away from the real slits.
+The signs parametrize the right and left half-planes of the $t$-plane,
+respectively. We restrict to $t\in\Delta$ and omit the imaginary axis,
+which has zero area. The variable $x=-\ell\log|t|/\rho$ measures radial
+depth in these charts.
 \begin{lemma}[Intermediate Jacobian estimate]\label{middle}
 There exist $R_0,Y_0>0$ and $\kappa_0>0$ such that the following
 estimates hold on both charts for all sufficiently large $\ell$.
@@ -1767,9 +2157,10 @@ Here $\delta_\ell^2\le1$. Choosing $Y_0$ large and $\kappa_0$ small closes the i
 % ---- remainder ----
 \section{A common cutoff for the two tails}\label{sec:tails}
 
-We replace the basin in the drift integral by a round disk. Its
-nested preimages are described by the modulus of a single variable,
-so the two tails of the drift can be truncated at compatible depths.
+We work in the power coordinate $X$. We replace the projected basin
+$\cD=\pi_\ell(B)$ by a round disk $D_b$ in an integral identity.
+The replacement leaves the dynamics on $\cS$ unchanged. Membership
+in the resulting preimages can be tested using $|E(X)|$ alone.
 By \eqref{pf} the $w$-mass of a positive-mass annulus is unchanged
 by multiplication by $a$. Choosing disjoint successive dilates shows
 that $w$ has infinite mass near zero. We compare the two domains only
@@ -1787,11 +2178,15 @@ The integrability of $r$ justifies this equality before taking any limit.
 Write $\widehat w=w/M_\ell$. The actual density on $\cS$ is $h$ on $P$ and $w$ on $\cS\setminus P$. Integrals over the larger domains below use their analytic continuations. In particular $w$ need not have finite mass on the entire disk.
 
 \subsection{The disk identity}
-Write $D_b=\{|X|<b\}$, $I=aD_b$, $A=D_b\setminus I$ and
+Let $b$ be the right endpoint of $\cD\cap\R$ from Section~\ref{sec:density}.
+Put $D_b=\{|X|<b\}$, $I=aD_b$ and $A=D_b\setminus I$. For a measurable
+set $U\subset\C$ and $j\in\Z$ define
 \[
  \cP_j U=\{X\in\cW:H(X)\in a^jU\},\qquad P_j=\cP_j D_b .
 \]
-With $r_0=b^{1/\ell}$, $r_B=r_0/\lambda$ and $q_0=u(-r_0)$ we have
+Here $I$ and $P_j$ are sets in the $X$-plane. In particular
+$P_j=\{X\in\cW:|E(X)|^\ell<a^jb\}$. With
+$r_0=b^{1/\ell}$, $r_B=r_0/\lambda$ and $q_0=u(-r_0)$ we have
 \[
  u(r_0)=ab,\quad a<q_0<b,\quad u(-r_B)=b,\quad u(r_B)=v(q_0).
 \]
@@ -2756,12 +3151,16 @@ gives $D_2$. All admissible backward orbits from $D_2$ remain in
 $\cS$. In particular every intermediate point $Y$ satisfies
 $c<|Y|<C$ by \eqref{innerouter}.
 
-Write $f_\mu=h\ind_P+w\ind_{\cS\setminus P}$ for the density of
-$\mu=\mu_\ell$. The inverse step labelled $(j,k)$ has probability
+On $\cS$ let $f_\mu=h\ind_P+w\ind_{\cS\setminus P}$ be the density of
+$\mu=\mu_\ell$ with respect to planar area. For a nonreal endpoint
+$Y\in\cS$, the stationary conditional law on its preimages assigns
+to the allowed inverse step $(j,k)$ the probability
 \[
  |\beta_{j,k}'(Y)|^2\,f_\mu(\beta_{j,k}(Y))/f_\mu(Y)
 \]
-when allowed. The sum is one by \eqref{pf}. The label $(1,0)$
+with probability zero for an omitted label. Indeed the numerator is the
+area density transported by that inverse branch, and the sum of the
+numerators is $f_\mu(Y)$ by \eqref{pf}. The label $(1,0)$
 is deleted exactly in state $h$, and the new state is $h$ exactly
 for $j\ge2$. For an integer $J_0\ge3$ put
 \[
@@ -2911,6 +3310,11 @@ $D_2$ by continuity.
 \end{proof}
 
 \subsection{Convergence of the normalized density}
+Recall that $M_\ell=h(x_0)$, where $x_0=u(0)$ depends on $\ell$.
+The function $\wh=h/M_\ell$ is the normalized analytic continuation
+of the density on $P$. The statement below concerns these functions
+on common domains. The weak limit of the probability measures
+$\mu_\ell$ was determined in Proposition~\ref{prop:normal}.
 \begin{lemma}[Convergence after normalization at the center]\label{lem:dens}
 Fix $0<\gamma_0<1/20$ and put $\eta=3\gamma_0/2$. There is a unique
 limit $\widehat h_*$, independent of the stationary Ces\`aro limits
@@ -3256,7 +3660,10 @@ nonpositive real axis. The inverse power map $v$ in this coordinate
 is $F_\ell=\log p_\ell$, with limit $F=\log p$ off the real axis.
 
 \subsection{The two limiting inverse branches}
-Put $k=2/L$, $B_0=1/4+m/2$, $U(z)=1/z-B_0$, $T(z)=kU(z)^2$. In the upper half-plane define
+The variable $D$ in this subsection is a translated logarithmic
+coordinate. Its real part records the depth of a circular cutoff in
+the $E$-plane. Put $k=2/L$, $B_0=1/4+m/2$, $U(z)=1/z-B_0$ and
+$T(z)=kU(z)^2$. For $\Im D>0$ define
 \[
  \begin{aligned}
  z_+(D)&=F(\tau-(1+D)\rho)-\rho,& z_-(D)&=F(z_+(D+2)),\\
@@ -3386,7 +3793,9 @@ at $i=0$. The two copies of $\Omega_-(2i+5)$ for $i\ge11$ account
 for the coefficient of $\HH(v^i J)$ in \eqref{GK}.
 
 \begin{prop}[Lower bound at a fixed cutoff]\label{prop:losscomparison}
-Let $H_\ell^{\log}(z)=|e^z|^2\wh(x_0e^z)$. Suppose that along a
+In logarithmic coordinates set $H_\ell^{\log}(z)=|e^z|^2\wh(x_0e^z)$,
+so that $\wh(X)\dd A(X)=x_0^2H_\ell^{\log}(z)\dd A(z)$ for $X=x_0e^z$.
+Suppose that along a
 sequence of even degrees tending to infinity these functions converge
 locally uniformly to $\hlog$ on $\mathcal Z$ as defined in
 \eqref{logdomain}. Then for each fixed $K\ge11$, along the same sequence,
@@ -3432,13 +3841,13 @@ Use the domain
  \mathcal Z=\{|\Im z|<\pi\}\setminus
  \big((-\infty,\log0.04]\cup[\log11.56,\infty)\big).
 \end{equation}
-On this domain put
+We use a disk coordinate $D(z)$ on $\mathcal Z$. To define it, put
 \[
  R(\zeta)=\frac{1+1.4\zeta+\zeta^2}{1-\zeta+\zeta^2},\qquad
  D(z)=\frac{t-1/\sqrt3}{t+1/\sqrt3},\qquad
  t=\sqrt{\frac{e^{z/2}-0.2}{3.4-e^{z/2}}}.
 \]
-Here $R$ maps $\D$ conformally onto $\C\setminus((-\infty,0.2]\cup[3.4,\infty))$, by a half-plane map, squaring and a M\"obius map. We have $R(D(z))=e^{z/2}$, $D(0)=0$, $R'(0)=2.4$ and $d(z):=4.8D'(z)$ satisfies $d(0)=1$.
+The square root is positive at $z=0$. Here $R$ maps $\D$ conformally onto $\C\setminus((-\infty,0.2]\cup[3.4,\infty))$, by a half-plane map, squaring and a M\"obius map. We have $R(D(z))=e^{z/2}$, $D(0)=0$, $R'(0)=2.4$ and $d(z):=4.8D'(z)$ satisfies $d(0)=1$.
 
 \begin{lemma}[Representation by normalized univalent functions]\label{mixture}
 For each sufficiently large even degree the normalized function
@@ -4319,7 +4728,9 @@ sector estimates used in these inclusions.
 \subhead{Coordinates and normalization}
 Write $h_0=\rho/\ell$, $\delta=e^{-4h_0}$, $C=c_\ell x_0^2$,
 $Y(t)=u(t)/x_0$, and $V_*(y)=p_\ell(\log y)$. The notation $V_*$
-in this section refers to a finite degree. Put
+in this section refers to a finite degree. To measure the approach of
+$Y(t)$ to $1$, use the reciprocal square $W(t)$ and its expressions
+$\mathcal W_\pm$ in the two charts of Section~\ref{sec:scale}. Put
 \[
  W(t)=(Y(t)-1)^{-2},\qquad
  \mathcal W_\pm(Z)=W(\pm e^{-h_0 Z}),\qquad
@@ -5180,7 +5591,10 @@ The weighted operator in Part V treats degrees $32$, $64$ and $128$ independentl
 \subsection{Zhang's strict comparison and negative drift}
 Fix an even degree $\ell\ge4$. Write $D=D_\ell$, $S=S_B$,
 $h(z)=-\alpha^2z$ and $W_j=h^j(V)=\alpha^{2j+1}B$.
-Let $\mathcal A_N,\mathcal B_N$ be the events in \eqref{ab}.
+Recall from Section~\ref{sec:basin} that $I^{2n}\Subset W_n\Subset I^{2n-1}$
+for $n\ge1$. The index $n$ specifies the target piece in the dynamical
+plane. The index $N$ in the events $\mathcal A_N,\mathcal B_N$ of
+\eqref{ab} counts levels of the walk.
 Denote by $\mathsf Z_\ell$ the assertion that there are admissible
 data satisfying the strict inequality of \cite[Theorem 7.3]{Zhang}.
 All choices allowed there are free, including the depths, the loss
@@ -5205,11 +5619,16 @@ Here $K_*$ bounds the squared derivative ratio of univalent functions on Zhang's
 slit plane $\Omega_*$, evaluated at pairs of points in $V$.
 \end{prop}
 \subhead{Physical events}
-Write $\widetilde X_n$ for the points of $W_1$ eventually landing
-in $W_n$, allowing time zero, and $Y_n$ for the points of $W_n$
-with no return to $W_n$ at a positive time. Only defined iterates
-of $D$ count. By \cite[(6.1)--(6.5)]{Zhang},
-$a_n=\area(\widetilde X_n)/(2\alpha^4)$. We claim that for $n\ge1$
+For $n\ge1$ put $E_{k,n}=\{z\in\operatorname{Dom}(D^k):D^k(z)\in W_n\}$.
+The landing set from $W_1$ and the set of points of $W_n$ that never
+return to $W_n$ are, respectively,
+\[
+ \widetilde X_n=W_1\cap\bigcup_{k\ge0}E_{k,n},\qquad
+ Y_n=W_n\setminus\bigcup_{k\ge1}E_{k,n}.
+\]
+Time zero counts as a landing. Only positive times count as returns.
+In the normalization of \cite[(6.1)--(6.5)]{Zhang},
+$a_n=\area(\widetilde X_n)/(2\alpha^4)$. We claim that
 \begin{equation}\label{two}
  \frac{\area(B)}{2\alpha^2}A_{2n}\ \le\ a_n\
  \le\ \frac{\area(B)}{2\alpha^8}A_{2n+3},
@@ -5319,10 +5738,15 @@ In that case \eqref{small} holds for every sufficiently large $n$,
 since $\alpha$ and $K_*$ are fixed. It remains to derive $\mathsf Z_\ell$
 from \eqref{small}.
 
-Take $N=2n+3$ and $m_0=t=1$. In the notation of
-\cite[(3.4)--(3.5)]{Zhang}, the map $R_j=h^j\circ D\circ h^{-j}$
-on $h^j(U_0\sqcup U_1)$ is given on each branch by a positive
-iterate of $D$ for $j\ge1$. We first check
+Take $N=2n+3$ and $m_0=t=1$. For $j\ge1$ consider the scaled map
+of \cite[(3.4)--(3.5)]{Zhang},
+\[
+ R_j=h^j\circ D\circ h^{-j}:h^j(U_0)\sqcup h^j(U_1)\longrightarrow W_j .
+\]
+On $h^j(U_0)$ it agrees with $D^{S_{2j}}$, and on $h^j(U_1)$ with
+$D^{S_{2j-1}}$. These are the same iterate times as for $T_{2j}$ in
+Section~\ref{sec:renorm}, but $T_{2j}$ has range $I^{2j}\Subset W_j$.
+We first check
 $Y_n\subset\Sigma_{n,1}$ in \cite[(6.5)--(6.7)]{Zhang}. Membership
 in $Y_n$ already satisfies the landing requirement at time zero.
 Every positive defined iterate of $R_{n-1}$ landing in $W_{n+1}$
@@ -5395,11 +5819,13 @@ $F=F_B$ as in Lemma~\ref{histdist}. We compare the two signed contributions on e
 combining neighboring disks. This gives a test for either strict
 sign that uses only local distortion bounds. Fix $N$, choose
 $\epsilon\in\{1,-1\}$ and write $X=\epsilon(P_N-M_N)$, with the counts
-in Proposition~\ref{prop:pair}. Use a separate cover for each $T=S,S'$ in
-Lemma~\ref{histdist}. On its connected intersection graph choose a rooted
-spanning tree. Partition $T$ measurably into cells $C_i$ contained in the
+in Proposition~\ref{prop:pair}. For each $T\in\{S,S'\}$ take a cover as in the proof of
+Lemma~\ref{histdist}. Write $\D(z_i,r_i)$ for a covering disk and
+$\D(z_i,R_i)\subset O_T$ for its concentric enlargement, $R_i>r_i$.
+Choose a rooted spanning tree of the intersection graph of the smaller
+disks. Partition $T$ measurably into cells $C_i$ contained in the
 smaller disks. A disk used only for connection can carry an empty cell.
-With $z_i$ the center of disk $i$, put
+Put
 \[
  t_i=r_i/R_i,\qquad k_i=\left(\frac{1+t_i}{(1-t_i)^3}\right)^2,\qquad
  K_{ij}=k_i k_j .
@@ -5613,9 +6039,10 @@ $q=0.977$ and gives separate estimates for $A_N$ and $B_N$ at every
 depth. Both calculations start with the canonical map in
 \sectref{sec:branches} at its actual degree.
 
-Write $m_S$ for normalized area on $S_B$. For $n$ returns put
+Write $m_S$ for normalized area on $S_B$. For $y\in S_B$ the
+displacement over $n$ returns is
 \[
- D_n(s)=\sum_{i=0}^{n-1}(r(F_B^i s)-2).
+ D_n(y)=\sum_{i=0}^{n-1}(r(F_B^i y)-2),\qquad D_0(y)=0.
 \]
 A bound on the exponential moment of $D_n$ for every $n$ will follow
 from one inequality per cell.
@@ -5629,17 +6056,23 @@ Consequently $A_N/B_N\to0$ and $\area J(P_{32})=0$.
 \end{prop}
 
 \subsection{The weighted transfer operator}
-In the notation of \sectref{sec:density} set $z=\log(X/x_0)$, with $-\pi<\Im z\le\pi$,
-$U=u/x_0$ and $s=\log(a/x_0)$. Here $s$ denotes a parameter.
-Use the state $p=1$ on $P=u(Z_B)$ and $p=0$ on $\cS\setminus P$.
-At an endpoint $(z,p)$ the inverse branches are
+Fix $\ell=32$. For an endpoint $Y\in\cS$ use the coordinate
+$z=\log(Y/x_0)$, $-\pi<\Im z\le\pi$, and the state $p=\ind_P(Y)$,
+where $P=u(Z_B)$ as in Section~\ref{sec:density}. Put
+$U(t)=u(t)/x_0$, $\rho=-\log a$ and $s=\log(a/x_0)$.
+On a branch with $j$ ascents the preimage $X=u(t)$ satisfies
+$t^{32}=a^{j-2}Y$. Since $Y=ae^{z-s}$, the roots, the logarithmic
+preimages and their states are
 \begin{equation}\label{inv32}
  t_{jk}=\exp\big((z-s-(j-1)\rho+2\pi i k)/32\big),\qquad
  W_{jk}=\log U(t_{jk}),\qquad p_j=\ind_{\{j\ge2\}}.
 \end{equation}
 Take $j\ge0$ and $0\le k<32$, omitting $(1,0)$ precisely when $p=1$.
-The logarithm is taken modulo $2\pi i$. The root enumeration already includes all sheets.
-For $\theta=1/10$ put
+The logarithm is taken modulo $2\pi i$. Differentiating $W_{jk}$ in $z$
+gives $W_{jk}'=t_{jk}U'(t_{jk})/(32U(t_{jk}))$. Its squared modulus is
+the inverse Jacobian for area in the logarithmic coordinate. Weighting
+it by the exponential of $\theta$ times the displacement $j-2$ gives,
+for $\theta=1/10$,
 \[
  (\mathcal L_\theta H)(z,p)=
  \sum_{j,k}^{*}e^{\theta(j-2)}
@@ -5656,11 +6089,15 @@ positive function $H$ constant on each cell, up to boundaries of area zero.
 The middle assertion concerns every allowed inverse branch. Cells may extend
 beyond the actual phase space. Only endpoints in the phase space will be used.
 
+\Needspace{11\baselineskip}
 \subsection{From a disk of endpoints to all displacements}
 \begin{proof}[Proof of Proposition~\ref{deg32}]
 \subhead{The moment on a disk of terminal points}
 Since $x_0=u(0)$ is interior to $P$, fix $0<\delta<0.04$ so that
-$|z|<\delta$ is in state $1$. Let $E_*$ denote its full preimage in $S_B$.
+$|z|<\delta$ is in state $1$. Its full preimage in $S_B$ is
+\[
+ E_*=\{y\in S_B:|\log(\pi_{32}(y)/x_0)|<\delta\}.
+\]
 It meets $S_B\setminus\mathcal R$ in positive area by \eqref{special}, since
 only one of the 32 preimages over $Z_B$ belongs to $\mathcal R$.
 The projected density of $m_S$ in the logarithmic coordinate is
@@ -5708,13 +6145,22 @@ inverse. Finally we bound the image and the total incoming weight
 for each cell. The last check includes the infinite tail of the sum.
 
 \subsection{The local inverse equation}
-Use $\lambda=e^{-\rho/16}$. Choose a fixed $h$ equal to the 384-bit midpoint
+Recall $U=u/x_0$, $e^{-s}=x_0/a$ and $\lambda=\alpha^2=e^{-\rho/16}$.
+In the second identity of \eqref{vg} set $t=-\lambda t'$. Near $t'=0$
+we have $u(t')=v(u(-\lambda t'))$. Substituting
+$v(Y)=a^{-1}u((Y/a)^{1/32})$ and dividing by $x_0$ gives the equation
+in \eqref{u32} on the principal root branch. The condition $U(1)=0$
+comes from $E(0)=1$, while $U(0)=1$ fixes the scale.
+
+Choose a fixed $h$ equal to the 384-bit midpoint
 of $\exp(-3.579022154710143511/16)$ in \texttt{map32.py}. Define
 \[
  \phi(t)=\frac{\sqrt{1+ht}-\sqrt{1-h^2t}}{\sqrt{1+ht}+\sqrt{1-h^2t}},
  \qquad \psi(w)=\frac{4w}{h(1-w)^2+h^2(1+w)^2}.
 \]
-These are inverse maps between the corresponding slit plane and the disk.
+With principal square roots, $\phi$ maps
+$\C\setminus((-\infty,-1/h]\cup[1/h^2,\infty))$ conformally onto
+the unit disk and $\psi$ is its inverse.
 For $R=1/2$ write $U(t)=p(\phi(t)/R)$ with
 $p(z)=1+\sum_{k\ge1}c_k z^k$. The unknown $X=(\rho,s,(c_k)_{k\ge1})$ has
 the sum norm. We seek a solution of
@@ -5893,9 +6339,17 @@ The key point is that the same integral $Y$ controls the positive
 excursions from above and enters the lower bound for the negative
 excursions. Retaining $Y$ until the ratio is formed improves its bound.
 
-Write $S=S_B$, $F=F_B$, $\lambda=\alpha^2$ and
-$D_n=\sum_{j=0}^{n-1}(r\circ F^j-2)$, with $D_0=0$. We also use $F$
-for the induced map on the logarithmic cylinder. The symbol $q$ denotes
+Write $S=S_B$ and $\lambda=\alpha^2$. Define the projection
+\[
+ \Pi:S\longrightarrow\C/(2\pi i\Z),\qquad
+ \Pi(y)=\log(\pi_\ell(y)/x_0)\pmod{2\pi i},\qquad \Sigma=\Pi(S).
+\]
+On $\Sigma$ let $F$ be the map determined by $F\circ\Pi=\Pi\circ F_B$.
+This is well defined off the exceptional fibers by Section~\ref{sec:density}.
+We use $F$ also for $F_B$ when working on $S$. The displacement in $n$
+successive returns is $D_n=\sum_{j=0}^{n-1}(r\circ F^j-2)$, with $D_0=0$.
+It is the same in both coordinates because $r$ is constant on each fiber.
+The symbol $q$ denotes
 the contraction factor in \eqref{abverify}. All excursion probabilities
 use normalized area on $B$ as in \eqref{ab}.
 
@@ -5939,7 +6393,7 @@ Use \eqref{eq:slope} and let $N$ tend to infinity.
 
 \subsection{Inverse branches and the weighted inequality}
 Use the coordinates of Section~\ref{sec:32}, with $\ell$ in place of 32.
-Let $\Sigma$ be the image of $S$ on the logarithmic cylinder. We work with
+On $\Sigma$ we work with
 the state $p=\ind_{\{r\ge2\}}$ attached to each point, including when taking
 preimages. Put $U=u/x_0$ and $s=\log(a/x_0)$. The formulas are
 \begin{align*}
@@ -5950,9 +6404,8 @@ preimages. Put $U=u/x_0$ and $s=\log(a/x_0)$. The formulas are
 \end{align*}
 Here $j\ge0$, $0\le k<\ell$. Omit $(1,0)$ exactly for $p=1$ by
 \sectref{sec:density}. The coordinate $z$ is taken with $-\pi<\Im z\le\pi$.
-In particular $U_1$ lies in the principal sector. Otherwise it would meet one
-of the rays of argument $\pm\pi/\ell$, and two conjugate points in $U_1$
-would have equal $\ell$th powers, contradicting the injectivity of $q_\alpha$ there.
+The factor $|W_{jk}'|^2$ and the weight $e^{\theta(j-2)}$ have the
+same interpretation as in \eqref{inv32}.
 
 Sections~\ref{app:32} and~\ref{maphigh} and the companion files supply
 a closed finite union $\mathcal K$ of labeled cells and a positive step
@@ -6549,7 +7002,8 @@ All are included. No correction is made for events beyond the observed tail.
 
 \subhead{Iteration}
 Use floating-point Taylor collocation for the inverse equation in Section~\ref{app:32},
-with $32$ replaced by $\ell$ and $\lambda=e^{-2\rho/\ell}$. Set $v=X/x_0$,
+with $32$ replaced by $\ell$ and $\lambda=e^{-2\rho/\ell}$. In this
+experiment $v$ denotes the normalized coordinate $X/x_0$. Put $U=u/x_0$,
 $m=a^2/x_0$ and solve $U(t)=v$ by Newton iteration, using a local series near zero.
 One descent gives $v'=mt^\ell$. Divide by $a$ as long as the resulting
 coordinate belongs to $\cD/x_0$. The number of divisions is $r$.
@@ -6735,8 +7189,17 @@ Nodes & Interpolation degree & Largest $j$ & Leading eigenvalue & Mean displacem
 \datapath{The three runs of \texttt{pf.py} are recorded in \texttt{logs/interpolation.log}.}
 
 \subhead{Changing the clock}
-An additional simulation used annuli of $K(q_\alpha)$ with a single
-downward step of size one per return, followed by $j$ ascents. In
+For the polynomial-like map $q_\alpha:V\to B$ put
+$K_q=\{x\in V:q_\alpha^n(x)\in V\text{ for every }n\ge0\}$ and
+$S_q=K_q\setminus\alpha K_q$. Here $\alpha K_q\subset Z_B\subset K_q$
+by Section~\ref{sec:canonical}. The alternative simulation uses the
+following return rule for $x\in S_q$ with $q_\alpha(x)\ne0$,
+\[
+ j=\max\{k\ge0:q_\alpha(x)\in\alpha^k K_q\},\qquad
+ x\longmapsto\alpha^{-j}q_\alpha(x)\in S_q .
+\]
+Each descent now costs one level, so the displacement is $j-1$.
+According to
 \texttt{principal/group.log}, 848\,262 of one million $B$-returns
 split into two such returns. The mean was $-1.096812$ per $B$-return
 and about $-0.593467$ per return in the other convention. In a separate
@@ -6744,11 +7207,27 @@ sample of 500 orbits of 5000 steps after a burn-in of 300, the latter
 mean was $+4.5568652$ on the real line and $-0.5945592$ in the plane.
 Their initial laws used length and area respectively.
 
+\Needspace{30\baselineskip}
 \subhead{Finite orbits of a polynomial}
-For a candidate parameter $c\simeq-1.02258527473511049627$, the
-finite-level experiment started in the ninth annulus, stopped at levels
-1 and 24 and allowed at most 32 returns. Larger final levels were recorded
-as 24. Each row uses 16\,000 initial points. The last column gives the
+For $P_c(z)=z^{32}+c$ at the candidate parameter
+$c\simeq-1.02258527473511049627$, write $w=z/c$,
+$H_c(w)=P_c(cw)/c=1-|c|^{31}w^{32}$ and $d_i=H_c^i(0)$.
+The numerical test starts with $\widehat I^1=\{|w|<R\}$,
+$R=0.9082174303010669$. For $2\le n\le24$ the code tests
+$w\in\widehat I^n$ by requiring $|w|\le R$ and
+\[
+ H_c^{S_n}(w)\in\widehat I^{n-1},\qquad
+ \left|\arg\!\left(H_c^i(w)/d_i\right)\right|<\pi/32
+ \quad(1\le i<S_n).
+\]
+These are numerical membership tests for the polynomial. We make no
+identification with the principal nest $I^n$ of $D_\ell$.
+Sample by length on $(-R,R)$ or by area on $|w|<R$ and retain
+points in $\widehat I^9\setminus\widehat I^{10}$. At level $n$ apply
+$H_c^{S_n}$. Starting at $n-1$, increase the level by one while the
+image passes the next test, up to level $24$. Stop on reaching level
+$1$ or $24$, or after $32$ returns.
+Each row uses 16\,000 initial points. The last column gives the
 total displacement divided by the total number of recorded returns.
 \tabtitle{tab:polynomial}{Finite polynomial itineraries from level nine}
 \begin{center}
@@ -6758,12 +7237,14 @@ Length & 3 &15\,997&0 & $239931/79877$\\
 Area & 15\,112&368&520 & $-116895/218156$\\\bottomrule
 \end{tabular}
 \end{center}
-This calculation checks finite itineraries only. Neither the parameter
-nor the domains in this experiment identify an invariant law. Additional
+These ratios describe finite itineraries. They do not estimate a
+stationary drift for the canonical map. Additional
 fits at even degrees 34 through 44 are archived separately without sign
 claims.
 
-\datapath{See \texttt{logs/itineraries.log}. For the change of clock see \texttt{principal/group.log} under \texttt{drift32/}.}
+\datapath{See \texttt{logs/itineraries.log} and, under \texttt{drift32/principal/},
+\texttt{compare.cpp}, \texttt{trace9.log} and \texttt{real\_finite.log}.
+The change of clock is recorded in \texttt{group.log}.}
 \clearpage
 \runningpart{References}
 \phantomsection
@@ -6793,6 +7274,10 @@ We use the numbering of the author's preprint
 \bibitem{BC}
 X. Buff and A. Ch\'eritat, \href{https://doi.org/10.4007/annals.2012.176.2.1}{Quadratic Julia sets with positive area},
 \emph{Ann. of Math.} (2) \textbf{176} (2012), 673--746.
+\bibitem{CDKS}
+T. Clark, K. Drach, O. Kozlovski and S. van Strien,
+\href{https://doi.org/10.1007/s40598-022-00200-7}{The dynamics of complex box mappings},
+\emph{Arnold Math. J.} \textbf{8} (2022), 319--410.
 \bibitem{DH}
 A. Douady and J. H. Hubbard, \href{https://doi.org/10.24033/asens.1491}{On the dynamics of polynomial-like mappings},
 \emph{Ann. Sci. \'Ecole Norm. Sup.} (4) \textbf{18} (1985), 287--343.

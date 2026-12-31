@@ -2,16 +2,18 @@
 
 **Produced by Haoyang Ji**
 
-Research manuscript · Revision 3 · 104 pages
+Research manuscript · Revision 3 · Revised text · 109 pages
 
-[Read the paper](fibonacci_drift.pdf) · [LaTeX source](fibonacci_drift.tex) · [Verification code](verification/) · [Reproduction guide](REPRODUCING.md) · [Archive](fibonacci-drift-v3-verification.zip) · [All numerical tables](results.json) · [Lean source](Crossing.lean) · [中文审阅说明](REVIEW.zh.md)
+[Read the paper](fibonacci_drift.pdf) · [LaTeX source](fibonacci_drift.tex) · [Verification code](verification/) · [Reproduction guide](REPRODUCING.md) · [Earlier verification archive](fibonacci-drift-v3-verification.zip) · [All numerical tables](results.json) · [Lean source](Crossing.lean) · [中文审阅说明](REVIEW.zh.md)
 
 This repository studies the area of the Julia set of the real Fibonacci polynomial $P_\ell(z)=z^\ell+c_{\mathrm{Fib}}(\ell)$ for even critical degree $\ell\ge 4$. The manuscript is a research draft. The numerical verifiers check the stated finite inequalities. The analytic reductions remain subject to mathematical review.
+
+The revised introduction defines the two-branch box mapping and the principal nest before deriving the renormalization equation. Figures 1 and 2 on pages 2–3 show the return branches and the two nested families of critical puzzle pieces. A notation guide is on page 7. The theorem statements and numerical results are unchanged.
 
 ## Main results in the manuscript
 
 - **Theorem A, p. 1.** The paper gives $10^{1\,000\,000}$ as a sufficient starting degree for zero planar area. The proof at a specified degree is in Sections 19–21. The smallest possible threshold is unknown.
-- **Theorem B, p. 1.** Let $A_N$ and $B_N$ be the probabilities, under normalized planar area, of reaching depth $N$ in a positive or negative excursion before returning to or crossing the initial level. Positive area is characterized by the following series.
+- **Theorem B, p. 4.** Let $A_N$ and $B_N$ be the probabilities, under normalized planar area, of reaching depth $N$ in a positive or negative excursion before returning to or crossing the initial level. Positive area is characterized by the following series.
 
 $$
 \mathrm{area}(J(P_\ell))>0
@@ -21,8 +23,8 @@ $$
 \sum_{N\ge1} B_N<\infty .
 $$
 
-- **Theorem C, p. 2.** Positive drift corresponds to positive area. Both zero drift and negative drift give zero area. In the zero-drift case both excursion probabilities have order $1/N$.
-- **Theorem D, p. 3.** For each fixed $0<\gamma_0<1/20$, along even degrees,
+- **Theorem C, p. 5.** Positive drift corresponds to positive area. Both zero drift and negative drift give zero area. In the zero-drift case both excursion probabilities have order $1/N$.
+- **Theorem D, p. 5.** For each fixed $0<\gamma_0<1/20$, along even degrees,
 
 $$
 (\log\ell)d_\ell=-C_{\mathrm{Fib}}+O((\log\ell)^{-\gamma_0}),
@@ -59,11 +61,11 @@ The following estimates come from 600 orbits per degree, with two batches of 300
 
 [Orbit statistics](orbit-results.csv) · [All 18 tables, earlier runs and tail statistics](results.json)
 
-The [per-orbit histograms](verification/samples/) cover 336 million recorded returns. The [earlier experiments](verification/earlier/) include a separate 40-million-return run at degree 32, finite polynomial itineraries, interpolation diagnostics and exploratory fits. Tables A.1–A.12 appear on pages 99–103.
+The [per-orbit histograms](verification/samples/) cover 336 million recorded returns. The [earlier experiments](verification/earlier/) include a separate 40-million-return run at degree 32, finite polynomial itineraries, interpolation diagnostics and exploratory fits. Tables A.1–A.12 appear on pages 103–108.
 
 ## Verification code
 
-All source files, input tables and reference logs needed for the checks are available in this repository. The [original ZIP](fibonacci-drift-v3-verification.zip) remains available as a standalone snapshot with the split LaTeX source.
+All source files, input tables and reference logs needed for the checks are available in this repository. The [original ZIP](fibonacci-drift-v3-verification.zip) contains the previous 104-page manuscript and its split LaTeX source. For the current manuscript, use the PDF and TeX files at the top of this repository.
 
 | Calculation | Source and inputs | Recorded output |
 |---|---|---|
@@ -104,4 +106,4 @@ The file treats a path with unit increments of either sign and an explicit exit 
 
 ## Citation
 
-Haoyang Ji. *Drift and the area of Fibonacci Julia sets*. Research manuscript, revision 3. [Repository](https://github.com/HaoYoungJi/fibonacci-julia-drift).
+Haoyang Ji. *Drift and the area of Fibonacci Julia sets*. Research manuscript, revision 3, revised text (109 pages). [Repository](https://github.com/HaoYoungJi/fibonacci-julia-drift).

@@ -2,29 +2,29 @@
 
 **Produced by Haoyang Ji**
 
-Revision 3 · Research manuscript · 104 pages
+Revision 3 · Research manuscript · 109 pages
 
 Open [the paper](fibonacci_drift.pdf) or [the numerical index](NUMERICS.html). The latter is in Chinese and links to PDF pages and individual logs. The [review notes](REVIEW.zh.md) distinguish mathematical arguments, finite computer-assisted comparisons and orbit data.
 
 ## Reading the paper
 
-Theorems A and B appear on page 1. Theorem C gives the three drift cases on page 2. Theorem D states the logarithmic asymptotic on page 3. Notation and contents follow on pages 4 and 5.
+Theorem A appears on page 1. Pages 1–3 define the box mapping, the principal nest and the renormalization operator. Theorem B gives the excursion criterion on page 4. Theorems C and D state the drift classification and the logarithmic asymptotic on page 5. The notation guide and contents are on pages 7 and 8.
 
 | Pages | Main question | Key location |
 |---|---|---|
-| 6–24 | What does area measure? | Propositions 2.3–2.6, 3.1 and 5.4, Corollary 5.11 |
-| 25–52 | How does the return drift scale? | Proposition 8.3, Lemma 12.2 and Propositions 12.6–12.7 |
-| 53–67 | What determines the sign of the limit? | Sections 13–18, especially equation (18.3) |
-| 68–81 | Which explicit degree suffices? | Proposition 20.1, Lemmas 20.2–20.4 and Section 21 |
-| 82–98 | How can the sign be tested at fixed degree? | Sections 22–26, including Propositions 22.5 and 25.1 |
-| 99–103 | Which bounds enter proofs and which numbers are experimental? | Tables A.1–A.12 |
-| 104 | References | The external quartic paper and release are linked here |
+| 9–28 | What does area measure? | Propositions 2.3–2.6, 3.1 and 5.4, Corollary 5.11 |
+| 29–56 | How does the return drift scale? | Proposition 8.3, Lemma 12.2 and Propositions 12.6–12.7 |
+| 57–71 | What determines the sign of the limit? | Sections 13–18, especially equation (18.3) |
+| 72–85 | Which explicit degree suffices? | Proposition 20.1, Lemmas 20.2–20.4 and Section 21 |
+| 86–102 | How can the sign be tested at fixed degree? | Sections 22–26, including Propositions 22.5 and 25.1 |
+| 103–108 | Which bounds enter proofs and which numbers are experimental? | Tables A.1–A.12 |
+| 109 | References | The external quartic paper and release are linked here |
 
 The numerical arguments are subject to the analytic reductions in the paper. The threshold 10^1000000 is a sufficient value in the manuscript. Its minimality and monotonicity in the degree are open here. For 256 and 512 only finite-orbit estimates of the drift are reported.
 
 ## Source and build
 
-The standalone source contains all text and references. An editable copy split by section is in chapters/ inside the [optional ZIP](fibonacci-drift-v3-verification.zip). For the single file run the following with TeX Live and pdfLaTeX from the repository root.
+The standalone source contains all text and references. The [original ZIP](fibonacci-drift-v3-verification.zip) preserves the earlier 104-page text, including its split source and original verification files. For the single file run the following with TeX Live and pdfLaTeX from the repository root.
 
     mkdir -p build
     for pass in 1 2 3
@@ -32,7 +32,7 @@ The standalone source contains all text and references. An editable copy split b
       pdflatex -interaction=nonstopmode -halt-on-error -output-directory=build fibonacci_drift.tex
     done
 
-For the split version start in the extracted chapters/ directory instead. The distributed PDFs from those builds had identical text and page images under the comparison in logs/layout.log. The repository and the optional ZIP use the same PDF. The reference build used TeX Live 2021. The page links in the index refer to the distributed PDF.
+The reference build used TeX Live 2021. The page links in NUMERICS.html refer to the 109-page PDF at the repository root. The comparison in logs/layout.log concerns the original archived manuscript.
 
 ## Reproducing the numerical checks
 
