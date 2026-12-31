@@ -45,7 +45,12 @@
 \fancyfoot[C]{\small\sffamily\color{mute}\thepage}\renewcommand\headrulewidth{.35pt}
 \renewcommand{\headrule}{\hbox to\headwidth{\color{hair}\leaders\hrule height \headrulewidth\hfill}}
 \setlength\emergencystretch{2em}\setlength\parindent{1.4em}
-\setlist{nosep,leftmargin=2em}\raggedbottom
+\setlist{leftmargin=1.85em,labelsep=.55em,topsep=.42\baselineskip plus 1.5pt minus 1pt,
+  itemsep=.28\baselineskip plus 1pt minus .5pt,parsep=0pt,partopsep=0pt,
+  beginpenalty=10000,midpenalty=150,endpenalty=250}
+\setlist[itemize,1]{label=\textcolor{link}{\small\textbullet},leftmargin=1.48em}
+\setlist[enumerate,1]{label=\textup{(\roman*)},leftmargin=2.25em}
+\raggedbottom
 \theoremstyle{mainresult}\newtheorem{mainthm}{Theorem}
 \renewcommand\themainthm{\Alph{mainthm}}
 \theoremstyle{paperplain}\newtheorem{prop}{Proposition}[section]
@@ -114,18 +119,21 @@ For every even $\ell\ge\ell_0$ one has
 Theorem~\ref{thm:exc} characterizes positive area at a fixed degree by two
 excursion probabilities. Neither result assumes monotonicity in $\ell$.
 
-\subsection{Two-branch box mappings and the principal nest}\label{sec:nest}
+\subsection{Two-branch box mappings and Fibonacci combinatorics}\label{sec:nest}
 We use a two-branch complex box mapping \cite[Definition~1.1]{CDKS}
 \[
  D:U_0\sqcup U_1\longrightarrow V .
 \]
-Here $V,U_0,U_1$ are bounded Jordan disks, $U_0,U_1\Subset V$ and
-$\cl{U_0}\cap\cl{U_1}=\varnothing$.
-Each branch maps properly and holomorphically onto $V$. The central branch
-$D_{\rm c}=D|_{U_0}$ has degree $\ell$ and its only critical point is $0$.
-The lateral branch $D_{\rm s}=D|_{U_1}$ is conformal. The critical orbit
-stays in $U_0\sqcup U_1$ and visits both components. This gives an
-$L$-map in the sense of \cite[Definitions 3 and 4]{Buff}.
+The domains $U_0,U_1$ are Jordan disks with disjoint closures compactly
+contained in the bounded Jordan disk $V$. Both branches are proper holomorphic
+maps onto $V$.
+\begin{itemize}
+\item The \emph{central branch} $D_{\rm c}=D|_{U_0}$ has degree $\ell$.
+Its only critical point is $0$.
+\item The \emph{lateral branch} $D_{\rm s}=D|_{U_1}$ is conformal.
+\end{itemize}
+The critical orbit stays in $U_0\sqcup U_1$ and visits both components.
+Thus $D$ is an $L$-map in the sense of \cite[Definitions 3 and 4]{Buff}.
 
 Put $\operatorname{Dom}(D^0)=V$. For $k\ge1$, $D^k(z)$ is defined
 exactly when $D^j(z)\in U_0\sqcup U_1$ for $0\le j<k$.
@@ -140,11 +148,18 @@ For $m>d\ge-1$, $C_m$ is a \emph{child} of $C_d$ if
  D^{m-d}(C_m)=C_d,\qquad 0\notin D^j(C_m)\quad(0<j<m-d).
 \]
 Following \cite[Definitions 12--14]{Buff}, we call $D$ a \emph{Fibonacci map}
-if each $C_d$ has exactly two children and $D^{m-d}(0)\in C_d\setminus C_m$
-for every child $C_m$ of $C_d$. We assume real symmetry of the domains and
-$D(\bar z)=\overline{D(z)}$. The central branch has the form
-$D_{\rm c}(z)=E(z^\ell)$ with $E$ holomorphic and $E'(0)\ne0$.
+if both conditions hold.
+\begin{enumerate}
+\item Each critical piece $C_d$, $d\ge-1$, has exactly two children.
+\item For every child $C_m$ of $C_d$, the critical value of the return
+branch satisfies $D^{m-d}(0)\in C_d\setminus C_m$.
+\end{enumerate}
+We assume that the domains are real symmetric and
+$D(\bar z)=\overline{D(z)}$. On $U_0$ we have $D_{\rm c}(z)=E(z^\ell)$
+with $E$ holomorphic and $E'(0)\ne0$.
 
+\clearpage
+\subsection{The principal nest and Fibonacci renormalization}\label{sec:renorm}
 \subhead{Principal nest}
 Start with $I^0=V$. For $x\in I^n$ let $\tau_n(x)$ be the least
 $k\ge1$ for which $D^k(x)$ is defined and lies in $I^n$, or $\infty$
@@ -158,8 +173,7 @@ containing $x$. The \emph{central return domain} is
 The \emph{principal nest} $I^0\supset I^1\supset\cdots$ is infinite by
 \cite[Proposition~6 and Lemma~2]{Buff}.
 
-\clearpage
-\subsection{Fibonacci renormalization and the two-cycle}\label{sec:renorm}
+
 \subhead{The two return branches}
 By \cite[Propositions 6 and 7]{Buff}, $D(0)\in U_1$ and
 $D^2(0),D^3(0)\in U_0$. Thus $\tau_1(0)=2$ and $\tau_1(D^2(0))=1$.
@@ -210,12 +224,12 @@ on the boundary of a puzzle piece cannot later enter it. Each source
 is a whole component by properness of its return branch.
 Starting with $(1,1)$ gives $(S_n,S_{n-1})$ at stage $n\ge1$.
 Thus $I^n$ is Buff's $V_n$ and \cite[Lemma~2]{Buff} gives
-\[
+\begin{gather*}
  I^n=C_{S_{n+1}-3},\qquad
+ U_n^1=P_{S_{n+1}+S_{n-1}-3}(D,D^{S_n}(0)),\\
  T_n:I^{n+1}\sqcup U_n^1\longrightarrow I^n,\qquad
- T_n|_{I^{n+1}}=D^{S_n},\quad T_n|_{U_n^1}=D^{S_{n-1}},
-\]
-where $U_n^1=P_{S_{n+1}+S_{n-1}-3}(D,D^{S_n}(0))$.
+ T_n|_{I^{n+1}}=D^{S_n},\quad T_n|_{U_n^1}=D^{S_{n-1}} .
+\end{gather*}
 
 \subhead{Normalization}
 Assume $D(0)=1$. Put $\sigma_D=T_1(0)=D^2(0)$ and
@@ -229,7 +243,8 @@ Its critical value is again $1$. Two representatives define the same
 germ if their filled Julia sets agree and their restrictions to that
 set agree \cite[Definition~7]{Buff}.
 
-\subhead{The two-cycle}
+\clearpage
+\subsection{The two-cycle and the renormalization equation}
 For each even $\ell\ge4$ there is a unique two-cycle of normalized real
 Fibonacci germs. The phases have the same central germ $f$ at $0$
 and opposite lateral germs at $1$ \cite[Theorem~3 and Theorem~A]{Buff}.
@@ -254,8 +269,7 @@ the central branch equation gives \cite[Section~4.2]{Buff}
  \keyeq{f(\alpha f(\alpha z))=-\alpha^2 f(z).}
 \]
 
-\clearpage
-\subsection{The scaling factor and the canonical domains}\label{sec:basin}
+
 \subhead{Successive critical returns}
 The preceding equation holds as an identity of germs at $0$.
 The two-branch germ $[D_\ell]$ is fixed by $\mathcal R_{(2,1)}^2$.
@@ -269,6 +283,7 @@ In particular $c_1=1$, $c_2=-\alpha$, $c_3=-\alpha^2$ and $c_5=\alpha^3$.
 Thus $\alpha$ is a ratio of distances to $0$ along the critical orbit.
 No ratio of diameters of return domains is assumed.
 
+\subsection{The canonical domains}\label{sec:basin}
 \subhead{The immediate basin of $G$}
 Use the analytic continuation of $f$ from \cite[Theorem~B]{Buff} and put
 \[
@@ -352,15 +367,19 @@ $S_{2j}-3<S_{2j}-2<S_{2j+1}-3$ and nesting \cite[Section~2.3]{Zhang} give
  \keyeq{I^{2j}\Subset W_j\Subset I^{2j-1}.}
 \]
 
-\clearpage
+
 \subsection{An excursion criterion for positive area}
 We use the scales $\alpha^i B$, $i\in\Z$. The odd levels $i=2j+1$
 with $j\ge0$ are precisely the domains $W_j$.
-When $y\in V$, an ascent preserves the point since
-$\alpha^i y=\alpha^{i+1}(y/\alpha)$. For a descent,
-$D_\ell(\alpha^2 y)=G(y)$ whenever $\alpha^2 y\in U_0$. This is a
-change from level $2$ to level $0$. Formula~\eqref{iterate} specifies the
-corresponding iterates and domains at higher levels. Define the walk on $B\times\Z$ by
+A point at level $i$ has the form $\alpha^i y$ with $y\in B$.
+\begin{itemize}
+\item \emph{Ascent.} For $y\in V$, the same point has coordinate $y/\alpha$
+at level $i+1$ since $\alpha^i y=\alpha^{i+1}(y/\alpha)$.
+\item \emph{Descent.} At level $2$, $D_\ell(\alpha^2 y)=G(y)$ whenever
+$\alpha^2 y\in U_0$. This gives the coordinate at level $0$.
+Formula~\eqref{iterate} specifies the iterates and domains at higher levels.
+\end{itemize}
+These changes of level define the walk on $B\times\Z$ given by
 \begin{equation}\label{walk}
  (y,i)\longmapsto
  \begin{cases}
@@ -387,9 +406,12 @@ For each fixed even degree $\ell\ge4$,
  \quad\Longleftrightarrow\quad \sum_{N\ge1}\frac{B_N}{A_N}<\infty
  \quad\Longleftrightarrow\quad \sum_{N\ge1} B_N<\infty .}
 \end{equation}
-Each is equivalent to $\inf_N A_N>0$ and also to $A_N/B_N\to+\infty$.
-For the constant $Q_\ell$ in \eqref{threshold}, each condition is also
-equivalent to $A_N>Q_\ell B_N$ at some depth $N\ge1$.
+Each of the following conditions is also equivalent to positive area.
+\begin{itemize}
+\item $\inf_{N\ge1} A_N>0$.
+\item $A_N/B_N\to+\infty$ as $N\to\infty$.
+\item $A_N>Q_\ell B_N$ for some $N\ge1$, with $Q_\ell$ as in \eqref{threshold}.
+\end{itemize}
 \end{mainthm}
 
 \subsection{Finite tests and the sign of the drift}
@@ -442,21 +464,26 @@ Here $c=c(\ell)>0$. In particular $A_N/B_N\to0$ if and only if $d_\ell<0$.
 \end{mainthm}
 
 \subhead{Two ways to measure the bias}
-By Lemma~\ref{flux}, the stationary masses of successful starts
-at unit steps satisfy $\mathcal P_N-\mathcal M_N=d_\ell$ for all $N$.
+\begin{itemize}
+\item \emph{Per return.} By Lemma~\ref{flux}, the stationary masses
+of successful starts at unit steps satisfy
+$\mathcal P_N-\mathcal M_N=d_\ell$ for all $N$.
 They are comparable to $A_N$ and $B_N$, respectively.
 The difference $A_N-B_N$ need not equal the stationary flux.
-By Proposition~\ref{prop:product} and Corollary~\ref{cor:rate},
+\item \emph{Per level.} By Proposition~\ref{prop:product} and
+Corollary~\ref{cor:rate},
 \[
  \log(B_N/A_N)=N\chi_\ell+O_\ell(1),\qquad
  \sgn\chi_\ell=-\sgn d_\ell .
 \]
+\end{itemize}
 Thus $\sum B_N/A_N$ converges for positive drift, $\sum A_N/B_N$
 converges for negative drift and both diverge for zero drift
 (Proposition~\ref{prop:twoseries}). Proposition~\ref{prop:spacing}
 gives a criterion on selected levels. By Proposition~\ref{converse},
 \eqref{intro:single} holds at some depth exactly when $d_\ell<0$.
 
+\Needspace{13\baselineskip}
 \subsection{The limit drift}
 All logarithms are natural. The time unit is one return to $S_B$ throughout.
 \begin{mainthm}[Logarithmic drift]\label{thm:limit}
@@ -495,7 +522,8 @@ These imply zero area at the three degrees. They leave the
 intervening degrees open. Appendix~\ref{sec:experiments} separates
 interval bounds from estimates along finite orbits.
 
-\clearpage
+
+\Needspace{17\baselineskip}
 \subsection{Background and comparison with landing areas}
 The quadratic case follows from the zero-area theorem of Lyubich~\cite{Lyubich}
 and the Fibonacci analysis in~\cite{LM}. For the general area problem,
@@ -519,6 +547,8 @@ to $S_B$ and the reference measure is planar area.
 
 Runze Zhang~\cite[Sections 2--7]{Zhang} gives a sufficient condition for zero area for the canonical Fibonacci map of each even degree $\ell\ge4$. The condition compares a landing area with a distortion-weighted loss area. He verifies it in degree four \cite[Proposition 12.1]{Zhang}. The possibility of positive area at high degrees is discussed in \cite[Remark 1.2]{Zhang}. A gap in an earlier argument is recorded in \cite{NS}.
 
+\Needspace{22\baselineskip}
+\subhead{Landing and excursion probabilities}
 For the canonical map $D_\ell$ the homothetic neighborhoods used by
 Zhang are $W_j=(-\alpha^2)^jV=\alpha^{2j+1}B$ for $j\ge0$.
 See Figure~\ref{fig:domains} for their relation to the principal nest.
@@ -529,26 +559,47 @@ In the notation of \cite[(6.1)--(6.2)]{Zhang},
 \]
 Successive neighborhoods are two levels apart in \eqref{walk}. Landing allows earlier returns to $W_1$, whereas \eqref{ab} stops at the first return to or crossing of the initial level. Corollary~\ref{landing} proves $a_j\to0$ if and only if $A_N\to0$ and gives a one-sided comparison at finite depth. Section~\ref{app:local} proves the other bound with a shift of three levels and compares the two strict tests. It also gives a way to use local distortion bounds in place of a single global constant.
 
-Corollary~\ref{cor:landrate} distinguishes two possible rates.
-The convergence $a_j\to0$ characterizes zero area, while
-$\sum_j a_j<\infty$ characterizes strictly negative drift.
-In the latter case $a_j\asymp_\ell e^{-2j\chi_\ell}$.
+Corollary~\ref{cor:landrate} distinguishes two rates.
+\begin{itemize}
+\item $a_j\to0$ characterizes zero area.
+\item $\sum_j a_j<\infty$ characterizes strictly negative drift.
+In this case $a_j\asymp_\ell e^{-2j\chi_\ell}$.
+\end{itemize}
 
 \Needspace{8\baselineskip}
 \subsection{Structure of the proofs}
-\subhead{At fixed degree}
-Sections~\ref{sec:branches}--\ref{sec:cross} compare successive excursion probabilities, pass between the canonical map and the polynomial, and prove Theorems~\ref{thm:exc} and~\ref{thm:sign}. Section~\ref{app:local} gives finite-depth versions. A second test uses a weighted Perron--Frobenius inequality on the actual return domain. Proposition~\ref{weightediff} gives its converse.
-
-\subhead{The logarithmic limit} We pass to the power coordinate $X=(\alpha^2y)^\ell$. After normalization at $x_0=u(0)$, an inverse branch $\beta$ contributes its planar Jacobian $|\beta'|^2$. The paired truncation in \eqref{GK} retains $K+1$ loss terms and $2K$ gain terms. The two omitted tails have a common singular part. Inversion gives a residual contribution of $2\pi$.
-
-The limit argument separates convergence of the density from the treatment of the singularity, as in Levin and \'Swi\k{a}tek~\cite[Theorem 2]{LSC}. Here the projected stationary probabilities converge weakly to a point mass. The normalized continuations of their densities converge locally, and the logarithm of the distance to the concentration point has the uniform limit in Proposition~\ref{prop:law}. The uniqueness and error estimates in Sections~\ref{sec:real}--\ref{sec:dens} give the limit up to its sign. Sections~\ref{sec:geometry}--\ref{sec:finish} use the Perron--Frobenius equation and a finite quadratic form to bound the remaining loss from below.
-
-\subhead{An effective starting degree} We apply the same comparison directly to finite branches. Sections~\ref{app:parameters}--\ref{app:quadratic} give the interval estimates.
-Sections~\ref{app:effective} and~\ref{app:start} justify the finite comparison.
-Section~\ref{sec:explicit} then proves Theorem~\ref{thm:zero}. This proof can be read without the uniqueness and convergence rates. Sections~\ref{sec:32}--\ref{maphigh} treat the operator inequalities
-at three fixed degrees. The only appendix, Appendix~\ref{sec:experiments},
-collects numerical results and diagnostics. The proofs of the interval
-bounds are in the main text.
+\begin{enumerate}[itemsep=.74\baselineskip]
+\item \emph{Fixed degree.} Sections~\ref{sec:branches}--\ref{sec:cross}
+compare successive excursion probabilities, pass between the canonical
+map and the polynomial, and prove Theorems~\ref{thm:exc} and~\ref{thm:sign}.
+Section~\ref{app:local} gives finite-depth versions.
+\item \emph{The logarithmic limit.} We pass to $X=(\alpha^2y)^\ell$.
+After normalization at $x_0=u(0)$, an inverse branch $\beta$ contributes
+its planar Jacobian $|\beta'|^2$. The truncation in \eqref{GK} retains
+$K+1$ loss terms and $2K$ gain terms. The two omitted tails have a common
+singular part. Inversion gives a residual contribution of $2\pi$.
+\item \emph{Convergence of densities.} As in Levin and
+\'Swi\k{a}tek~\cite[Theorem 2]{LSC}, we treat density convergence and
+the singularity separately. The projected stationary probabilities
+converge weakly to a point mass. The normalized continuations of their
+densities converge locally. Proposition~\ref{prop:law} shows that the
+rescaled logarithm of the distance to the concentration point
+converges in distribution to the uniform law on $[0,1]$.
+\item \emph{Sign of the limit.} The uniqueness and error estimates in Sections~\ref{sec:real}--\ref{sec:dens}
+give the limit up to its sign. Sections~\ref{sec:geometry}--\ref{sec:finish}
+use the Perron--Frobenius equation and a finite quadratic form to bound
+the remaining loss from below.
+\item \emph{An explicit starting degree.} We apply the comparison
+directly to finite branches. Sections~\ref{app:parameters}--\ref{app:quadratic}
+give the interval estimates. Sections~\ref{app:effective} and~\ref{app:start}
+justify the finite comparison. Section~\ref{sec:explicit} then proves
+Theorem~\ref{thm:zero} independently of the uniqueness and convergence rates.
+\item \emph{Individual degrees.} Sections~\ref{sec:32}--\ref{maphigh}
+test a weighted Perron--Frobenius inequality on the actual return domain
+at three degrees. Proposition~\ref{weightediff} gives the converse.
+\end{enumerate}
+Appendix~\ref{sec:experiments} collects numerical results and diagnostics.
+The proofs of the interval bounds are in the main text.
 
 \clearpage
 \subsection{Notation}
@@ -581,18 +632,22 @@ $\Lambda_\ell=\log\ell,\ L$ & Logarithm of the degree and the limit of $c_\ell x
 \end{tabular}
 \end{center}
 \subhead{Local notation}
-Sections~\ref{sec:cross}, \ref{app:local} and~\ref{abhigh} abbreviate
-$S_B$ to $S$ when working on the return domain. The auxiliary set $S$
-in Section~\ref{sec:tails}, equation~\eqref{disk}, is in the $X$ coordinate. In Section~\ref{sec:polynomial},
-$W^0,W^1$ denote the two source domains for a restriction of the
-polynomial. The index in $W_j$ always denotes a depth for $D_\ell$.
+\begin{itemize}
+\item Sections~\ref{sec:cross}, \ref{app:local} and~\ref{abhigh}
+abbreviate the return domain $S_B$ to $S$. The auxiliary set $S$
+of Section~\ref{sec:tails} in \eqref{disk} is in the $X$ coordinate.
+\item In Section~\ref{sec:polynomial}, $W^0,W^1$ are source domains of a
+polynomial restriction. The index in $W_j$ denotes a depth for $D_\ell$.
+\end{itemize}
 
 \subhead{Numerical results}
-The cell counts for the fixed-degree inequalities are in Table~\ref{tab:verified}.
-Tables~\ref{tab:driftcaps}--\ref{tab:large} collect the resulting bounds and
+\begin{itemize}
+\item The cell counts for the fixed-degree inequalities are in Table~\ref{tab:verified}.
+\item Tables~\ref{tab:driftcaps}--\ref{tab:large} collect the resulting bounds and
 the estimates used for Theorem~\ref{thm:zero}.
-Tables~\ref{tab:orbits}--\ref{tab:tail} report the orbit experiments.
-For the restrictions on the depth in Zhang's test see Table~\ref{tab:depth}.
+\item Tables~\ref{tab:orbits}--\ref{tab:tail} report the orbit experiments.
+\item For the restrictions on the depth in Zhang's test see Table~\ref{tab:depth}.
+\end{itemize}
 \clearpage
 \runningpart{Contents}
 \begingroup
@@ -668,11 +723,14 @@ follow from the degree of $G|_V$ and $G(y)=q_\alpha(\alpha y)$. In particular $\
 \end{figure}
 
 \subsection{Inverse branches for first passages}
-Start the walk \eqref{walk} at level $0$. Stop at its first visit to $1$.
-On the set of points that reach $1$, the initial and final positions
-define a map into $B$. Write $H$ for any of its inverse branches.
-For a negative excursion, stop at the first return to $0$ after an
-initial descent. Write $L$ for an inverse branch of this second map.
+For the walk \eqref{walk} started at level $0$, consider two stopping rules.
+\begin{itemize}
+\item Stop at the first visit to level $1$. On the set of points reaching
+$1$, the initial and final positions define a map into $B$. Write $H$ for
+any inverse branch of this map.
+\item After an initial descent, stop at the first return to level $0$.
+Write $L$ for an inverse branch of this second map.
+\end{itemize}
 Both constructions are unchanged by translation of the levels.
 With subscripts in forward order,
 \begin{equation}\label{decomp}
@@ -692,9 +750,16 @@ for every finite composition $h$ of such branches and every pair of measurable s
 \end{lemma}
 
 \begin{proof}
-Choose $\cl B\subset\Omega\Subset\alpha^{-1}B$ so close to $B$ that $1\notin\alpha^2\Omega$. This is possible since $B$ is a quasidisk and $1\in U_1$ lies outside $\cl{Z_B}$. We prove by induction on length that $L(B)$ lies entirely in $\mathcal R$ or entirely in $S_B\setminus\mathcal R$. For every indirect first passage $H$, the same holds for $H(\Omega)$. The direct branch satisfies $P_{\rm up}(\Omega)\subset B$. For a negative excursion we need the location relative to $\mathcal R$ only on $B$, since its next inverse argument $H_3(\Omega)$ lies in $B$.
+Choose $\cl B\subset\Omega\Subset\alpha^{-1}B$ so close to $B$ that $1\notin\alpha^2\Omega$. This is possible since $B$ is a quasidisk and $1\in U_1$ lies outside $\cl{Z_B}$.
 
-For a proposed negative excursion put $M=H_1\circ H_2$. If $H_1\ne P_{\rm up}$, then $M(\Omega)\subset S_B$, disjoint from $U_1$ and $Z_B$. If $H_1=P_{\rm up}$ and $H_2\ne P_{\rm up}$, then $M(\Omega)\subset V\setminus Z_B$. In this case $H_2(\Omega)\subset\mathcal R$ makes the pair inadmissible, since every preimage of $M(B)$ lies in $V$ by \eqref{special}. Otherwise $M(\Omega)$ misses $U_1$. Finally, for two direct passages $M(B)=Z_B$ and $M(\Omega)=\alpha^2\Omega$ misses $1$.
+We prove by induction on length that $L(B)$ lies entirely in $\mathcal R$ or entirely in $S_B\setminus\mathcal R$. For every indirect first passage $H$, the same holds for $H(\Omega)$. The direct branch satisfies $P_{\rm up}(\Omega)\subset B$. For a negative excursion we need the location relative to $\mathcal R$ only on $B$, since its next inverse argument $H_3(\Omega)$ lies in $B$.
+
+For a proposed negative excursion put $M=H_1\circ H_2$.
+\begin{itemize}
+\item If $H_1\ne P_{\rm up}$, then $M(\Omega)\subset S_B$, disjoint from $U_1$ and $Z_B$.
+\item If $H_1=P_{\rm up}$ and $H_2\ne P_{\rm up}$, then $M(\Omega)\subset V\setminus Z_B$. In this case $H_2(\Omega)\subset\mathcal R$ makes the pair inadmissible, since every preimage of $M(B)$ lies in $V$ by \eqref{special}. Otherwise $M(\Omega)$ misses $U_1$.
+\item If $H_1=H_2=P_{\rm up}$, then $M(B)=Z_B$ and $M(\Omega)=\alpha^2\Omega$ misses $1$.
+\end{itemize}
 
 In each retained case $M(\Omega)$ is simply connected and misses the sole critical value of $G$. All $\ell$ lifts $L$ are univalent on $\Omega$ and map $B$ into $S_B$. Exactly one maps $B$ onto $\mathcal R$ when $M(B)=Z_B$, and the other lifts miss $\mathcal R$ on $B$. If $M(B)$ misses $Z_B$, all lifts miss $\mathcal R$ there. Finally $H_3(\Omega)\subset B$ proves the assertion for $L\circ H_3$. This proves fullness as well, since the sole deletion above removes a whole pair.
 
@@ -710,8 +775,12 @@ interval of levels containing its starting level. For all $N\ge1$,
 Consequently $\inf_N A_N>0$ if and only if $\sum_N B_N<\infty$.
 \end{lemma}
 \begin{proof}
-First consider exit at $+1$ or at or below $-n$ from $0$. For $n=1,2$ a single step suffices. For $n>2$, after a first descent, apply induction successively from $-2$ and $-1$ with lower distances $n-2$ and $n-1$. Each finite branch is nonsingular for area, so we may use the
-inductive assertion at both stopping times. Almost every orbit reaches the lower barrier or completes a negative excursion. After any sequence of completed excursions the conditional probability of a direct ascent is at least $\alpha^2/K_{\rm dis}$ by \eqref{koebe}. Infinite repetition has zero probability. Translation and successive first passages prove the assertion for arbitrary finite intervals.
+First consider exit at $+1$ or at or below $-n$ from $0$. For $n=1,2$ a single step suffices.
+
+For $n>2$, after a first descent, apply induction successively from $-2$ and $-1$ with lower distances $n-2$ and $n-1$. Each finite branch is nonsingular for area, so we may use the
+inductive assertion at both stopping times. Almost every orbit reaches the lower barrier or completes a negative excursion.
+
+After any sequence of completed excursions the conditional probability of a direct ascent is at least $\alpha^2/K_{\rm dis}$ by \eqref{koebe}. Infinite repetition has zero probability. Translation and successive first passages prove the assertion for arbitrary finite intervals.
 
 Let $E_N^-$ be the event of area $B_N$ in \eqref{ab}. Consider every visit to level $N$ before the positive excursion ends or reaches $N+1$. The inverse history $h$ consists of $N$ first upward passages followed by zero or more completed negative excursions. The level restrictions depend only on the word of steps. Starting at such a visit, a direct ascent reaches $N+1$.
 A negative excursion reaching or crossing level zero ends the positive
@@ -924,13 +993,21 @@ In its source coordinate, $\pm\alpha^iy/\alpha^{i-2}=\pm\alpha^2y$,
 so evenness gives $f(\pm\alpha^2y)=G(y)$. This explains the change
 $i\mapsto i-2$. At level $i$ the position $y$ represents a point $\pm\alpha^i y$. Keep the sign of the actual point until the next descent. An ascent preserves the represented point. A descent realizes the iterate in \eqref{iterate}. Both input signs give the same image.
 
-For $y\in\cA$, start at level $1$ with point $\alpha y$. After the first ascent the level stays at least $2$. At even level $2k$ there must be an ascent after at most $k-1$ consecutive descents. Hence some $G^j(y)$ of the current coordinate lies in $V$ with $0\le j\le k-1$. Since $G(V)\subset V$, the even-level domain condition holds. Infinitely many descents give unbounded iteration times. An infinite final run of ascents represents zero. Thus $\alpha\cA\subset K(D_\ell)$ modulo null sets.
+For $y\in\cA$, start at level $1$ with point $\alpha y$. After the first ascent the level stays at least $2$. At even level $2k$ there must be an ascent after at most $k-1$ consecutive descents. Hence some $G^j(y)$ of the current coordinate lies in $V$ with $0\le j\le k-1$. Since $G(V)\subset V$, the even-level domain condition holds.
+
+Infinitely many descents give unbounded iteration times. An infinite final run of ascents represents zero. Thus $\alpha\cA\subset K(D_\ell)$ modulo null sets.
 
 Conversely, if $\pm\alpha^{2k}y\in K(D_\ell)$ and $y\in B$, then $y\in\mathcal V_{k-1}$. For $k=1$ use $K(D_\ell)\cap Z_B\subset U_0$. For $k\ge2$ first apply \eqref{iterate} at level $2k-1$ with coordinate $\alpha y$. The result $\pm\alpha^{2k-3}G(\alpha y)$ can be represented at level $2k-2$ since $G(\alpha y)\in U_1\subset V$. The induction hypothesis permits \eqref{iterate} there. The functional equation gives
 $G(\alpha^{-1}G(\alpha y))=-\alpha^2G(y)$,
 so the image is $\pm\alpha^{2k-2}G(y)\in K(D_\ell)$. A second application of the induction hypothesis gives $G(y)\in\mathcal V_{k-2}$.
 
-Start now at $z\in K(D_\ell)$ with coordinate $z/\alpha$ at level $1$. Every descent from a level at least $2$ is legal. A descent from $2$ to $0$ is followed by an ascent since its image lies in $V$. At level $1$ a point $x=\pm\alpha y\in U_0$ ascends. For $x\in U_1$ the coordinate descends to $G(y)=q_\alpha(x)=\alpha D_\ell(x)\in Z_B$, then ascends twice to level $1$, representing $D_\ell(x)$. The level is bounded below by $-1$ and almost surely unbounded above by Lemma~\ref{exit}. Prepending three ascents gives $\alpha^2 z\in\cA$ almost everywhere. The two inclusions give the area bounds.
+Start now at $z\in K(D_\ell)$ with coordinate $z/\alpha$ at level $1$. Every descent from a level at least $2$ is legal.
+\begin{itemize}
+\item A descent from $2$ to $0$ is followed by an ascent since its image lies in $V$.
+\item At level $1$ a point $x=\pm\alpha y\in U_0$ ascends.
+\item At level $1$ with $x=\pm\alpha y\in U_1$, the coordinate descends to $G(y)=q_\alpha(x)=\alpha D_\ell(x)\in Z_B$, then ascends twice to level $1$, representing $D_\ell(x)$.
+\end{itemize}
+The level is bounded below by $-1$ and almost surely unbounded above by Lemma~\ref{exit}. Prepending three ascents gives $\alpha^2 z\in\cA$ almost everywhere. The two inclusions give the area bounds.
 
 If a disk $U$ lay in $K(D_\ell)$, almost every point in $\alpha^2U$ would belong to $\cA$. For such a point the first-passage cylinders to $N$ shrink to the point. Indeed each inverse branch maps $\Omega$ into $B\Subset\Omega$, hence contracts the hyperbolic metric of $\Omega$ by a uniform factor by Schwarz--Pick. A sufficiently deep cylinder therefore lies in $\alpha^2U$. As in Lemma~\ref{exit}, an open set in $B$ gives $N$ successive
 descents. Pulling this set back from level $N$ gives a positive-area
@@ -947,7 +1024,9 @@ For every $j\ge1$,
 In particular $a_j\to0$ if and only if $A_N\to0$.
 \end{cor}
 \begin{proof}
-Let $\mathcal A_{2j}$ be the event defining $A_{2j}$. Each successful path begins with two ascents. In the representation starting at level $1$ this gives $\alpha y\in\alpha^3B=W_1$. Until the path reaches level $2j+1$, every descent satisfies the domain condition of \eqref{iterate}. Indeed, from any even level $2k$ visited before the target, an ascent must occur after at most $k-1$ descents, since otherwise the path would cross its starting level. At the target the represented point lies in $\alpha^{2j+1}B=W_j$. Consequently $\alpha\mathcal A_{2j}$ is contained in the landing set of \cite[(6.1)]{Zhang}. This gives the first inequality, with equality for $j=1$.
+Let $\mathcal A_{2j}$ be the event defining $A_{2j}$.
+
+Each successful path begins with two ascents. In the representation starting at level $1$ this gives $\alpha y\in\alpha^3B=W_1$. Until the path reaches level $2j+1$, every descent satisfies the domain condition of \eqref{iterate}. Indeed, from any even level $2k$ visited before the target, an ascent must occur after at most $k-1$ descents, since otherwise the path would cross its starting level. At the target the represented point lies in $\alpha^{2j+1}B=W_j$. Consequently $\alpha\mathcal A_{2j}$ is contained in the landing set of \cite[(6.1)]{Zhang}. This gives the first inequality, with equality for $j=1$.
 
 The landing sets decrease with $j$. A point with only finitely many defined iterates cannot belong to their intersection, since the neighborhoods shrink to zero and any orbit hitting zero has all subsequent iterates defined. Continuity of area from above gives the middle bound. The final bound follows from Proposition~\ref{KvsA}.
 \end{proof}
@@ -1026,7 +1105,13 @@ therefore has real part greater than $e_0$, whereas $P^3(\cl{U^1})
 are proper of degrees $\ell$ and $1$, respectively.
 
 \subsection{The return times and the phase}
-For comparison with \cite{LM} write $u_i=S_{i-1}$, $i\ge1$. Let $\lambda(n)$ be the least index in the expansion of $n>0$ as a sum of nonconsecutive $u_i$, with $\lambda(0)=+\infty$. This notation is confined to this section. Put $\mathcal N_m=\{n\ge0:\lambda(n)\ge m\}$. The $j$th element of $\mathcal N_m$, starting with $j=0$, is obtained by increasing every index of $j$ by $m-1$. Indeed the largest differing digit determines the order. For $m\ge2$, the gap following $n\in \mathcal N_m$ is $u_{m-1}$ if $\lambda(n)=m$, and $u_m$ otherwise. To see this, add $1$ before shifting indices. A vacant first digit allows insertion of $u_1$, after which adjacent digits are carried using the Fibonacci recurrence. An occupied first digit requires $u_1+1=u_2$ first. After shifting, this changes the sum by $u_{m+1}-u_m=u_{m-1}$. In the latter case the next time lies in $\mathcal N_{m+1}$.
+For comparison with \cite{LM} write $u_i=S_{i-1}$, $i\ge1$. Let $\lambda(n)$ be the least index in the expansion of $n>0$ as a sum of nonconsecutive $u_i$, with $\lambda(0)=+\infty$. This notation is confined to this section. Put $\mathcal N_m=\{n\ge0:\lambda(n)\ge m\}$. The $j$th element of $\mathcal N_m$, starting with $j=0$, is obtained by increasing every index of $j$ by $m-1$. Indeed the largest differing digit determines the order.
+
+For $m\ge2$, the gap following $n\in \mathcal N_m$ is $u_{m-1}$ if $\lambda(n)=m$, and $u_m$ otherwise. To see this, add $1$ before shifting indices.
+\begin{itemize}
+\item A vacant first digit allows insertion of $u_1$, after which adjacent digits are carried using the Fibonacci recurrence.
+\item An occupied first digit requires $u_1+1=u_2$ first. After shifting, this changes the sum by $u_{m+1}-u_m=u_{m-1}$. In this case the next time lies in $\mathcal N_{m+1}$.
+\end{itemize}
 
 By \cite[Remark 3.1 and Lemma 3.2]{LM}, the leftmost and rightmost
 points with indices in $\mathcal N_4$ are $z_5$ and $z_{13}$. The involution
@@ -1035,9 +1120,10 @@ $0<z_{13}<|z_5|<e_0$. Thus all $z_n$ with $n\in \mathcal N_4$ lie in
 $\mathbb B_P$. For $n>0$, \cite[Lemma 2.1]{LM} gives $z_n<0$
 precisely when $\lambda(n)$ is $0$ or $1$ modulo $4$.
 
-If $\lambda(n)=4$, the signs at $n,n+1,n+2$ are $-,-,+$.
+\begin{itemize}
+\item If $\lambda(n)=4$, the signs at $n,n+1,n+2$ are $-,-,+$.
 Consequently $z_n=\Psi_s(z_{n+3})\in U^1$.
-If $\lambda(n)\ge5$, including $n=0$, the signs at
+\item If $\lambda(n)\ge5$, including $n=0$, the signs at
 $n+1,\ldots,n+4$ are $-,+,+,-$. Writing $w=z_{n+5}$ and taking
 the corresponding real inverse branches gives
 \[
@@ -1045,6 +1131,7 @@ the corresponding real inverse branches gives
  z_{n+2}=r_0(J_0(w)),\quad z_{n+1}=-A(J_0(w)).
 \]
 It follows that $z_n^\ell=\Psi_c(w)$, so $z_n\in U^0$.
+\end{itemize}
 The map with branches $F_c,F_s$ therefore follows the critical orbit
 at exactly the successive times in $\mathcal N_4$.
 
@@ -1125,9 +1212,12 @@ as required. The last step, with $i=\lambda(j)$, gives
 \[
  \sgn D_\ell^j(0)=(-1)^{\lfloor i/2\rfloor}.
 \]
-For $i=1$ the image lies in $U_1=G(V)$. For $i\ge2$ it belongs to
-$[-\alpha,\alpha]\subset Z_B$. The calculation for $j+1$ shows
-that it lies in the domain of $D_\ell$, hence in $U_0$.
+\begin{itemize}
+\item For $i=1$ the image lies in $U_1=G(V)$.
+\item For $i\ge2$ the image belongs to $[-\alpha,\alpha]\subset Z_B$.
+The calculation for $j+1$ shows that it lies in the domain of $D_\ell$,
+hence in $U_0$.
+\end{itemize}
 On the other hand $\lambda(t_j)=i+4$, so $R^j(0)=z_{t_j}$ has
 the opposite sign and lies in $W^1$ exactly when $i=1$.
 Thus the two itineraries have identical branch labels and all
@@ -1156,7 +1246,7 @@ central return we further check that the last point and zero lie in
 different pieces of depth $l$. Both tests agree for the two maps.
 Since $D_\ell$ is Fibonacci by \cite[Theorem C]{Buff}, so is $R$.
 Its central branch factors through $z^\ell$ and has local degree $\ell$.
-With the initialization of Section~\ref{sec:nest}, $I^0(R)=U^0$ and
+With the initialization of Section~\ref{sec:renorm}, $I^0(R)=U^0$ and
 $I^1(R)=W^0$. Here $W^0,W^1$ are the source domains of $R$, whereas
 the subscripted $W_j$ are the scaled domains of $D_\ell$.
 
@@ -1374,14 +1464,32 @@ The actual density at time $n$ is $h_n$ on $P$ and $w_n$ on $\cS\setminus P$. Fo
 \end{equation}
 
 \begin{lemma}[Continuation of complete inverse histories]\label{continuation}
-Starting from either half-plane, each function $\beta^{1/\ell}$ in \eqref{lastroot} extends univalently across the interval $I_h=(a^2,T_a)$ for $h_n$ and $I_w=(a,T_a)$ for $w_n$, to the union of the two half-planes and the indicated interval. The sums are bounded on compact subsets independently of $n$. The actual densities are uniformly bounded for fixed $\ell$, as are the $w_n$ near $\partial\cD$ and $a\partial\cD$ off the real axis.
+Start in either half-plane. For each $\beta^{1/\ell}$ in
+\eqref{lastroot}, use $I_h=(a^2,T_a)$ for $h_n$ and $I_w=(a,T_a)$
+for $w_n$. Then the following assertions hold.
+\begin{itemize}
+\item The branch extends univalently to the union of the two open
+half-planes and the indicated interval.
+\item On compact subsets of this domain the sums are bounded
+independently of $n$.
+\item For fixed $\ell$ the actual densities are uniformly bounded.
+The same is true of $w_n$ near $\partial\cD$ and $a\partial\cD$
+off the real axis.
+\end{itemize}
 \end{lemma}
 \begin{proof}
 \subhead{Roots over the interval}
-Take $Y$ in $I_h$ or $I_w$, according to the initial state. Then the positive root for $j\ge2$ has modulus below $T_a^{1/\ell}$ and gives an image in $(a^2,x_0)$ by \eqref{endpoints}. For $j=0$ we have $Y>a^2$, and for $j=1$ with the positive root allowed we have $Y>a$. The arguments of $u$ in these cases lie between $1$ and $\alpha^{-4}$ and the images are negative. The negative root always has modulus less than $\alpha^{-2}$ and gives an image between $x_0$ and $\gamma(T_a)<T_a$. For $j<2$ it gives an image greater than $a$, since $a^{j-2}Y>a^2=H(a)$.
+Take $Y$ in $I_h$ or $I_w$, according to the initial state.
+\begin{itemize}
+\item The positive root for $j\ge2$ has modulus below $T_a^{1/\ell}$ and gives an image in $(a^2,x_0)$ by \eqref{endpoints}.
+\item For $j=0$ we have $Y>a^2$, and for $j=1$ with the positive root allowed we have $Y>a$. The arguments of $u$ in these cases lie between $1$ and $\alpha^{-4}$ and the images are negative.
+\item The negative root always has modulus less than $\alpha^{-2}$ and gives an image between $x_0$ and $\gamma(T_a)<T_a$. For $j<2$ it gives an image greater than $a$, since $a^{j-2}Y>a^2=H(a)$.
+\end{itemize}
 
 \subhead{Continuation across the cuts}
-A nonreal input stays nonreal. The first negative real image can arise only for $j=0,1$, so all roots are then available. Evenness of $\ell$ makes all roots of a negative number nonreal. Continuation across the negative axis permutes the labels, preserving the sum. Thereafter the whole image lies in one open half-plane. At every step the preceding image is simply connected and avoids zero, so a root can be chosen there and is univalent. This also applies to the last root in \eqref{lastroot}. At a negative real starting point use separate disks of continuation from either side. The first roots are nonreal throughout a sufficiently small disk.
+A nonreal input stays nonreal. The first negative real image can arise only for $j=0,1$, so all roots are then available. Evenness of $\ell$ makes all roots of a negative number nonreal. Continuation across the negative axis permutes the labels, preserving the sum.
+
+Thereafter the whole image lies in one open half-plane. At every step the preceding image is simply connected and avoids zero, so a root can be chosen there and is univalent. This also applies to the last root in \eqref{lastroot}. At a negative real starting point use separate disks of continuation from either side. The first roots are nonreal throughout a sufficiently small disk.
 
 \subhead{Bounds independent of the length of the history}
 Apply Koebe distortion to the complete function in \eqref{lastroot}. In each of $P$ and $\cS\setminus P$ choose a nonreal disk in the interior. Such disks exist by taking $E(X)$ near zero or near $\partial B$, respectively. The integral of each finite subsum on its disk is at most one. Distortion and monotone convergence now give compact bounds, including separate bounds from each side near the negative axis.
@@ -1391,7 +1499,9 @@ The positive trace of $\cl{\cS}$ is $[ab,b]\Subset I_h$. The real trace of $Z_B$
 $E$ decreases from $b^{1/\ell}$ to $-\lambda>-b^{1/\ell}$, since
 $\lambda^\ell=a^2<b$. Thus $(ab,a]\subset P$. In particular every
 point of $(ab,a]$ has a relative neighborhood in $\cS$ on which the
-actual density is $h_n$. For $w_n$ it remains to consider $ab$. Recall $A_0=\beta_{1,0}=a v$. This univalent self-map of $(\C\setminus\R)\cup(0,a)$ has real image interval $(0,x_0)$ and fixes $ab$. Schwarz's lemma gives a closed disk about $ab$ mapped into itself with $\sup|A_0'|\le\kappa<1$. On its nonreal part iterate
+actual density is $h_n$.
+
+For $w_n$ it remains to consider $ab$. Recall $A_0=\beta_{1,0}=a v$. This univalent self-map of $(\C\setminus\R)\cup(0,a)$ has real image interval $(0,x_0)$ and fixes $ab$. Schwarz's lemma gives a closed disk about $ab$ mapped into itself with $\sup|A_0'|\le\kappa<1$. On its nonreal part iterate
 $w_n=h_n+A_0^*w_{n-1}$. The resulting geometric sum is bounded. The same compact bounds cover both boundary curves since their positive endpoints are $ab,b$.
 \end{proof}
 
@@ -1400,7 +1510,14 @@ $w_n=h_n+A_0^*w_{n-1}$. The resulting geometric sum is bounded. The same compact
 Fix an even degree $\ell\ge4$ and put
 $m_S=m_B|_{S_B}/m_B(S_B)$. The sequence
 $\frac1n\sum_{j=0}^{n-1}(F_B^j)_*m_S$ has subsequential limits in
-total variation. Each is an invariant probability $\nu_\ell$ with density bounded above and bounded away from zero on $S_B$. Its projection has density $h\ind_P+w\ind_{\cS\setminus P}$, where $h,w$ extend as real analytic functions on the open half-planes. With $L_a(X)=aX$,
+total variation. Each such limit has the following properties.
+\begin{itemize}
+\item It is an invariant probability $\nu_\ell$ with density bounded
+above and bounded away from zero on $S_B$.
+\item Its projection has density $h\ind_P+w\ind_{\cS\setminus P}$,
+where $h,w$ extend as real analytic functions on the open half-planes.
+\end{itemize}
+With $L_a(X)=aX$ these functions satisfy
 \begin{align}
  w&=\mathcal U_0 w+\mathcal U_1 w+\sum_{j\ge2}\mathcal U_j h,\qquad h=w-A_0^*w,\label{rec}\\
  w&=L_a^*w=h+v^*w,\qquad
@@ -1410,7 +1527,11 @@ Moreover $M_\ell=h(x_0)>0$.
 \end{prop}
 \begin{proof}
 \subhead{Compactness and invariance after projection}
-Polarize each squared modulus $|\chi'(X)|^2$ as $\chi'(X)\cl{\chi'(\bar Y)}$ on a disk times its conjugate disk. Cauchy--Schwarz and Lemma~\ref{continuation} give normal families, first for finite subsums and then for the sums since values on $Y=\bar X$ determine the extension. Extract locally uniform limits $h,w$ of Ces\`aro averages simultaneously. Dominated convergence gives $L^1$ convergence of the actual densities. Pushforward is nonexpansive in total variation and the end terms of the averages have norm at most $2/n$, so the projected limit $\mu$ is invariant. The branch recursions hold on both open half-planes by the definition of the continued sums with their root labels. On nonreal compact sets $\beta_{j,k}\to x_0$ and $\beta_{j,k}'=O_\ell(\alpha^j)$. The compact bound on $h_n$ near $x_0$ permits passage through the sums, giving \eqref{rec} on both open half-planes.
+Polarize each squared modulus $|\chi'(X)|^2$ as $\chi'(X)\cl{\chi'(\bar Y)}$ on a disk times its conjugate disk. Cauchy--Schwarz and Lemma~\ref{continuation} give normal families, first for finite subsums and then for the sums since values on $Y=\bar X$ determine the extension.
+
+Extract locally uniform limits $h,w$ of Ces\`aro averages simultaneously. Dominated convergence gives $L^1$ convergence of the actual densities. Pushforward is nonexpansive in total variation and the end terms of the averages have norm at most $2/n$, so the projected limit $\mu$ is invariant.
+
+The branch recursions hold on both open half-planes by the definition of the continued sums with their root labels. On nonreal compact sets $\beta_{j,k}\to x_0$ and $\beta_{j,k}'=O_\ell(\alpha^j)$. The compact bound on $h_n$ near $x_0$ permits passage through the sums, giving \eqref{rec} on both open half-planes.
 
 \subhead{Positivity and lifting to the original coordinate}
 If $h(x_0)=0$, distortion would give $h=0$ everywhere on its continuation domain. The inequality $h\ge\mathcal U_0w$ would force $w$ to vanish on an open set and hence, by real analyticity and symmetry, on both half-planes. This contradicts unit mass. The same distortion comparison gives a positive lower bound on $h$ throughout $\cS$ off the axis, and $w\ge h$. Let $\mathcal J$ lift a probability on $\cS$ by distributing its
@@ -1445,7 +1566,9 @@ For the scaling identity, $L_a^*\mathcal U_j=\mathcal U_{j+1}$ gives
 \[
  \delta_w:=w-L_a^*w=\mathcal U_0w-\mathcal U_2 A_0^*w=\mathcal U_0\delta_w .
 \]
-Indeed $A_0\circ\beta_{2,k}=L_a\circ\beta_{0,k+\ell/2}$ by \eqref{vg}, with indices modulo $\ell$. The operator $\mathcal U_0$ enumerates all inverse branches of $\mathfrak T_0=a^2H$ in $\cD$. As $\mathfrak T_0\circ\pi_\ell=\pi_\ell\circ G$, its iterates converge locally uniformly to $ax_0\in a\cD$ by properness of $\pi_\ell:B\to\cD$. The sets $E_n=\mathfrak T_0^{-n}(\cS)\cap\cD$ eventually lie in any neighborhood of $\partial\cD$, and their areas tend to zero. Both $w(X)$ and $w(aX)$ are bounded there by Lemma~\ref{continuation}. Iterating the last equality for $\delta_w$, taking absolute values and
+Indeed $A_0\circ\beta_{2,k}=L_a\circ\beta_{0,k+\ell/2}$ by \eqref{vg}, with indices modulo $\ell$. The operator $\mathcal U_0$ enumerates all inverse branches of $\mathfrak T_0=a^2H$ in $\cD$. As $\mathfrak T_0\circ\pi_\ell=\pi_\ell\circ G$, its iterates converge locally uniformly to $ax_0\in a\cD$ by properness of $\pi_\ell:B\to\cD$.
+
+The sets $E_n=\mathfrak T_0^{-n}(\cS)\cap\cD$ eventually lie in any neighborhood of $\partial\cD$, and their areas tend to zero. Both $w(X)$ and $w(aX)$ are bounded there by Lemma~\ref{continuation}. Iterating the last equality for $\delta_w$, taking absolute values and
 changing variables on all inverse branches gives
 \[
  \int_{\cS}|\delta_w|\dd A\le
@@ -1565,9 +1688,13 @@ Factoring $G$ through the power map on the rotationally invariant $V_0$
 shows that $R_*$ is a Jordan disk. Enlarge it slightly to a Jordan disk
 $R_0$ with $\cl{R_*}\subset R_0\Subset R$ and $G(\cl{R_0})\subset\alpha V_0$.
 Thus $G(\cl{V_0})\Subset\alpha R_0$. The closed holes are disjoint.
-Choose an outer Jordan domain $O\supset\cl B$ with $G^{-1}O\Subset O$,
-$\alpha\cl O\subset B$ and $\alpha^2\cl O$ disjoint from $G(\cl{V_0})$.
-Here $G^{-1}O$ is taken in the polynomial-like extension of $G$.
+Choose a Jordan domain $O\supset\cl B$ with the following properties.
+\begin{itemize}
+\item $G^{-1}O\Subset O$, taking the preimage in the polynomial-like
+extension of $G$.
+\item $\alpha\cl O\subset B$.
+\item $\alpha^2\cl O$ is disjoint from $G(\cl{V_0})$.
+\end{itemize}
 Successive pullbacks of its range shrink to $K(G)=\cl B$
 by \cite[Theorem B and Lemma 8]{Buff}. The domains are disks since
 they contain the critical value and $G$ has only one critical point.
@@ -1577,10 +1704,12 @@ then follow from $\alpha\cl B\subset B$ and
 $G(\cl{V_0})\Subset U_1$, respectively.
 Use $O_S=O\setminus\cl{V_0}$ and $O_{S'}=O_S\setminus\cl{R_0}$.
 
-For $r=0$, $O_S$ avoids both images of the closed holes.
-For $r=1$, $\alpha O_{S'}$ avoids both images by construction.
-For $r\ge2$, $\alpha^r O$ misses $G(\cl{V_0})$, hence the critical value $1$.
+\begin{itemize}
+\item For $r=0$, $O_S$ avoids both images of the closed holes.
+\item For $r=1$, $\alpha O_{S'}$ avoids both images by construction.
+\item For $r\ge2$, $\alpha^r O$ misses $G(\cl{V_0})$, hence the critical value $1$.
 For $r=2$ it contains $Z_B$, and for $r\ge3$ it is contained in $Z_B$.
+\end{itemize}
 The inverse taking $Z_B$ onto $R$ extends to the disk $\alpha^2 O$, which contains $Z_B$ and misses the critical value. Restriction to $\alpha^r O\subset\alpha^2 O$ thus specifies a single sheet for every $r\ge2$. When the source is $S'$, omit this sheet. All other lifts avoid $\cl{R_0}$ since $G(\cl{R_0})\subset Z_B$.
 Thus inverse germs continue along paths in the indicated neighborhoods and
 remain in the previous neighborhood. Local inverse compositions are univalent
@@ -1956,12 +2085,17 @@ Their quotients by $n$ are bounded by iteration with $m=1$ and
 differ by $2a_0/n$. Fekete's lemma gives a common limit between
 $(u_n-a_0)/n$ and $(u_n+a_0)/n$ for every $n$, proving
 \eqref{eq:slope}. Thus $R_n\asymp_\ell e^{n\chi_\ell}$.
+
 The series $\sum R_n$ converges exactly when $\chi_\ell<0$, and
 $\sum R_n^{-1}$ converges exactly when $\chi_\ell>0$.
-Proposition~\ref{prop:twoseries} gives the sign relation.
-Theorem~\ref{thm:sign} bounds $A_n$ away from zero for positive
-drift and $B_n$ away from zero for negative drift. Substitution
-gives the two individual estimates.
+Proposition~\ref{prop:twoseries} gives the sign relation. Substitution
+of $R_n=B_n/A_n$ gives the two individual estimates.
+\begin{itemize}
+\item If $d_\ell>0$, Theorem~\ref{thm:sign} gives $A_n\asymp_\ell 1$.
+Hence $B_n=A_nR_n\asymp_\ell e^{n\chi_\ell}$.
+\item If $d_\ell<0$, the same theorem gives $B_n\asymp_\ell 1$.
+Hence $A_n=B_n/R_n\asymp_\ell e^{-n\chi_\ell}$.
+\end{itemize}
 \end{proof}
 Here $\chi_\ell$ measures decay per level. The drift $d_\ell$ measures
 mean displacement per return. The sign relation gives no formula
@@ -1971,12 +2105,15 @@ for the magnitude of one in terms of the other.
 % ---- scales ----
 \section{Inverse branches at high critical orders}\label{sec:scale}
 
-In this part $\ell$ tends to infinity through even integers. We first
-study $u$ in three regions. The function $p_\ell$ below describes $u$
-near the positive endpoint at distance $O(\ell^{-1})$. The critical
-scale in \eqref{criticalformula} describes $u$ away from both endpoints.
-The intermediate estimate \eqref{jac} will give the Jacobian in the
-region between these scales.
+In this part $\ell$ tends to infinity through even integers. We study
+the inverse $u$ in three regions.
+\begin{itemize}
+\item Near the positive endpoint, at distance $O(\ell^{-1})$, we use
+the function $p_\ell$ defined below.
+\item Away from both endpoints we use the critical scale in
+\eqref{criticalformula}.
+\item Between these scales the estimate \eqref{jac} controls the Jacobian.
+\end{itemize}
 
 We add a subscript $\ell$ when needed and use stars for subsequential
 limits of the parameters. Constants in this section may depend on
@@ -2408,12 +2545,16 @@ For a limiting pair the error is zero.
 \begin{proof}
 The derivative identities in \eqref{eq:Abel} give the same two recursions with $A_\lambda$ in place of $T$ and $N_R,S_R$ on both sides.
 \subhead{Length of the comparison}
-First consider a trajectory $x_j=A_\lambda^j x$ starting in $[0,.20]$ up to $m=\lfloor\ell^{1/10}\rfloor$. Write $q_j=1-x_j$ in this proof. Since $A_\lambda-T=O(\ell^{-1})$ in $C^3$ and both fix $1$, their values differ by $O(q/\ell)$. Thus the increment of $q_j^{-2}$ changes by $O(1/(\ell q_j^2))$ and $u_T$ changes by $O(1/\ell)$. Induction gives increments in $[.27,.66]$ and $u_{A_\lambda}\le1-.23q_j^2$ throughout this time. Indeed the upper increment bound at earlier steps gives $q_j^{-2}\le q_0^{-2}+.66j$, which makes both errors admissible. Consequently $q_m\asymp m^{-1/2}$ and $q_0(A_\lambda^m)'(x)/q_m=O(m^{-1/3})$.
+First consider a trajectory $x_j=A_\lambda^j x$ starting in $[0,.20]$ up to $m=\lfloor\ell^{1/10}\rfloor$. Write $q_j=1-x_j$ in this proof. Since $A_\lambda-T=O(\ell^{-1})$ in $C^3$ and both fix $1$, their values differ by $O(q/\ell)$. Thus the increment of $q_j^{-2}$ changes by $O(1/(\ell q_j^2))$ and $u_T$ changes by $O(1/\ell)$.
+
+Induction gives increments in $[.27,.66]$ and $u_{A_\lambda}\le1-.23q_j^2$ throughout this time. Indeed the upper increment bound at earlier steps gives $q_j^{-2}\le q_0^{-2}+.66j$, which makes both errors admissible. Consequently $q_m\asymp m^{-1/2}$ and $q_0(A_\lambda^m)'(x)/q_m=O(m^{-1/3})$.
 
 For the finite-$\ell$ comparison we only need $m$ up to $\ell^{1/10}$. If the intermediate estimates from Section~\ref{sec:scale} are initially stated along subsequences, all constants below can first be taken along such a subsequence. After uniqueness, any failure of a uniform $O(\ell^{-1/40})$ bound would give a sequence with unbounded rescaled errors, contradicting the same proof on a convergent subsequence.
 
 \subhead{Control at the final iterate}
-To bound terminal data take $Z_0\ge0$ with $x=u(e^{-\rho Z_0/\ell})/x_0$. Here $Z_0$ is uniformly bounded by compactness and $p(-\infty)=1/a_*$. Then $x_m=a p_\ell(s-\rho(Z_0+4m))$. On a real-centered disk of radius $c m$ about this argument $p_\ell$ is univalent, by the exponential chart and the slit domain of $u$. The intermediate estimate in Section~\ref{sec:scale} gives $|p_\ell'|\asymp m^{-3/2}$ at the center. Koebe's quarter theorem gives an inverse disk of radius comparable to $q_m$ for $Q(\,\cdot\,/a)$ at $x_m$. Distortion and Cauchy's inequalities give
+To bound terminal data take $Z_0\ge0$ with $x=u(e^{-\rho Z_0/\ell})/x_0$. Here $Z_0$ is uniformly bounded by compactness and $p(-\infty)=1/a_*$. Then $x_m=a p_\ell(s-\rho(Z_0+4m))$. On a real-centered disk of radius $c m$ about this argument $p_\ell$ is univalent, by the exponential chart and the slit domain of $u$.
+
+The intermediate estimate in Section~\ref{sec:scale} gives $|p_\ell'|\asymp m^{-3/2}$ at the center. Koebe's quarter theorem gives an inverse disk of radius comparable to $q_m$ for $Q(\,\cdot\,/a)$ at $x_m$. Distortion and Cauchy's inequalities give
 $q_m|N_R(x_m)|+q_m^2|S_R(x_m)|=O(1)$.
 For limiting data the same argument holds at each large $m$ by first passing to the limit at fixed $m$ in the uniform intermediate estimates.
 
@@ -2515,13 +2656,17 @@ For fixed-cutoff arguments we hold the indices fixed before taking
 a limit.
 
 \subhead{Two elementary continuation estimates}
-If a holomorphic function on a fixed disk is bounded by $M$ and its modulus is at most $\eta$ on a fixed compact interior segment of positive length, it is bounded by $M(\eta/M)^{\theta}$ on a smaller concentric closed disk for some $\theta>0$. Apply the two-constants theorem in the slit disk using harmonic measure of the segment, or first work on a closed disk disjoint from that segment and propagate by three circles. Along a fixed finite chain of overlapping disks only a fixed positive power is lost. For a polarized difference in two complex variables first use $(z,w)=(u+iv,u-iv)$ on a smaller bidisk. The diagonal $w=\bar z$ contains a rectangle in the real $(u,v)$ coordinates, to which the estimate applies successively. Propagate through a fixed chain using smaller product disks. We will only apply this fixed-chain argument to errors smaller than any inverse power of $\Lambda_\ell$, or to a fixed power of $\ell^{-1}$.
+\begin{enumerate}
+\item \emph{Fixed domains.} If a holomorphic function on a fixed disk is bounded by $M$ and its modulus is at most $\eta$ on a fixed compact interior segment of positive length, it is bounded by $M(\eta/M)^{\theta}$ on a smaller concentric closed disk for some $\theta>0$. Apply the two-constants theorem in the slit disk using harmonic measure of the segment, or first work on a closed disk disjoint from that segment and propagate by three circles. Along a fixed finite chain of overlapping disks only a fixed positive power is lost.
 
-For the growing regions use a disk estimate. Suppose two holomorphic maps on $|w|\le1-\epsilon/2$ have modulus $\le C\epsilon^{-C'}$ there and differ by $O(\ell^{-\gamma})$ on $|w|\le1/4$, with fixed $\gamma>0$. For $0<\epsilon<1/4$, their difference on $|w|\le1-\epsilon$ is at most
+For a polarized difference in two complex variables first use $(z,w)=(u+iv,u-iv)$ on a smaller bidisk. The diagonal $w=\bar z$ contains a rectangle in the real $(u,v)$ coordinates, to which the estimate applies successively. Propagate through a fixed chain using smaller product disks. We will only apply this fixed-chain argument to errors smaller than any inverse power of $\Lambda_\ell$, or to a fixed power of $\ell^{-1}$.
+
+\item \emph{Growing domains.} Suppose two holomorphic maps on $|w|\le1-\epsilon/2$ have modulus $\le C\epsilon^{-C'}$ there and differ by $O(\ell^{-\gamma})$ on $|w|\le1/4$, with fixed $\gamma>0$. For $0<\epsilon<1/4$, their difference on $|w|\le1-\epsilon$ is at most
 \begin{equation}\label{three}
  C_1\epsilon^{-C'}\exp(-c\epsilon \Lambda_\ell).
 \end{equation}
 Indeed the three-circles weight of the small disk is $\log((1-\epsilon/2)/(1-\epsilon))/\log(4(1-\epsilon/2))\ge c'\epsilon$. For univalent maps with bounded value and derivative at zero on $|w|<1-\epsilon/4$, the required polynomial growth follows from Koebe.
+\end{enumerate}
  
 By Proposition~\ref{prop:unique}, integration and inversion give $p_\ell-p=O(\ell^{-1/40})$ on a fixed real interval about zero. Thus on each fixed compact subset of the limiting slit plane the difference, with any fixed number of derivatives, is $O(\ell^{-\gamma})$ for some $\gamma>0$ depending on the compact set. The same type of estimate holds for $s,\tau,x_0,b,c_\ell$ relative
 to their limits. Indeed $s=Q(0)$ and $p_\ell(\tau-\rho)=e^\tau$,
@@ -2533,7 +2678,9 @@ For $H=\Lambda_\ell^{1/3}$ and $\Re z\le7$, $|z|\le 2H$, we have
 \begin{equation}\label{eq:prop}
  |p_\ell(z)-p(z)|\le\exp(-c\Lambda_\ell^{1/3}).
 \end{equation}
-To see this set $w=z/(16-z)$. The half-plane $\Re z<8$ maps to the disk, and $1-|w|^2=(256-32\Re z)/|16-z|^2\ge c/H^2$ in the stated region. Take $\epsilon=c_0 H^{-2}$ with a sufficiently small constant $c_0$. The disk $|w|<1-\epsilon/4$ maps back inside $\Re z<8$, $|z|=O(H^2)=o(\ell)$. There $p_\ell$ is univalent by its exponential formula and the slit domain of $u$. The limiting slit starts to the right of $8$. Apply \eqref{three} to the two maps in $w$, since $\epsilon \Lambda_\ell\asymp \Lambda_\ell^{1/3}$. The same estimate, with an inessential constant, holds for derivatives in $\Re z\le6$, $|z|\le H$ by Cauchy. Individual derivatives there have at most polynomial growth in $H$.
+To see this set $w=z/(16-z)$. The half-plane $\Re z<8$ maps to the disk, and $1-|w|^2=(256-32\Re z)/|16-z|^2\ge c/H^2$ in the stated region. Take $\epsilon=c_0 H^{-2}$ with a sufficiently small constant $c_0$. The disk $|w|<1-\epsilon/4$ maps back inside $\Re z<8$, $|z|=O(H^2)=o(\ell)$. There $p_\ell$ is univalent by its exponential formula and the slit domain of $u$. The limiting slit starts to the right of $8$.
+
+Apply \eqref{three} to the two maps in $w$, since $\epsilon \Lambda_\ell\asymp \Lambda_\ell^{1/3}$. The same estimate, with an inessential constant, holds for derivatives in $\Re z\le6$, $|z|\le H$ by Cauchy. Individual derivatives there have at most polynomial growth in $H$.
 % ---- intervals ----
 \subsection{Interval verification of the real comparison}\label{app:num}
 The numerical inputs and checks for this section are in
@@ -2642,7 +2789,9 @@ Use the notation
 \]
 Off the real axis and chart seams these sheets cover the $t$-plane once. The stationary equation is available off the real axis even outside the actual annulus. We recall the estimates from Sections~\ref{sec:density} and~\ref{sec:scale}.
 \begin{enumerate}[label=(\roman*)]
-\item On a fixed disk about $x_0$, $\wh(X)=1+O(|X-x_0|)$. On each fixed compact in the two open half-planes, on disks continuing across the interior of the limiting $h$ interval and one-sidedly across the negative axis, $\wh$ and its polarized extensions are bounded. For the real intervals use smaller compact subintervals. These are relative estimates by Koebe applied to the complete rooted histories with reference point $x_0$, before averaging. For a negative interval the first roots remain nonreal on a common disk from each side. Indeed the argument of the input near the negative axis stays between $\pi/2$ and $3\pi/2$ on the upper continuation, and none of the shifted root arguments is a multiple of $\pi$ for even $\ell$. All later maps continue inside one half-plane. Cauchy--Schwarz gives the bounds for the polarized sums.
+\item On a fixed disk about $x_0$, $\wh(X)=1+O(|X-x_0|)$. On each fixed compact in the two open half-planes, on disks continuing across the interior of the limiting $h$ interval and one-sidedly across the negative axis, $\wh$ and its polarized extensions are bounded. For the real intervals use smaller compact subintervals. These are relative estimates by Koebe applied to the complete rooted histories with reference point $x_0$, before averaging.
+
+For a negative interval the first roots remain nonreal on a common disk from each side. Indeed the argument of the input near the negative axis stays between $\pi/2$ and $3\pi/2$ on the upper continuation, and none of the shifted root arguments is a multiple of $\pi$ for even $\ell$. All later maps continue inside one half-plane. Cauchy--Schwarz gives the bounds for the polarized sums.
 \item On compact subsets of the plane slit from $\pm1$ outwards on the real line, $F_\ell^c$ tends locally uniformly with its derivatives to $t/\sqrt{1-t^2}$. The branch is positive in the denominator at zero.
 \item We use \eqref{omega} and \eqref{jac} of Lemma~\ref{middle} for $R_0\le |Z|\le\kappa_0\ell$ and either $x\ge0$ or $|y|\ge Y_0$.
 The constants $R_0,Y_0$ can be increased and $\kappa_0$ decreased throughout.
@@ -2700,7 +2849,9 @@ local disk and sum the derivative bounds. When $R\le\ell$, the first part costs 
 On fixed nonreal compact sets, $|(v^i)'|^2\le C(1+i)^{-3}$ and $\widehat w(v^iX)\le C(1+i)$. Eventually the orbit lies in the local disk in a vertical sector with $|\xi(v^i X)|\asymp\min(i+1,\ell)$.
 \end{cor}
 \begin{proof}
-In each half-plane compare with $x_0\pm i/\sqrt{R_*}$ for a large fixed $R_*$ by Schwarz--Pick for $V_2^j$. A bounded hyperbolic disk about the reference image has heights comparable with its height and horizontal width bounded by a constant times that height. Lemma~\ref{lem:vertical} therefore gives the claimed location after a fixed time. For early times use compact convergence. Koebe distortion for the whole univalent iterate on a fixed chain from the reference point gives the derivative bound, since $\ell^{-3}e^{-c(j-\ell)/\ell}=O(j^{-3})$ for $j>\ell$. One further step uses the analytic map $v$ near $x_0$. For the density use Lemma~\ref{lem:vertical} at late times and pull back finitely many times for the earlier ones.
+In each half-plane compare with $x_0\pm i/\sqrt{R_*}$ for a large fixed $R_*$ by Schwarz--Pick for $V_2^j$. A bounded hyperbolic disk about the reference image has heights comparable with its height and horizontal width bounded by a constant times that height. Lemma~\ref{lem:vertical} therefore gives the claimed location after a fixed time. For early times use compact convergence.
+
+Koebe distortion for the whole univalent iterate on a fixed chain from the reference point gives the derivative bound, since $\ell^{-3}e^{-c(j-\ell)/\ell}=O(j^{-3})$ for $j>\ell$. One further step uses the analytic map $v$ near $x_0$. For the density use Lemma~\ref{lem:vertical} at late times and pull back finitely many times for the earlier ones.
 \end{proof}
 
 \subsection{Exterior estimates up to the real cuts}
@@ -2716,9 +2867,13 @@ the part of this strip in $R<|Z|<2R$ have total area $O(R^{-3/2})$.
 \begin{proof}
 Choose $j=-x/2+O(1)$ of the appropriate parity so that $(-\lambda)^j t=\exp(\rho(s'-iy)/\ell)$ with $0\le s'<4$ and positive sheet. Call the image of this last point under $u$ the starting value $Y$. If $y$ has a nonzero limit, $Y$ stays in a nonreal compact along that subsequence. For $y\to0$ and $s'\to s'_0<4$, the limit is real nonpositive, by the positive chart and $p(s_*)=0$.
 
-For clarity, $v_\ell(q)-x_0/a\to0$ whenever $q$ tends to zero through nonreal values and $\ell\to\infty$. Indeed $v_\ell(q)=x_0p_\ell(\log(q/x_0))$. With $z=\log(q/x_0)$, $\Re z\to-\infty$, $|\Im z|\le\pi$, the real value of $p_\ell$ is squeezed between $p_\ell(-T)$ and $1/a$ for any fixed $T$. Let $T\to\infty$. The imaginary displacement costs $o(1)$ by Koebe on a disk of radius comparable with $\min(-\Re z,\ell)$, where the derivative at the center is $O(1/\min(-\Re z,\ell))$. This derivative bound follows by applying the growth lower bound at half the radius along the negative real direction, where both values are bounded.
+For clarity, $v_\ell(q)-x_0/a\to0$ whenever $q$ tends to zero through nonreal values and $\ell\to\infty$. Indeed $v_\ell(q)=x_0p_\ell(\log(q/x_0))$. With $z=\log(q/x_0)$, $\Re z\to-\infty$, $|\Im z|\le\pi$, the real value of $p_\ell$ is squeezed between $p_\ell(-T)$ and $1/a$ for any fixed $T$. Let $T\to\infty$.
 
-If $s'\to4$ and $y\to0$, use $Y=v^2(u(\exp(\rho(s'-4-iy)/\ell)))$. The inner value tends to zero, so $Y$ tends to $v_*(x_{0,*}/a_*)=x_{0,*}p(\rho_*)<0$. The same argument handles $Y\to0$ in the preceding case. A negative real limit separated from zero enters a nonreal compact on the next step, by the two logarithms with imaginary parts $\pm\pi$. Hence after three or four steps, according to parity, all starting values lie uniformly in a nonreal compact. This follows by subsequence contradiction and the strict half-plane property of $v_*$. For the remaining $n=-x/4+O(1)$ double steps apply Corollary~\ref{cor:compact} then \eqref{vert}, using $\sigma^n=e^{2\rho x/\ell}(1+O(1/\ell))$. The area estimate follows because the images lie at distance $O(R^{-1/2})$ from $x_0$ in two sectors of aperture $O(R^{-1/2})$.
+The imaginary displacement costs $o(1)$ by Koebe on a disk of radius comparable with $\min(-\Re z,\ell)$, where the derivative at the center is $O(1/\min(-\Re z,\ell))$. This derivative bound follows by applying the growth lower bound at half the radius along the negative real direction, where both values are bounded.
+
+If $s'\to4$ and $y\to0$, use $Y=v^2(u(\exp(\rho(s'-4-iy)/\ell)))$. The inner value tends to zero, so $Y$ tends to $v_*(x_{0,*}/a_*)=x_{0,*}p(\rho_*)<0$. The same argument handles $Y\to0$ in the preceding case. A negative real limit separated from zero enters a nonreal compact on the next step, by the two logarithms with imaginary parts $\pm\pi$. Hence after three or four steps, according to parity, all starting values lie uniformly in a nonreal compact. This follows by subsequence contradiction and the strict half-plane property of $v_*$.
+
+For the remaining $n=-x/4+O(1)$ double steps apply Corollary~\ref{cor:compact} then \eqref{vert}, using $\sigma^n=e^{2\rho x/\ell}(1+O(1/\ell))$. The area estimate follows because the images lie at distance $O(R^{-1/2})$ from $x_0$ in two sectors of aperture $O(R^{-1/2})$.
 \end{proof}
 
 \begin{lemma}[Exterior rays and the tail at infinity]\label{lem:wedge}
@@ -2739,9 +2894,16 @@ For $Y=|y|=\ell\omega/\rho$ bounded by a fixed large number use Lemma~\ref{lem:t
 $\xi_0=-ic_\ell y/2+O(1+\sqrt Y+Y^2/\ell)$. Thus $|\xi_0|\asymp Y$ and its argument is separated from the negative real axis. Apply \eqref{vert} over $n$ double steps. Since $\sigma^n=|t|^{-2}(1+O(1/\ell))$, this proves \eqref{eq:wedge}. In particular for $|t|\ge 1+c_0$ with fixed $c_0>0$ it bounds the scaled values near the exterior real rays, and confines them to an arbitrarily small neighborhood of a compact imaginary segment and its reflection as $\ell\to\infty$, $\omega\to0$. On bounded radii away from such rays use the critical-scale compact limit.
 
 \subhead{Area at infinity}
-For $2\le|t|\le3$, the scaled images lie in two fixed compact subsets of the open half-planes. Indeed the limiting function is nonreal on this region off the rays, and the preceding estimate deals with approach to the rays. Hence $|\xi_0|\asymp\ell$ and its argument is separated from $\pi$. Formula \eqref{vert} gives the same bounds for every future iterate under $V_2$, and after $C_0\ell$ steps it puts all images in $|\xi-A^\circ_\ell|\le A^\circ_\ell/3$. On this convex disk, on each sheet separately, the derivative bound following \eqref{recxi} is at most $\exp(-6\rho/\ell)$ for all sufficiently large $\ell$, since $\sigma=\exp(-8\rho/\ell)$ and $\rho$ stays bounded away from zero. All later iterates of the given initial set stay in the disk by \eqref{vert}. Any $|t|\ge2e^{s'}$ is obtained from some $2\le|t'|<2/\alpha^4\le3$ by at least $s'\ell/(4\rho)-1$ applications of $t\mapsto t/\alpha^4$, corresponding to $V_2$. Any two such images in the same half-plane have at least $(s'\ell/(4\rho)-1-C_0\ell)_+$ final contracting steps in common, up to integer rounding. The distance in $\xi/\ell$ is therefore at most $C\exp(-3s'/2)$, after increasing the constant to cover the bounded initial range. Passing to $F_\ell^c$ on either sheet has bounded derivative there. This proves \eqref{eq:far} with $c=2$, even allowing for a constant in the area estimate. This proof avoids summing areas of overlapping annular images.
+For $2\le|t|\le3$, the scaled images lie in two fixed compact subsets of the open half-planes. Indeed the limiting function is nonreal on this region off the rays, and the preceding estimate deals with approach to the rays. Hence $|\xi_0|\asymp\ell$ and its argument is separated from $\pi$. Formula \eqref{vert} gives the same bounds for every future iterate under $V_2$, and after $C_0\ell$ steps it puts all images in $|\xi-A^\circ_\ell|\le A^\circ_\ell/3$.
+
+On this convex disk, on each sheet separately, the derivative bound following \eqref{recxi} is at most $\exp(-6\rho/\ell)$ for all sufficiently large $\ell$, since $\sigma=\exp(-8\rho/\ell)$ and $\rho$ stays bounded away from zero. All later iterates of the given initial set stay in the disk by \eqref{vert}.
+
+Any $|t|\ge2e^{s'}$ is obtained from some $2\le|t'|<2/\alpha^4\le3$ by at least $s'\ell/(4\rho)-1$ applications of $t\mapsto t/\alpha^4$, corresponding to $V_2$. Any two such images in the same half-plane have at least $(s'\ell/(4\rho)-1-C_0\ell)_+$ final contracting steps in common, up to integer rounding.
+
+The distance in $\xi/\ell$ is therefore at most $C\exp(-3s'/2)$, after increasing the constant to cover the bounded initial range. Passing to $F_\ell^c$ on either sheet has bounded derivative there. This proves \eqref{eq:far} with $c=2$, even allowing for a constant in the area estimate. This proof avoids summing areas of overlapping annular images.
 \end{proof}
 
+\Needspace{11\baselineskip}
 \subsection{Losses near the center}
 \begin{lemma}[Covering the complement of the inverse domain]\label{lem:escape}
 For $X$ in a sufficiently small fixed disk about $x_0$ outside $P_0$, we have
@@ -2788,7 +2950,9 @@ Indeed, $a^3b>a^5$ and \eqref{vg} gives
 For the first equality use $a v(a^3 b)=u(\lambda b^{1/\ell})$.
 For the last use $a v(a^5)=g(a)$ and the positive branch of $v$.
 Both evaluations of $v$ are strictly decreasing at these real
-arguments, also in the limit, and $b_*>a_*^2$. The interval $[q_0,b]$ is mapped by $v$ to negative values separated from zero and $ab$ is mapped to $b$. Each negative compact interval enters a nonreal compact on either side after one further iteration by the two limiting logarithms. All positive intervals encountered are compactly inside $(a^2,T_a)$ and all $v$ derivatives involved are bounded, including one-sided germs. A finite cover away from the center and Corollary~\ref{cor:compact} now give the assertions there, using $\widehat w=\wh+v^*\widehat w$ for the initial steps. Near the center only $J$ and $R_b$ occur. They avoid $P_0$, so Lemmas~\ref{lem:escape} and \ref{lem:vertical} give the required derivative and location bounds.
+arguments, also in the limit, and $b_*>a_*^2$. The interval $[q_0,b]$ is mapped by $v$ to negative values separated from zero and $ab$ is mapped to $b$. Each negative compact interval enters a nonreal compact on either side after one further iteration by the two limiting logarithms. All positive intervals encountered are compactly inside $(a^2,T_a)$ and all $v$ derivatives involved are bounded, including one-sided germs. A finite cover away from the center and Corollary~\ref{cor:compact} now give the assertions there, using $\widehat w=\wh+v^*\widehat w$ for the initial steps.
+
+Near the center only $J$ and $R_b$ occur. They avoid $P_0$, so Lemmas~\ref{lem:escape} and \ref{lem:vertical} give the required derivative and location bounds.
 \end{proof}
 % ---- twosided ----
 \section{The two-sided estimate for the singular integral}\label{sec:twotail}
@@ -2816,7 +2980,13 @@ second estimate may depend on $\gamma_0$.
 \subhead{Losses away from the two charts}
 By Corollary~\ref{cor:compact}, $\widehat w=\sum_{i\ge0}(v^i)^*\wh$ pointwise off the real axis. The residual after $i$ iterates is $O_X((1+i)^{-2})$ for a fixed nonreal point. On loss sets away from a small fixed center disk this estimate is uniform by Lemma~\ref{lem:loss}. Inside the disk, the part outside $\cW$ is covered up to a null set by $v^{2j}(A_*)$, $j\ge1$, by Lemma~\ref{lem:escape}. Use Corollary~\ref{cor:compact} on the fixed nonreal compact containing $A_*$. Overlaps only increase the bound.
 
-To include $R_b$ note that the whole collar $P_{-1}\setminus P_0$ is given in the two charts by $d-1\le x\le d$. Its area for $|y|\ge Y$ is $O(Y^{-2})$ up to $Y\le\ell$, by Section~\ref{sec:scale}. More directly, $v^{K+1}$ translates that strip to $d-1-2(K+1)\le x\le d-2(K+1)$, exchanging sheets as necessary. For $|y|\ge Y_0$ and $|Z|\le\kappa_0\ell$, the translated Jacobian is $O(|Z|^{-3})$ and $\widehat w=O(|Z|)$ there by the vertical bound. For $|Z|>\kappa_0\ell$ on this translated strip, the critical-scale compact estimate gives $O(\ell^{-3})$ and $O(\ell)$ respectively, since $K=o(\ell)$. The original bounded-$y$ portion of $R_b$ stays away from $x_0$ by the chart formulas (on the real slice of the positive sheet the chart crosses zero but never $x_0$). Therefore
+To include $R_b$ note that the whole collar $P_{-1}\setminus P_0$ is given in the two charts by $d-1\le x\le d$. Its area for $|y|\ge Y$ is $O(Y^{-2})$ up to $Y\le\ell$, by Section~\ref{sec:scale}. More directly, $v^{K+1}$ translates that strip to $d-1-2(K+1)\le x\le d-2(K+1)$, exchanging sheets as necessary.
+\begin{itemize}
+\item For $|y|\ge Y_0$ and $|Z|\le\kappa_0\ell$, the translated Jacobian is $O(|Z|^{-3})$ and $\widehat w=O(|Z|)$ there by the vertical bound.
+\item For $|Z|>\kappa_0\ell$ on this translated strip, the critical-scale compact estimate gives $O(\ell^{-3})$ and $O(\ell)$ respectively, since $K=o(\ell)$.
+\item The original bounded-$y$ portion of $R_b$ stays away from $x_0$ by the chart formulas (on the real slice of the positive sheet the chart crosses zero but never $x_0$).
+\end{itemize}
+Therefore
 \begin{equation}\label{eq:lost}
  \MM(v^{K+1}(J\setminus\cW))+\MM(v^{K+1}R_b)+\MM(v^{K+1}S)=O(K^{-1}).
 \end{equation}
@@ -2878,8 +3048,18 @@ By Section~\ref{sec:scale} $F_\ell^c\to F^c(t)=t/\sqrt{1-t^2}$ on compact subset
 For fixed $\kappa$, Lemma~\ref{lem:wedge} and \eqref{center} give
 $\wh(u(t))=1+O_\kappa(\ell^{-1/2})$ throughout this region.
 The limiting boundary $\mathcal L=\kappa\rho_*$ has area zero.
-We justify convergence of the integrals by excluding neighborhoods
-of the rays and of $0,\infty$. For bounded radii near either exterior ray the scaled images lie in shrinking neighborhoods of two fixed line segments as the angular width goes to zero after the large-degree limit. Univalence bounds the omitted integrals by image area times a bounded weight. At zero the majorant is $C_\kappa(1+|\log|t||)$, and at infinity use \eqref{eq:far} in logarithmic annuli. For the quantitative version we give details below. Writing $\rho$ for the limiting parameter in this formula, we obtain
+To justify convergence of the integrals we control the three omitted
+regions separately.
+\begin{itemize}
+\item \emph{Exterior rays.} At bounded radii the scaled images lie in
+shrinking neighborhoods of two fixed line segments as the angular width
+tends to zero after the large-degree limit. Univalence bounds the omitted
+integrals by the image area times a bounded weight.
+\item \emph{At zero.} The majorant is $C_\kappa(1+|\log|t||)$.
+\item \emph{At infinity.} We apply \eqref{eq:far} in logarithmic annuli.
+\end{itemize}
+We give the quantitative estimates below. Writing $\rho$ for the
+limiting parameter in this formula, we obtain
 \begin{align}
  4\int_{\mathcal L\ge\kappa\rho}
  \frac{-\log|t|}{|1-t^2|^3}\,dA(t)
@@ -2941,7 +3121,9 @@ On $|t|\le T_0$ at distance at least $\delta$ from the limiting slits, values an
 \]
 The inverse rational function is injective on the disk and its boundary values are the real rays $|t|\ge1$ and infinity. For $|t|\le2T_0$ and distance at least $\delta/2$ from the rays, $1-|w|\ge c\delta/(1+T_0)^2$. In fact for $|w|\ge1/2$ we have $|1+w^2|\ge1/(2T_0)$. Either $1-|w|\ge1/(16T_0)$ or the denominator on the radial segment to the unit circle stays above $1/(4T_0)$. In the latter case the length of its image is at most $C T_0^2(1-|w|)$, proving the assertion. For $|w|<1/2$ it is immediate.
 
-Both functions are univalent on the disk in the $w$ coordinate, with uniformly bounded values and derivatives at zero. The real-segment estimate \eqref{eq:realcritical} gives a fixed power of $\ell^{-1}$ on $|w|\le1/4$ by fixed-domain continuation. Use \eqref{three} with $\epsilon=c_0 K^{-10}$, so $\epsilon \Lambda_\ell\gtrsim \Lambda_\ell^{1-20\gamma_0}$ with $1-20\gamma_0>0$. Cauchy on $t$ disks of radius $\delta/4$ costs only a polynomial in $K$. The individual values and derivatives have polynomial bounds by Koebe. Thus replacing $\wh(u(t))$ by $1$ costs $O(K^{C}/\sqrt\ell)$ before integration. Together with the multiplicity replacement the total error is $o(K^{-1})$, since $\int_{|t|\le T_0}(1+|\log|t||)\,dA=K^{O(1)}$.
+Both functions are univalent on the disk in the $w$ coordinate, with uniformly bounded values and derivatives at zero. The real-segment estimate \eqref{eq:realcritical} gives a fixed power of $\ell^{-1}$ on $|w|\le1/4$ by fixed-domain continuation. Use \eqref{three} with $\epsilon=c_0 K^{-10}$, so $\epsilon \Lambda_\ell\gtrsim \Lambda_\ell^{1-20\gamma_0}$ with $1-20\gamma_0>0$.
+
+Cauchy on $t$ disks of radius $\delta/4$ costs only a polynomial in $K$. The individual values and derivatives have polynomial bounds by Koebe. Thus replacing $\wh(u(t))$ by $1$ costs $O(K^{C}/\sqrt\ell)$ before integration. Together with the multiplicity replacement the total error is $o(K^{-1})$, since $\int_{|t|\le T_0}(1+|\log|t||)\,dA=K^{O(1)}$.
 
 \subhead{Near the slits and at infinity}
 The remaining points with $\mathcal L\ge\kappa\rho$ up to radius $T_0$ have $|t|\ge1+c\kappa$ and $\dist(\arg t,\pi\Z)\le C\delta$. On this wedge \eqref{eq:wedge} bounds the error in $-(F_\ell^c)^{-2}=1-|t|^{-2}+O(\delta+\ell^{-1/2})$. Since $1-|t|^{-2}\ge c'\kappa$, inversion and the square root are Lipschitz on the corresponding disks with combined constant $O(\kappa^{-3/2})$.
@@ -3117,14 +3299,25 @@ For any measurable $E\subset\mathcal L_1$, scaling and iteration of $w=h+v^*w$ g
 \end{equation}
 Here $aE\subset N_0$ so the actual density there is $w$.
 To treat the complement of the small disk, use \eqref{eq:lowerpartial} with
-$E=\{Y\in\mathcal L_1:a|Y-x_0|>k^{-1/2}\}$. In the charts with $x<0$, $|y|\ge Y_0$, $R_0<r=|Z|<\kappa_0\ell$, restrict further to $r<c_0k$ with $c_0>0$ fixed and sufficiently small. Retain $j\ge1$ with $x<-2j-C_0$, where $C_0$ is the outer radius constant of Lemma~\ref{lem:entrance}. The point $X_\pm(Z)$ then belongs to $v^{j-1}E$. Indeed its image $Y$ under $g^{j-1}$ belongs to $\mathcal L_1$ and has chart coordinate $Z'=Z+2(j-1)$ up to a sheet change. We have $Y_0\le |Z'|\le r$ with $\Re Z'<0$. Enlarge $Y_0$ to exceed $R_0$. By \eqref{omega}, $a|Y-x_0|\ge c_1/\sqrt{r}>k^{-1/2}$ for $c_0<c_1^2$. Choose also $c_0<\kappa_0$. After summing the two sheets the multiplicity is $(-x)/2+O(1)$ against $r^{-3}dA(Z)$ by \eqref{jac}. The integrated errors are bounded exactly as in Proposition~\ref{prop:normal}. Since $\int_{\pi/2}^{3\pi/2}(-\cos\theta)/2\,d\theta=1$, we obtain
+$E=\{Y\in\mathcal L_1:a|Y-x_0|>k^{-1/2}\}$. In the charts with $x<0$, $|y|\ge Y_0$, $R_0<r=|Z|<\kappa_0\ell$, restrict further to $r<c_0k$ with $c_0>0$ fixed and sufficiently small. Retain $j\ge1$ with $x<-2j-C_0$, where $C_0$ is the outer radius constant of Lemma~\ref{lem:entrance}.
+
+The point $X_\pm(Z)$ then belongs to $v^{j-1}E$. Indeed its image $Y$ under $g^{j-1}$ belongs to $\mathcal L_1$ and has chart coordinate $Z'=Z+2(j-1)$ up to a sheet change. We have $Y_0\le |Z'|\le r$ with $\Re Z'<0$. Enlarge $Y_0$ to exceed $R_0$. By \eqref{omega}, $a|Y-x_0|\ge c_1/\sqrt{r}>k^{-1/2}$ for $c_0<c_1^2$. Choose also $c_0<\kappa_0$.
+
+After summing the two sheets the multiplicity is $(-x)/2+O(1)$ against $r^{-3}dA(Z)$ by \eqref{jac}. The integrated errors are bounded exactly as in Proposition~\ref{prop:normal}. Since $\int_{\pi/2}^{3\pi/2}(-\cos\theta)/2\,d\theta=1$, we obtain
 \[
  \mu_\ell\{d_{\mathrm{rad},\ell}>k^{-1/2}\}\ge m_\ell(\log k-O(1)).
 \]
 This proves the required upper bound in \eqref{eq:radiallaw}.
 
 \subhead{Lower bound and the joint law}
-Finally $a\mathcal L_k\subset\{d_{\mathrm{rad},\ell}\le C/\sqrt k\}$ for $1\le k\le\ell$. This follows from $x\le-2k+C'$ as in Proposition~\ref{prop:normal}, with the same three estimates uniform up to $k=\ell$. Take an integer $D>C^2+1$. For $Dk\le\ell$ the event $\{\mathsf R_\ell\ge Dk\}$ is contained in the small disk, giving the remaining lower bound by \eqref{eq:runlaw}. For $Dk>\ell$ that bound is trivial. By \eqref{eq:normal}, $m_\ell\log\ell=1+O(1/\log\ell)$, so these estimates have the stated errors. The two events both contain $\{\mathsf R_\ell\ge Dk\}$, or both have mass $O(1/\log\ell)$ if $Dk>\ell$. This proves the symmetric difference estimate. Taking $k$ at powers $\ell^s$, $0<s<1$, gives the joint limit by intersecting the corresponding nested tail events. Rounding and the shift by one leave the limit unchanged by \eqref{eq:runlaw}.
+Finally $a\mathcal L_k\subset\{d_{\mathrm{rad},\ell}\le C/\sqrt k\}$ for $1\le k\le\ell$. This follows from $x\le-2k+C'$ as in Proposition~\ref{prop:normal}, with the same three estimates uniform up to $k=\ell$. Take an integer $D>C^2+1$.
+\begin{itemize}
+\item For $Dk\le\ell$ the event $\{\mathsf R_\ell\ge Dk\}$ is contained in the small disk, giving the remaining lower bound by \eqref{eq:runlaw}.
+\item For $Dk>\ell$ that bound is trivial.
+\end{itemize}
+By \eqref{eq:normal}, $m_\ell\log\ell=1+O(1/\log\ell)$, so these estimates have the stated errors. The two events both contain $\{\mathsf R_\ell\ge Dk\}$, or both have mass $O(1/\log\ell)$ if $Dk>\ell$. This proves the symmetric difference estimate.
+
+Taking $k$ at powers $\ell^s$, $0<s<1$, gives the joint limit by intersecting the corresponding nested tail events. Rounding and the shift by one leave the limit unchanged by \eqref{eq:runlaw}.
 \end{proof}
 % ---- convergence ----
 \section{Convergence of the densities and of the drift}\label{sec:dens}
@@ -3168,9 +3361,14 @@ for $j\ge2$. For an integer $J_0\ge3$ put
  N=\lceil B_{\rm cut}(1+\log B_{\rm cut})\rceil,\qquad
  m(k)=\dist(k,(\ell/2)\Z).
 \]
-Stop at the first $j\ge J_0$. Keep a stopped word only if its length
-is at most $N$ and every label in it satisfies $j,m(k)\le B_{\rm cut}$.
-A word is discarded if no stop has occurred by time $N$.
+Stop at the first label with $j\ge J_0$. We retain the history
+if it passes both tests.
+\begin{itemize}
+\item \emph{Length.} The stopping step occurs by time $N$.
+\item \emph{Labels.} Every pair $(j,k)$ up to and including that step
+satisfies $j\le B_{\rm cut}$ and $m(k)\le B_{\rm cut}$.
+\end{itemize}
+All other histories are discarded.
 
 \begin{lemma}[Probability of discarding an inverse history]\label{lem:stop}
 For every sufficiently large $J_0$ with $N\le\ell$, the probability
@@ -3232,14 +3430,15 @@ sum in \eqref{eq:kacbound} dominates $\min(\sigma,N)$, giving
 \]
 
 \subhead{Excluded labels}
-A step with $j>B_{\rm cut}$ lands in $P$ and ends the return.
+There are two ways for a label to fail the test.
+\begin{itemize}
+\item A step with $j>B_{\rm cut}$ lands in $P$ and ends the return.
 Its endpoint has forward count $r=j$. Thus $x>B_{\rm cut}-C$
 in the charts of \sectref{sec:scale}. On $|Z|\le\kappa_0\ell$,
 integrating \eqref{jac} over this region costs $O(M_\ell/B_{\rm cut})$.
 The outer part costs $O(M_\ell/\ell)$ by \eqref{criticalformula} and
 \eqref{center}, since $|t|\le1$ there and $t$ stays away from $\pm1$.
-
- For $j\le B_{\rm cut}$ put $m=\dist(k,(\ell/2)\Z)$. If $m>B_{\rm cut}$, the squared derivative is $O(m^{-3})$, since $|y|\asymp m$ and $|x|\le B_{\rm cut}+C$ in the corresponding chart. For $m$ a fixed positive fraction of $\ell$ use the critical-scale compact estimate, since $B_{\rm cut}/\ell\le1/(1+\log B_{\rm cut})$.
+\item For $j\le B_{\rm cut}$ put $m=\dist(k,(\ell/2)\Z)$. If $m>B_{\rm cut}$, the squared derivative is $O(m^{-3})$, since $|y|\asymp m$ and $|x|\le B_{\rm cut}+C$ in the corresponding chart. For $m$ a fixed positive fraction of $\ell$ use the critical-scale compact estimate, since $B_{\rm cut}/\ell\le1/(1+\log B_{\rm cut})$.
 More explicitly, at $m>B_{\rm cut}$ the nearer angular chart satisfies
 $\rho|y|=\dist(2\pi k+\arg Y,\pi\ell\Z)=2\pi m+O(1)$,
 since distance to a closed set is $1$-Lipschitz. In this chart
@@ -3247,13 +3446,15 @@ $x=j-2-\log|Y|/\rho$. Differentiation in $Y$ costs a bounded
 factor by \eqref{innerouter}. In the intermediate region use
 \eqref{jac} and the lower bound from \eqref{center}. On the
 remaining compact set the root derivative costs $O(1/\ell)$
-and the $u$ derivative $O(\ell^{-1/2})$. At $j\ge2$ the source density is $O(M_\ell)$ on $P$. For $j=0,1$ it is $O(m M_\ell)$ by Lemma~\ref{lem:vertical}, since $|X-x_0|\asymp m^{-1/2}$ and $|\Im X|\gtrsim |X-x_0|$ on these images. For intermediate $m$ this follows from \eqref{omega}, and for large $m$ from the nonreal critical-scale limit on the unit circle off its two real points. The area of the target is bounded, and at most four labels $k$
+and the $u$ derivative $O(\ell^{-1/2})$.
+At $j\ge2$ the source density is $O(M_\ell)$ on $P$. For $j=0,1$ it is $O(m M_\ell)$ by Lemma~\ref{lem:vertical}, since $|X-x_0|\asymp m^{-1/2}$ and $|\Im X|\gtrsim |X-x_0|$ on these images. For intermediate $m$ this follows from \eqref{omega}, and for large $m$ from the nonreal critical-scale limit on the unit circle off its two real points. The area of the target is bounded, and at most four labels $k$
 give the same $m$. Summing over $j$ first, we bound the stationary
 probability of these steps by
 \[
  CM_\ell\sum_{m>B_{\rm cut}}
        \big(B_{\rm cut}m^{-3}+m^{-2}\big)=O(M_\ell/B_{\rm cut}).
 \]
+\end{itemize}
 Apply \eqref{eq:kacbound} to the indicator of an excluded step.
 After division by $\mu(P)$ the probability of seeing either type of
 exclusion in one return is at most $C/B_{\rm cut}$.
@@ -3374,7 +3575,12 @@ for the resulting limit of $S_{\ell,J_0}$.
 Use $J_0$ as in \eqref{choices}. For an actual input $Y$ the first logarithmic argument has real
 part at most $\tau+\rho<6$, since $|Y|\le b$. For the second formula the auxiliary point $\beta_{j+2,k}(Y)$ is itself an admissible inverse image, since $j+2\ge2$. It too lies in the same annulus. Thus the extra evaluation of $v$ requires a logarithm in the same bounds. In particular the real part of every argument is bounded above a fixed distance to the left of the slit, and its modulus is at most $C(B_{\rm cut}+1)$.
 
-For the kept words $B_{\rm cut}=o(\ell)$, so the sign of the sine of $(\arg Y+2\pi k)/\ell$ agrees with that of its argument. The same annular bounds hold for the limiting orbit for each finite word by passage to the limit with the labels fixed. This applies to every word in the growing finite list, since the bounds are independent of the word. Furthermore the signs of the imaginary parts in the two orbits agree exactly. At a positive-root step this follows from the sign of $\arg Y+2\pi k$, with the sign reversed by $u$. At a negative-root step it follows by the additional half-plane reversal of $v$. Induct on the word, starting from the same nonreal point. This permits comparison of the two principal logarithms even arbitrarily close to their cut. For two nearby inputs in the same half-plane of modulus at least $c$, their joining segment avoids the disk of radius $c/2$ about zero, and the logarithm is uniformly Lipschitz along it.
+For the kept words $B_{\rm cut}=o(\ell)$, so the sign of the sine of $(\arg Y+2\pi k)/\ell$ agrees with that of its argument. The same annular bounds hold for the limiting orbit for each finite word by passage to the limit with the labels fixed. This applies to every word in the growing finite list, since the bounds are independent of the word. Furthermore the signs of the imaginary parts in the two orbits agree exactly.
+\begin{itemize}
+\item At a positive-root step this follows from the sign of $\arg Y+2\pi k$, with the sign reversed by $u$.
+\item At a negative-root step it follows by the additional half-plane reversal of $v$.
+\end{itemize}
+Induct on the word, starting from the same nonreal point. This permits comparison of the two principal logarithms even arbitrarily close to their cut. For two nearby inputs in the same half-plane of modulus at least $c$, their joining segment avoids the disk of radius $c/2$ about zero, and the logarithm is uniformly Lipschitz along it.
 
 With \eqref{choices}, we have
 \[
@@ -3499,7 +3705,13 @@ On every fixed compact subset of the union of the open half-planes, we have
 \]
 \end{cor}
 \begin{proof}
-By Corollary~\ref{cor:compact} and the center estimate, the terms in the series for $\widehat w$ are bounded by $C(1+i)^{-3}$, also for the limiting series by passage at each fixed $i$. The two tails beyond $K_\ell$ cost $O(K_\ell^{-2})$. Each finite orbit is in a fixed compact part of the two half-planes for the first bounded number of steps, then in a common disk of continuation at the center. On slightly enlarged neighborhoods the maps and first derivatives differ from their limits by $O(\ell^{-\gamma})$ with $\gamma>0$ fixed. The chain rule and the mean value inequality give errors at most $C^{K_\ell}\ell^{-\gamma}$ for iterates and derivatives. These are small enough to stay in the enlarged neighborhoods. Uniform local Lipschitz estimates on the normalized densities follow from their bounded polarizations. The density error in Lemma~\ref{lem:dens} is multiplied by a summable sequence of squared derivatives. Thus the error is $O(K_\ell^{-2}+K_\ell C^{K_\ell}\ell^{-\gamma}+\Lambda_\ell^{-3\gamma_0/2})$, as claimed.
+We estimate the three error terms separately.
+\begin{itemize}
+\item \emph{Tails.} By Corollary~\ref{cor:compact} and the center estimate, the terms in the series for $\widehat w$ are bounded by $C(1+i)^{-3}$, also for the limiting series by passage at each fixed $i$. The two tails beyond $K_\ell$ cost $O(K_\ell^{-2})$.
+\item \emph{Iterates.} Each finite orbit is in a fixed compact part of the two half-planes for the first bounded number of steps, then in a common disk of continuation at the center. On slightly enlarged neighborhoods the maps and first derivatives differ from their limits by $O(\ell^{-\gamma})$ with $\gamma>0$ fixed. The chain rule and the mean value inequality give errors at most $C^{K_\ell}\ell^{-\gamma}$ for iterates and derivatives. These are small enough to stay in the enlarged neighborhoods.
+\item \emph{Densities.} Uniform local Lipschitz estimates on the normalized densities follow from their bounded polarizations. The density error in Lemma~\ref{lem:dens} is multiplied by a summable sequence of squared derivatives.
+\end{itemize}
+Thus the error is $O(K_\ell^{-2}+K_\ell C^{K_\ell}\ell^{-\gamma}+\Lambda_\ell^{-3\gamma_0/2})$, as claimed.
 \end{proof}
 
 \begin{remark}
@@ -3704,7 +3916,12 @@ We claim that, uniformly on the closed upper half-plane at infinity,
 \begin{equation}\label{grow}
                            T_\pm(D)=D+o(|D|).
 \end{equation}
-For $\Re D\ge0$ or $\Im D\ge Y_0$, first fix $D$ and pass to the limit in \eqref{omega}. Using $1/z=x_0/(X-x_0)+O(1)$ gives $T_\pm(D)=D+O(\sqrt{|D|})$. For the remaining strip translate $D$ to the right by $4n$ until its real part belongs to $[d_0-12,d_0-8]$. On this closed rectangle $U(z_\pm)$ lie in compact subsets of their respective open half-planes. On the bottom edge this follows from the cut values just described, since the third value in the endpoint sequence above is nonreal and further applications of $\phi$ alternate between the open half-planes. Now iterate $\phi^2(u)=u-L/u+O(u^{-3})$ in the coordinate $\xi=-ku^2$. Then $\xi'=\xi+4+O(|\xi|^{-1})$. Starting at $\pm iR_0$ for large $R_0$, the real part increases by at least three and $|\xi_n|\asymp1+n$. Schwarz--Pick compares the moduli of iterates from any fixed compact set with those from the reference point, since the hyperbolic distance bounds the difference of their logarithmic moduli. Summation gives $\xi_n=4n+O(\log(2+n))$, proving \eqref{grow}.
+\begin{itemize}
+\item For $\Re D\ge0$ or $\Im D\ge Y_0$, first fix $D$ and pass to the limit in \eqref{omega}. Using $1/z=x_0/(X-x_0)+O(1)$ gives $T_\pm(D)=D+O(\sqrt{|D|})$.
+\item For the remaining strip translate $D$ to the right by $4n$ until its real part belongs to $[d_0-12,d_0-8]$. On this closed rectangle $U(z_\pm)$ lie in compact subsets of their respective open half-planes. On the bottom edge this follows from the cut values just described, since the third value in the endpoint sequence above is nonreal and further applications of $\phi$ alternate between the open half-planes.
+
+Now iterate $\phi^2(u)=u-L/u+O(u^{-3})$ in the coordinate $\xi=-ku^2$. Then $\xi'=\xi+4+O(|\xi|^{-1})$. Starting at $\pm iR_0$ for large $R_0$, the real part increases by at least three and $|\xi_n|\asymp1+n$. Schwarz--Pick compares the moduli of iterates from any fixed compact set with those from the reference point, since the hyperbolic distance bounds the difference of their logarithmic moduli. Summation gives $\xi_n=4n+O(\log(2+n))$, proving \eqref{grow}.
+\end{itemize}
 
 We use the following interval estimates, proved in Section~\ref{app:boundary}. Write
 $\mathcal V=[0,0.45]+i[0,\infty)$ and $\mathcal E=[-0.04,0]+i[0,0.04]$. On $\mathcal V\cup\mathcal E$,
@@ -3829,11 +4046,15 @@ the losses to obtain \eqref{geombound}.
 % ---- inequalities ----
 \section{Constraints from the Perron--Frobenius equation}\label{sec:pf}
 
-We use two consequences of invariance. Lemma~\ref{mixture} represents
-the normalized density as an average of squared derivatives.
-Lemma~\ref{lem:pftests} gives a linear inequality satisfied by this
-average. In Section~\ref{sec:finish} we use the inequality only after
-integrating over the representing probability.
+We use two consequences of invariance.
+\begin{itemize}
+\item Lemma~\ref{mixture} represents the normalized density as an
+average of squared derivatives.
+\item Lemma~\ref{lem:pftests} gives a linear inequality satisfied by
+this average.
+\end{itemize}
+Section~\ref{sec:finish} applies the inequality only after integration
+against the representing probability.
 
 \subsection{Univalent functions associated with inverse branches}
 Use the domain
@@ -3936,10 +4157,13 @@ Use the same formula for $b^+$ at the two extra indices in the second expression
 \]
 by \eqref{vg}. The two lists are disjoint modulo $\ell$ for $\ell>20$. Omit $(-1,0,+)$, precisely the deleted branch $A_0$.
 
-For $j\ge0$ take $\gamma=b^\pm_{\ell,j,m'}$. For $j<0$ take the eight branches
+\begin{itemize}
+\item For $j\ge0$ take $\gamma=b^\pm_{\ell,j,m'}$.
+\item For $j<0$ take the eight branches
 \[
  \gamma=F_\ell^i\circ(b^\pm_{\ell,j,m'}+\epsilon\rho_\ell),\qquad 0\le i\le7 .
 \]
+\end{itemize}
 Use $\epsilon=0$ except at $(-2,0,+)$ for the following nine points, where $\epsilon=1$ on a neighborhood of the point.
 \[
  \begin{array}{c|l}
@@ -4027,7 +4251,9 @@ the lower bound $8.153289>8.15$ including all errors.
 
 \begin{proof}[Proof of Theorem~\ref{thm:limit}]
 By Proposition~\ref{prop:asy} it remains to show $G_\infty\ge 8.15$. Lemma~\ref{lem:dens} identifies the limit of $H_\ell^{\log}$ on $\mathcal Z$ as
-$\hlog(z)=|e^z|^2\widehat h_*(x_{0,*}e^z)$. Indeed the positive trace of $\mathcal Z$ in the $X$ coordinate is contained in the limiting interval of continuation by \eqref{params} and the bound for $R_T$. Apply Lemma~\ref{mixture} to this limit. The symmetry of the representing probability gives $\hlog=\int h_{f_*}\,\dd\eta(f_*)$.
+$\hlog(z)=|e^z|^2\widehat h_*(x_{0,*}e^z)$. Indeed the positive trace of $\mathcal Z$ in the $X$ coordinate is contained in the limiting interval of continuation by \eqref{params} and the bound for $R_T$.
+
+Apply Lemma~\ref{mixture} to this limit. The symmetry of the representing probability gives $\hlog=\int h_{f_*}\,\dd\eta(f_*)$.
 For each fixed $K\ge11$, Proposition~\ref{prop:losscomparison} gives
 $G_{\infty,K}\ge\GG(\hlog)+\TT_K(\hlog)$. The paired tails converge uniformly on the normalized class by Proposition~\ref{finite}, so we can pass to the limit and integrate \eqref{qestimate}. Using \eqref{dualpf} only on the actual limiting density yields
 \[
@@ -4047,7 +4273,9 @@ In particular the drift is negative for all sufficiently large even degrees. Est
 % ---- parameters ----
 \section{Enclosures for all limiting inverse branches}\label{app:parameters}
 
-All interval tests use Arb~\cite{Arb} through \texttt{python-flint}. Decimals in the input denote rationals. Arithmetic with real and complex balls includes outward rounding. A strict inequality is accepted only when the enclosures separate. The files cited below are in \texttt{verification/certificate/}.
+All interval tests use Arb~\cite{Arb} through \texttt{python-flint}. Decimals in the input denote rationals. Arithmetic with real and complex balls includes outward rounding. A strict inequality is accepted only when the enclosures separate.
+
+The files cited below are in \texttt{verification/certificate/}.
 We start with an arbitrary limit supplied by compactness in
 \sectref{sec:scale}. The real identities first restrict its scale
 $\rho$ and its first two moments. The complex equation then bounds
@@ -4207,7 +4435,9 @@ Here $11<k<12$ and $0.263<B_0<0.264$. At the real boundary $1/(u+B_0)\in(s,s+4\r
 \]
 For a required positive difference $b$ on an interval with midpoint $m$ and half-length $h$, accept if interval evaluation is strictly positive or if $b(m)>h\sup|b'|$. Otherwise bisect at the rational midpoint. This also checks $0\le\Re\phi^2\le0.45$. The sign of its imaginary part follows from the half-plane property.
 
-On the first cut directly enclose $U(x+i\pi)$ and its image for $-32\le x\le1.35$. The same program verifies $p(-32)>19$. For $x<-32$, monotonicity and \eqref{pick} give $\Re p(x+i\pi)\ge p(x)>19$, $|\Im p(x+i\pi)|\le\pi$. The left half-plane maps into the closed disk with diameter $[1,e^\rho]$, by the disk bound for each kernel with diameter $[1,1+1/\xi]$ and integration using Lemma~\ref{infty}. Therefore $\log19\le\Re F\le\rho$, $|\Im F|\le\pi/19$. These inequalities give $v_0\in\mathcal V\cup\mathcal E$, $\Re(kv_0^2)>-2.3$. For the input use $1/(2\pi)<B_0$ and $k\pi^2/32^4<0.01$.
+On the first cut directly enclose $U(x+i\pi)$ and its image for $-32\le x\le1.35$. The same program verifies $p(-32)>19$.
+
+For $x<-32$, monotonicity and \eqref{pick} give $\Re p(x+i\pi)\ge p(x)>19$, $|\Im p(x+i\pi)|\le\pi$. The left half-plane maps into the closed disk with diameter $[1,e^\rho]$, by the disk bound for each kernel with diameter $[1,1+1/\xi]$ and integration using Lemma~\ref{infty}. Therefore $\log19\le\Re F\le\rho$, $|\Im F|\le\pi/19$. These inequalities give $v_0\in\mathcal V\cup\mathcal E$, $\Re(kv_0^2)>-2.3$. For the input use $1/(2\pi)<B_0$ and $k\pi^2/32^4<0.01$.
 
 \subsection{The unbounded arcs}
 Write $t=1/u$, $U_*=t\phi(1/t)$, $V_*=t\phi^2(1/t)$ and
@@ -4248,19 +4478,35 @@ The first sheet at $j=-1$ requires the cut argument of
 \sectref{sec:geometry}.
 
 \subsection{Exclusion of the two images}
-At $j=0,-1$ the outer endpoints in \eqref{twoDisks} can be enlarged to $(0.053,2.97)$ and $(-0.00576,3.294)$ respectively. For a rectangle of $z$ values put $w=e^z$. If $c$ is the outer endpoint for a sheet, the strict inequality
-\[
-                 |2w-(1+c)|>|1-c|
-\]
-excludes its disk. Alternatively use $\Re T$ below the corresponding entry in \eqref{sectors}, or $\Re U<0$ for the second sheet. The file \texttt{rectangles.py} covers each polygon between consecutive abscissae by rectangles, cutting off the part below the minimum of the lower affine boundary on each interval. It bisects the longer side until both images are excluded. For $H_S$ it checks $\Re w<-0.41$ instead. The retained counts are $2\,088$, $2\,910$ and $131$, respectively. All three polygons are in the strict annulus since $\tau-\rho<-2.925$ and $\tau>1.31$. This completes the checks for \eqref{polygons}.
+At $j=0,-1$ the outer endpoints in \eqref{twoDisks} can be enlarged
+to $(0.053,2.97)$ and $(-0.00576,3.294)$ respectively. For a rectangle
+of $z$ values put $w=e^z$. Each of the following tests suffices to
+exclude a given sheet, with the last test restricted to the second sheet.
+\begin{itemize}
+\item If $c$ is the outer endpoint, the inequality
+$|2w-(1+c)|>|1-c|$ excludes the disk of that sheet.
+\item The real part of $T$ lies below the corresponding entry in
+\eqref{sectors}.
+\item For the second sheet only, $\Re U<0$.
+\end{itemize}
+The file \texttt{rectangles.py} covers each polygon between consecutive
+abscissae by rectangles, cutting off the part below the minimum of the
+lower affine boundary on each interval. It bisects the longer side until
+both images are excluded. For $H_S$ it checks $\Re w<-0.41$ instead.
+The retained counts are $2\,088$, $2\,910$ and $131$, respectively.
+All three polygons are in the strict annulus since $\tau-\rho<-2.925$
+and $\tau>1.31$. This completes the checks for \eqref{polygons}.
 % ---- quadratic ----
 \section{Verification of the quadratic form estimate}\label{app:quadratic}
 
-We verify Proposition~\ref{finite} in three steps. We compute the forms
-for $\GG$ and $\FF$ by integration on polygon boundaries and evaluation
-at the test points. For $\TT$ we pair the two divergent constant terms
-before summing. Finally we combine the three forms in a single matrix
-and check positivity over the integers.
+We verify Proposition~\ref{finite} in three steps.
+\begin{enumerate}
+\item Compute $\GG$ and $\FF$ by integration on polygon boundaries
+and evaluation at the test points.
+\item For $\TT$, pair the two divergent constant terms before summing.
+\item Combine the three forms in one matrix and check positivity
+over the integers.
+\end{enumerate}
 
 Write $f_*(t)=\sum f_jt^j$, $A_*(t)=\sum f_j t^{j+1}/(j+1)$, where
 $|f_j|\le(j+1)^2$ and $f_0=1$. With $f_j=u_j+iv_j$, the average of
@@ -4718,12 +4964,16 @@ $\widetilde L$ of Section~\ref{app:effective} we have
 In particular $G_{\ell,K}>8.13$.
 \end{prop}
 
-We keep this $\ell$ and $K$ fixed throughout the section.
-Lemma~\ref{lem:countsfinite} proves the first inequality by counting
-the returns of \eqref{count}, with a common cutoff for the two signs.
-For the second inequality the gains will require outer bounds and
-the losses inner bounds. Lemma~\ref{lem:finitecuts} supplies the
-sector estimates used in these inclusions.
+We keep $\ell$ and $K$ fixed throughout the section. The two
+inequalities in \eqref{eq:finloss} require separate estimates.
+\begin{itemize}
+\item \emph{Omitted returns.} Lemma~\ref{lem:countsfinite} proves the
+first inequality by counting the returns of \eqref{count}, with a
+common cutoff for the two signs.
+\item \emph{Retained integrals.} For the second inequality we need outer
+bounds for the gains and inner bounds for the losses.
+Lemma~\ref{lem:finitecuts} supplies the sector estimates for these inclusions.
+\end{itemize}
 
 \subhead{Coordinates and normalization}
 Write $h_0=\rho/\ell$, $\delta=e^{-4h_0}$, $C=c_\ell x_0^2$,
@@ -5138,9 +5388,12 @@ $\Re z=(\Re u+B_0)|z|^2$, so $\Re\widetilde p(z)<0$
 since $\widetilde p'(t)\le-1$ for $0\le t\le5$ and
 $|\widetilde p'|<3$ for $|t|\le5$.
 These estimates give $|\log\widetilde p(w)|\ge |w|/100$.
-For the first logarithm use the lower bound $0.02$ for its argument.
-For the second use $|\widetilde p(w)|>0.2\cdot10^{-6}$ and
-$|\widetilde p'|\le4$ on $|w|\le8$. In either case the two arguments
+\begin{itemize}
+\item For the first logarithm use the lower bound $0.02$ for its argument.
+\item For the second use $|\widetilde p(w)|>0.2\cdot10^{-6}$ and
+$|\widetilde p'|\le4$ on $|w|\le8$.
+\end{itemize}
+In either case the two arguments
 being compared lie on the same side of the cut and differ by less
 than half the lower bound on their moduli. The line segment estimate
 for the logarithm, with one-sided limits on the cut, and
@@ -5234,10 +5487,11 @@ For $R=R_*$ or $10^{11000}$ and $\Im D\ge0$, $|D|=R$ we obtain
  10^{16}R,&\text{otherwise}.
  \end{cases}
 \end{equation}
-For the first bound use \eqref{qmiddle} with $Z=D+d$ and
+\begin{itemize}
+\item For the first bound use \eqref{qmiddle} with $Z=D+d$ and
 $U(\log(1+w))=1/w+O(1)$ with error below 2 when $|w|\le0.01$.
 Here $kC/2=C/L$ and $|C-L|<10^{40}/\ell$.
-For the second bound translate to the right by $4n$ until the
+\item For the second bound translate to the right by $4n$ until the
 real part lies in $[R,R+4)$. The same application of \eqref{qmiddle} there gives
 $|u_\pm|^2<R$, since the translated parameter has modulus below
 $2R$ and $k>11$. At most $2R$ single shifts are needed to return to
@@ -5246,6 +5500,7 @@ gives $|u_\pm|^2\le R+2R\cdot10^{12}<H_*^2$, so the next shift is
 permitted. This argument works throughout the half-disk. In
 particular the cut iterations in the rectangles remain below their
 verified upper boundary.
+\end{itemize}
 
 \subhead{The sign of the jump on the cut}
 Write
@@ -5267,6 +5522,7 @@ On the first cut use $-0.85-d_0>0.03$. At $t=t'-4-4n$ with $t'$
 in the first cut, use $-2.3-4n-2.5-t\ge -0.8-d_0>0.03$.
 
 
+\Needspace{11\baselineskip}
 \subsection{Sector bounds at finite degree}
 \begin{lemma}[Sector bounds on the truncated charts]\label{lem:finitecuts}
 For $|D|\le10^{5000}$ the two finite branches satisfy the bounds
@@ -5329,10 +5585,12 @@ kernel comparison vertically. This gives
            0.027 & (-).
          \end{cases}
 \]
-For $j>4$ start at $4$ instead. The remaining slack for both
+\begin{itemize}
+\item For $j>4$ start at $4$ instead. The remaining slack for both
 sheets is at least $0.003-3\eta\,10^{5000}>0$.
-For $j=-1$ this argument applies only on the second sheet.
+\item For $j=-1$ this argument applies only on the second sheet.
 On the first, $-1<d_0$ and the real segment crosses the cut.
+\end{itemize}
 On the second sheet $\Re T_->0$ for $x\ge-1$, so $\Re u_-$ cannot
 vanish there. The region is connected and $u_-(-1)>0$ by the
 same real test. This fixes the sign throughout.
@@ -5540,10 +5798,13 @@ Proposition~\ref{explicitstart} gives
 \[
  \Dr+G_{\ell,K}<2\pi+0.01,\qquad G_{\ell,K}>8.13 .
 \]
-The second bound already includes the change from the test coefficient
-$\widetilde L$ to $c_\ell x_0^2$. In particular it includes the
-truncation error $120/K$ in Lemma~\ref{effcut} and the error $0.01$
-from the two omitted disks in \eqref{qgain} and \eqref{eq:innerfinite}.
+The lower bound for $G_{\ell,K}$ includes the change from
+$\widetilde L$ to $c_\ell x_0^2$. It also accounts for the following errors.
+\begin{itemize}
+\item The truncation error is at most $120/K$ by Lemma~\ref{effcut}.
+\item The two omitted disks in \eqref{qgain} and \eqref{eq:innerfinite}
+contribute at most $0.01$ in total.
+\end{itemize}
 
 Subtract the lower bound for $G_{\ell,K}$ from the upper bound for
 $\Dr+G_{\ell,K}$. This gives
@@ -5653,10 +5914,11 @@ If $D^\tau x\in W_n$ for a defined iterate at time $\tau\ge1$, then
 For $i=2$ we also have $G(y)\in V$.
 \end{lemma}
 \begin{proof}
-At $i=2$, having a defined first iterate forces $x\in U_0$ since
+We distinguish three cases according to the starting level.
+\begin{itemize}
+\item At $i=2$, having a defined first iterate forces $x\in U_0$ since
 $Z_B\cap U_1=\varnothing$. Then $Dx=G(y)\in V$.
-
-For odd $i=2k+1\ge3$, the source $\alpha^i B=W_k$ is the critical puzzle
+\item For odd $i=2k+1\ge3$, the source $\alpha^i B=W_k$ is the critical puzzle
 piece of depth $S_{2k}-2$. By \cite[Lemmas 9 and 10]{Buff}, the iterate $D^{S_{2k-1}}$
 is defined there, has the stated formula, and is ramified only at zero.
 For $0<j<S_{2k-1}$ the image $D^j(W_k)$ is a puzzle piece of smaller depth
@@ -5664,8 +5926,7 @@ than $W_n$. If it met $W_n$, nesting would make it contain zero.
 A preimage of zero in $W_k$ under $D^j$ would give a critical point of $D^{S_{2k-1}}$
 in $W_k$. This point cannot be zero, since the critical orbit is aperiodic.
 This proves the required exclusion of every intermediate visit.
-
-For even $i\ge4$ use induction, first at level $i-1$ with coordinate $\alpha y$.
+\item For even $i\ge4$ use induction, first at level $i-1$ with coordinate $\alpha y$.
 After $S_{i-3}$ iterates the physical point is
 \[
  x'=\pm\alpha^{i-3}G(\alpha y)=\pm\alpha^{i-2}y',
@@ -5679,6 +5940,7 @@ Moreover
  G(y')=q_\alpha(G(\alpha y))=-\alpha^2q_\alpha(\alpha y)=-\alpha^2G(y).
 \]
 This gives the asserted endpoint without extending any physical branch.
+\end{itemize}
 \end{proof}
 
 \subhead{The lower levels}
@@ -5819,19 +6081,23 @@ $F=F_B$ as in Lemma~\ref{histdist}. We compare the two signed contributions on e
 combining neighboring disks. This gives a test for either strict
 sign that uses only local distortion bounds. Fix $N$, choose
 $\epsilon\in\{1,-1\}$ and write $X=\epsilon(P_N-M_N)$, with the counts
-in Proposition~\ref{prop:pair}. For each $T\in\{S,S'\}$ take a cover as in the proof of
-Lemma~\ref{histdist}. Write $\D(z_i,r_i)$ for a covering disk and
-$\D(z_i,R_i)\subset O_T$ for its concentric enlargement, $R_i>r_i$.
-Choose a rooted spanning tree of the intersection graph of the smaller
-disks. Partition $T$ measurably into cells $C_i$ contained in the
-smaller disks. A disk used only for connection can carry an empty cell.
+in Proposition~\ref{prop:pair}. For each $T\in\{S,S'\}$ proceed as follows.
+\begin{enumerate}
+\item Take a cover as in the proof of Lemma~\ref{histdist}.
+Write $\D(z_i,r_i)$ for a covering disk and $\D(z_i,R_i)\subset O_T$
+for its concentric enlargement, $R_i>r_i$.
+\item Choose a rooted spanning tree of the intersection graph of the
+smaller disks. Partition $T$ measurably into cells $C_i$ contained in
+the smaller disks. A disk used only for connection can carry an empty cell.
 Put
 \[
  t_i=r_i/R_i,\qquad k_i=\left(\frac{1+t_i}{(1-t_i)^3}\right)^2,\qquad
  K_{ij}=k_i k_j .
 \]
-Suppose lower bounds $l_i$ for $\int_{C_i}X_+\dd m_B$ and upper bounds $u_i$
-for $\int_{C_i}X_-\dd m_B$ have been certified, where $X_\pm=\max(\pm X,0)$.
+\item With $X_\pm=\max(\pm X,0)$, certify a lower bound $l_i$ for
+$\int_{C_i}X_+\dd m_B$ and an upper bound $u_i$ for
+$\int_{C_i}X_-\dd m_B$ on each cell.
+\end{enumerate}
 Starting at the leaves, calculate
 \begin{equation}\label{recursion}
  b_i=\frac{l_i}{k_i}-k_i u_i+
@@ -5879,10 +6145,13 @@ $\max_i H_i$ is finite and independent of $N$.
 \end{proof}
 
 \subhead{Finite time}
-For $r<J$, follow every start until success, failure or a chosen time cutoff.
-Unresolved starts are counted against the desired sign. By Lemma~\ref{exit}
-their area tends to zero at fixed $N,J$, also after the finitely many smooth
-coordinate changes for intermediate starts. For $r\ge J\ge2$, use
+Fix $J\ge2$. Treat the two ranges of $r$ separately.
+\begin{itemize}
+\item For $r<J$, follow every start until success, failure or a chosen
+time cutoff. Unresolved starts are counted against the desired sign.
+By Lemma~\ref{exit} their area tends to zero at fixed $N,J$, also after
+the finitely many smooth coordinate changes for intermediate starts.
+\item For $r\ge J$, use
 $|X|\le r+2$. If $0<m\le\min_{\cl S}|G'|$, then
 $m_B\{r\ge j\}\le\ell\alpha^{2j}/m^2$ by change of variables. The total
 error for the discarded blocks is at most
@@ -5891,6 +6160,7 @@ error for the discarded blocks is at most
        +\frac{\alpha^{2J+2}}{1-\alpha^2}\right).
 \]
 This error may conservatively be charged to each cell.
+\end{itemize}
 Lemma~\ref{histdist} supplies the required domains. An actual computation must still certify the
 cover, all local area bounds and the sign of both roots. No comparison
 of running times with \cite{Zhang} follows. Proposition~\ref{deg32} uses
@@ -6269,10 +6539,16 @@ This step is an analytic input to the cell calculation.
 
 \subsection{Checking one row and summing the tail}
 \subhead{Grid data}
-In \texttt{candidate24.txt} a row $(i_1,i_2,b,p,H)$ specifies the rectangle
-$([i_1,i_1+1]\times[i_2,i_2+1])/(24\cdot2^b)$ in $(\Re z,|\Im z|)$, a state $p$
-and a positive integer weight. Use the part with $|\Im z|\le\pi$ and its
-reflection. In the branch formulas below, $j$ again denotes the ascent count.
+Each row $(i_1,i_2,b,p,H)$ of \texttt{candidate24.txt} gives three
+pieces of information.
+\begin{itemize}
+\item The first three indices specify the rectangle
+$([i_1,i_1+1]\times[i_2,i_2+1])/(24\cdot2^b)$ in $(\Re z,|\Im z|)$.
+Use the part with $|\Im z|\le\pi$ and its reflection.
+\item The state $p$ determines whether to omit $(1,0)$.
+\item The positive integer $H$ is the weight of the cell.
+\end{itemize}
+In the branch formulas below, $j$ denotes the ascent count.
 
 \subhead{Taylor errors}
 The real endpoints show $\psi(\{|w|\le0.98\})\subset\Delta$.
@@ -6325,9 +6601,11 @@ ratio is about $0.9768393$. Each row passes a separate strict interval
 comparison with $98/100$ before conversion to a display value.
 
 \subhead{Reproduction}
-From \texttt{verification/}, the command
-\texttt{python3 -B verify.py 32 -{}-bits 160} checks the original rows.
-For the tighter bound run \texttt{python3 -B ab32/run.py}.
+Run the following commands from \texttt{verification/}.
+\begin{itemize}
+\item \texttt{python3 -B verify.py 32 -{}-bits 160} checks the original rows.
+\item \texttt{python3 -B ab32/run.py} checks the tighter bound.
+\end{itemize}
 Table~\ref{tab:verified} lists the test thresholds and work counts.
 The separate file \texttt{Crossing.lean} concerns the finite unit-step identity.
 Its scope excludes the analytic and numerical estimates.
@@ -6768,12 +7046,16 @@ Let $T$ be the midpoint of its interval inverse and $L=T\oplus(-I)$
 on the finite and remaining coordinates, respectively.
 
 \subhead{The two Cauchy circles}
-On $|z|=1.12$ at the center and on $|z|=1.001$ in its complex
-$10^{-6}$ ball, respectively, \texttt{mapcheck.py} verifies
-$|v|<v_1,v_0$. On either circle it verifies $\Re Y>0.03$, $|w|<0.94$,
-$|F_*|<150$. At the center $|H_*|<20$ and the parameter columns have
-modulus below 150. Cover the circles by 16\,384 or 65\,536 closed arcs,
-respectively by degree, using conjugation. For each of the first two
+The program \texttt{mapcheck.py} verifies the following bounds.
+\begin{itemize}
+\item At the center, on $|z|=1.12$, it checks $|v|<v_1$, $|H_*|<20$
+and verifies that the parameter columns have modulus below $150$.
+\item In the complex ball of radius $10^{-6}$ about the center,
+on $|z|=1.001$, it checks $|v|<v_0$.
+\item On both circles it checks $\Re Y>0.03$, $|w|<0.94$ and $|F_*|<150$.
+\end{itemize}
+Using conjugation, cover the circles by $16\,384$ closed arcs in degree
+$64$ and $65\,536$ in degree $128$. For each of the first two
 radicands the interval has either positive real part or imaginary part
 bounded away from zero. The boundary curve stays in the slit plane.
 For any value on the nonpositive ray its winding number is zero, hence
@@ -6788,6 +7070,7 @@ are needed only at the center.
 The checker gives $\|T\|_1<64$, $\|I-TA\|_1<10^{-60}$, finite residual
 below $10^{-55}$ and residual from degrees $n+1$ through $m-1$ below
 $10^{-50}$. The corresponding parameter tails are below $10^{-40}$.
+
 Through degree $m-1$ all column errors for $1\le k\le K$ outside the
 finite block calculation are below $0.02$, including the factor $64$
 on the low rows for $k>n$. Cauchy's estimate on the larger circle bounds
@@ -6798,6 +7081,7 @@ the remaining series by
 \]
 For $k>K$ cancel the diagonal and use the smaller circle. The column
 bound is $64[1001(20v_0^K+60\cdot0.94^K)+0.94^K]<0.10$.
+
 On the larger parameter ball $\|\Phi\|_1<160000$ by the smaller circle.
 Cauchy's formula in two independent directions of radius $4\cdot10^{-7}$
 gives $\|LD^2\Phi\|<7\cdot10^{19}$ on the closed ball of radius $10^{-40}$.
@@ -6831,7 +7115,8 @@ Absolute coefficient sums bound the second derivative on each subdisk.
 The shorter polynomials at the centers have value and derivative errors
 below $2\cdot10^{-10}$. For each cell use the disk computation of
 Section~\ref{app:32}, replacing $32$ by $\ell$ and $0.65$ by $r$.
-\clearpage
+
+\Needspace{18\baselineskip}
 \subhead{Cell estimates}
 Write each cell index as $(i_1,i_2,b,p)$ as in
 \sectref{app:32}. The base mesh is $1/M$ and the labeled rectangles
@@ -6849,15 +7134,22 @@ $\ell$&$M$&$k_0$&$r$&Cells&Finite terms&Max.\ ratio (approx.)&$q$\\\midrule
 The last column is the exact threshold in each row test. The preceding
 column reports the largest computed upper endpoint rounded to seven
 decimal places for display. All comparisons precede that rounding.
-The work counts include each shared bound once. At
+The work counts include each shared bound once.
+
+\Needspace{32\baselineskip}
+\subhead{Grouping the cells in degree 128}
+At
 degree 128 group the cells by their enclosing square of side $1/12$.
 For $a(k)=\dist(k,64\Z)$, keep on each small cell the pairs satisfying
 \[
  (j\le4,\ a(k)\le3)\quad\text{or}\quad (j\le10,\ a(k)\le1).
 \]
-For $j=0,\ldots,4$ there are $14$ choices of $k$ in each row,
-and for $j=5,\ldots,10$ there are $6$. Thus there are
-$5\cdot14+6\cdot6=106$ such pairs before the possible deletion of $(1,0)$.
+Before the possible deletion of $(1,0)$ there are
+$5\cdot14+6\cdot6=106$ such pairs.
+\begin{itemize}
+\item Each row with $0\le j\le4$ has $14$ choices of $k$.
+\item Each row with $5\le j\le10$ has $6$ choices of $k$.
+\end{itemize}
 Bound all other pairs with $0\le j,k<128$ on the entire enclosing
 square. None of them is subject to deletion. Each of the 2101 groups
 uses one such sum. The inclusion of every small cell in its square is
@@ -6866,9 +7158,18 @@ evaluated pairs is $\ell^2$ times the number of cells minus $n_1$ in
 degrees $32$ and $64$. In degree $128$ the count is
 \[
  2\,101(128^2-106)+106\cdot296\,607-25\,871=65\,614\,549 .
-\] For both degrees, the verifier uses the largest
-weight on every intersected cell in the outward enclosure. At the
-angular cut the first root is relabeled by a cyclic permutation. The deletion applies only to state 1. In all three files each state-1 cell has $(i_2+1)/(M 2^b)\le13/12$, by an integer scan (\texttt{inspect\_tables.py}), so it is disjoint from this cut. Conjugation preserves the deleted index zero. For state 0 all sheets are present.
+\]
+\subhead{The angular cut}
+In degrees $64$ and $128$, the verifier uses the largest
+weight on every intersected cell in the outward enclosure.
+At the angular cut the first root is relabeled by a cyclic permutation.
+\begin{itemize}
+\item In state $0$ all sheets are present.
+\item Only state $1$ allows a deletion. In all three files each state-$1$
+cell satisfies $(i_2+1)/(M 2^b)\le13/12$ by an integer scan
+(\texttt{inspect\_tables.py}), so it is disjoint from the cut.
+Conjugation preserves the deleted index zero.
+\end{itemize}
 
 \subhead{Tail for the two higher degrees}
 For $j\ge\ell$ put $t_*=\exp((b_0-s-(\ell-1)\rho)/\ell)$ with $b_0=1.6,1.65$,
@@ -6885,14 +7186,17 @@ comparison before conversion to a display value. The unsuccessful searches on co
 Appendix~\ref{app:searches}.
 
 \subhead{Reproduction}
-With Python assertions enabled and \texttt{python-flint} 0.6.0, run the following
-command in \texttt{verification/high/}.
-\begin{center}
-\texttt{python3 -B run.py -{}-bits 160 -{}-workers 8}
-\end{center}
-Only the centers and the integer weights are needed as data.
-For degree 32, run \texttt{ab32/run.py} for the tighter bound and
-\texttt{verify.py 32} for the original test from \texttt{verification/}.
+Use \texttt{python-flint} 0.6.0 with Python assertions enabled.
+The only inputs are the centers and the integer weights.
+Run the following commands from \texttt{verification/}.
+\begin{itemize}
+\item \emph{Degree 32, original bound.}\\
+\texttt{python3 -B verify.py 32 -{}-bits 160 -{}-workers 3}
+\item \emph{Degree 32, tighter bound.}\\
+\texttt{DRIFT32\_BITS=144 python3 -B ab32/run.py 3}
+\item \emph{Degrees 64 and 128.}\\
+\texttt{python3 -B high/run.py -{}-bits 160 -{}-workers 8}
+\end{itemize}
 \clearpage
 \appendix
 \runningpart{Numerical results}
@@ -7000,38 +7304,53 @@ $\ell$ & $\widehat p_+$ & $\widehat g_+$ & Gain & Loss & Largest $r$\\
 In degree 512 the two runs together contained 140 returns with $r\ge512$.
 All are included. No correction is made for events beyond the observed tail.
 
+\clearpage
 \subhead{Iteration}
 Use floating-point Taylor collocation for the inverse equation in Section~\ref{app:32},
 with $32$ replaced by $\ell$ and $\lambda=e^{-2\rho/\ell}$. In this
-experiment $v$ denotes the normalized coordinate $X/x_0$. Put $U=u/x_0$,
-$m=a^2/x_0$ and solve $U(t)=v$ by Newton iteration, using a local series near zero.
-One descent gives $v'=mt^\ell$. Divide by $a$ as long as the resulting
-coordinate belongs to $\cD/x_0$. The number of divisions is $r$.
-Using $\ell\log t$ permits several divisions before exponentiation.
+experiment $v$ denotes the normalized coordinate $X/x_0$.
+Put $U=u/x_0$ and $m=a^2/x_0$. One return consists of three steps.
+\begin{enumerate}
+\item Solve $U(t)=v$ by Newton iteration, using a local series near zero.
+\item Apply the descent $v'=mt^\ell$.
+\item Divide by $a$ while the current coordinate belongs to $\cD/x_0$.
+The number of divisions is $r$. Using $\ell\log t$ permits several
+divisions before exponentiation.
+\end{enumerate}
 Membership is estimated using finite iterations and inner and outer stopping
 regions. The inverse fits and these membership tests use floating-point arithmetic.
 
 \subhead{Sampling}
-Each degree uses two batches of 300 orbits. Sample the argument uniformly
-and the log radius uniformly on $[-8.8,1.4]$, rejecting outside $\cS/x_0$
-and selecting equal numbers on either side of $|v|=0.6$. Discard 2048 and 8192
-returns in the two batches, respectively. Retain 80\,000 returns per orbit through
-degree 128 and 160\,000 thereafter. The batches use different seeds, Taylor
-truncations, stopping regions and compiler settings. The standard error is the
+Each degree uses two batches of 300 orbits.
+\begin{itemize}
+\item Sample the argument uniformly and the log radius uniformly on
+$[-8.8,1.4]$. Reject points outside $\cS/x_0$ and select equal numbers
+on either side of $|v|=0.6$.
+\item Discard 2048 and 8192 returns in the two batches, respectively.
+Retain $80\,000$ returns per orbit through degree 128 and $160\,000$
+thereafter.
+\item The batches use different seeds, Taylor truncations, stopping
+regions and compiler settings.
+\end{itemize}
+The standard error is the
 sample standard deviation of the 600 orbit means divided by $\sqrt{600}$.
 It describes dispersion between orbits. It gives no bound on systematic errors
 from fitting, initialization, boundary tests, tail sampling or rounding.
 
 \subhead{Reproduction}
-In a copy of \texttt{verification/samples/}, run \texttt{python3 summary.py} to rebuild
-\texttt{results.csv} from the per-orbit histograms and the four successive
-displacement sums on each line. Run \texttt{sh sweep.sh} to generate new
-orbits from the supplied coefficients. The optional \texttt{fit.py} regenerates
-the coefficients from the supplied seed. The trajectory computation has no
+In a copy of \texttt{verification/samples/}, choose the relevant calculation.
+\begin{itemize}
+\item \texttt{python3 summary.py} rebuilds \texttt{results.csv} from the
+per-orbit histograms and the four successive displacement sums on each line.
+\item \texttt{sh sweep.sh} generates new orbits from the supplied coefficients.
+\item The optional \texttt{fit.py} regenerates the coefficients from the supplied seed.
+\end{itemize}
+The trajectory computation has no
 role in any interval verification. The sampled signs do not determine the
 least eventual degree, monotonicity, or a limit.
 
 \clearpage
+\Needspace{21\baselineskip}
 \subsection{Sensitivity to long ascents}\label{app:sensitivity}
 For each orbit define the contribution of the returns with $r\ge b$ by
 \[
@@ -7058,6 +7377,7 @@ cutoff. At degree $512$ the same cutoff accounts for nearly half
 of the observed gain. The total mean therefore depends strongly on
 how the longer ascents are counted.
 
+\Needspace{17\baselineskip}
 \subhead{Varying the cutoff at degree 512}
 For degree 512, let $n_j$ denote the number of returns with $r=j$. The third
 column records the contribution to the original mean. The fourth is the
@@ -7222,11 +7542,14 @@ $w\in\widehat I^n$ by requiring $|w|\le R$ and
 \]
 These are numerical membership tests for the polynomial. We make no
 identification with the principal nest $I^n$ of $D_\ell$.
-Sample by length on $(-R,R)$ or by area on $|w|<R$ and retain
-points in $\widehat I^9\setminus\widehat I^{10}$. At level $n$ apply
-$H_c^{S_n}$. Starting at $n-1$, increase the level by one while the
-image passes the next test, up to level $24$. Stop on reaching level
-$1$ or $24$, or after $32$ returns.
+The simulation uses the following rules.
+\begin{enumerate}
+\item Sample by length on $(-R,R)$ or by area on $|w|<R$ and retain
+points in $\widehat I^9\setminus\widehat I^{10}$.
+\item At level $n$ apply $H_c^{S_n}$. Starting at $n-1$, increase the level
+by one while the image passes the next test, up to level $24$.
+\item Stop on reaching level $1$ or $24$, or after $32$ returns.
+\end{enumerate}
 Each row uses 16\,000 initial points. The last column gives the
 total displacement divided by the total number of recorded returns.
 \tabtitle{tab:polynomial}{Finite polynomial itineraries from level nine}
