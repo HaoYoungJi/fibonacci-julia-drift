@@ -2,21 +2,47 @@
 
 **Produced by Haoyang Ji**
 
-This repository studies the planar area of the Julia set of the real Fibonacci polynomial $P_\ell(z)=z^\ell+c_{\mathrm{Fib}}(\ell)$ for even critical degree $\ell\ge 4$. The three papers are research manuscripts. The numerical programs check finite inequalities. The analytic arguments require separate mathematical review.
+This repository studies the planar area of the Julia set of the real Fibonacci polynomial $P_\ell(z)=z^\ell+c_{\mathrm{Fib}}(\ell)$ for even critical degree $\ell\ge 4$. The four papers are research manuscripts. The numerical programs check finite inequalities. The analytic arguments require separate mathematical review.
 
 | Paper | PDF | LaTeX | Verification |
 |---|---|---|---|
 | Drift and the area of Fibonacci Julia sets · Revision 3 | [Main paper](fibonacci_drift.pdf) | [Source](fibonacci_drift.tex) | [Code](verification/) · [Guide](REPRODUCING.md) |
-| An analytic proof of zero area for quartic Fibonacci Julia sets | [Quartic paper](companions/quartic/fibonacci_quartic.pdf) | [Source](companions/quartic/fibonacci_quartic.tex) | Purely analytic proof |
+| Zero area for Fibonacci Julia sets of degrees 4, 6, 8 and 10 | [Degrees 4–10](companions/degrees-4-10/fibonacci_degrees_4_to_10.pdf) | [Source](companions/degrees-4-10/fibonacci_degrees_4_to_10.tex) | [Exact rational checks](companions/degrees-4-10/check_degrees_4_to_10.py) |
+| An earlier proof for degree 4 using a Bergman space inequality | [Degree 4](companions/quartic/fibonacci_quartic.pdf) | [Source](companions/quartic/fibonacci_quartic.tex) | Analytic proof |
 | Computer-assisted estimates for Fibonacci Julia sets | [Numerical paper](companions/numerics/fibonacci_numerics.pdf) | [Source](companions/numerics/fibonacci_numerics.tex) | [Unpacked programs and guide](companions/numerics/) · [Data](companions/numerics/tables/) |
 
 [Main-paper tables](results.json) · [Lean source](Crossing.lean) · [中文审阅说明](REVIEW.zh.md) · [Checksums](SHA256SUMS)
 
 ## Companion papers
 
-### Degree four
+### Degrees 4, 6, 8 and 10
 
-The [quartic paper](companions/quartic/fibonacci_quartic.pdf) gives an analytic proof of zero planar area for the canonical quartic Fibonacci map and the corresponding real unicritical polynomial. The proof extends complete inverse branches, compares contributions to the drift by a Bergman space inequality on a half-plane, and uses the rigidity theorem of Kozlovski, Shen and van Strien for the polynomial transfer. It requires no numerical certificate. The quartic computations below provide separate comparisons.
+The [analytic companion](companions/degrees-4-10/fibonacci_degrees_4_to_10.pdf) gives a common proof for these four degrees. **Theorem A** gives zero planar area for the filled set and Julia set of the canonical box mapping and for the Julia set of the corresponding real unicritical Fibonacci polynomial. **Theorem B** gives negative drift for the projected return map.
+
+Section 5 compares Dirichlet integrals of complete inverse branches on a single domain. With $x=\alpha^2$, the first two images contribute separately and the third radius controls the entire tail. Sections 6–10 bound the resulting coefficient
+
+$$
+Q_2=q_0^2+q_1^2+\frac{q_2^2}{1-x}.
+$$
+
+| Degree | Strict upper bound for $Q_2$ | Coefficient $\delta_\ell$ in Theorem B |
+|---:|---:|---:|
+| 4 | 0.27 | 0.73 |
+| 6 | 0.56 | 0.44 |
+| 8 | 0.82 | 0.18 |
+| 10 | 0.99 | 0.01 |
+
+For degree 10, $x<0.547$ and the three radii are $0.736$, $0.463$ and $0.325$. They give $Q_2<89624489/90600000<0.99$. The coefficient $0.01$ multiplies the positive mass $\mathcal H(A_\beta)$ in the lower bound for $-d_{10}$. The mass depends on the map.
+
+To repeat the finite inequalities and compare the inputs with the four tables in the [LaTeX source](companions/degrees-4-10/fibonacci_degrees_4_to_10.tex), run this command from the repository root with Python 3.9 or later and assertions enabled.
+
+```sh
+python3 -B companions/degrees-4-10/check_degrees_4_to_10.py --check-tex
+```
+
+The [checker](companions/degrees-4-10/check_degrees_4_to_10.py) uses only the Python standard library. It evaluates rational bounds for the remainders by exact fraction arithmetic. Omit `--check-tex` to run it as a single file. It checks the arithmetic, including the five exclusion intervals in degree 10. It does not sample trajectories, compute the drift, or formalize the analytic arguments. Sections 11–12 explain how the drift implies the area conclusions and check the hypotheses of the rigidity theorem of Kozlovski, Shen and van Strien.
+
+The [earlier degree 4 paper](companions/quartic/fibonacci_quartic.pdf) uses a Bergman space inequality on a half-plane. It remains available as a second proof for that degree.
 
 ### Finite-degree calculations
 
@@ -72,7 +98,7 @@ Proposition 25.1 gives $d_\ell\le \log(q)/\theta$. Each cell is checked by inter
 
 [Interval bounds](interval-bounds.csv) · [Degree 32](degree32.log) · [Degrees 64 and 128](degrees64-128.log) · [Quadratic form](quadratic-form.log) · [Table checks](table-checks.log)
 
-The main paper’s comparison with the landing criterion uses [Runze Zhang's Proposition 12.1](https://arxiv.org/pdf/2611.18993v1#page=40). The archive contains a partial audit of the quartic run. The landing and loss computations rely on the [original verification release](https://github.com/RunzeZhangMATH/quartic-fibonacci-verification/releases/tag/v1.0.0).
+The main paper’s comparison with the landing criterion uses [Runze Zhang's Proposition 12.1](https://arxiv.org/pdf/2611.18993v1#page=40). The archive contains a partial audit of the run in degree 4. The landing and loss computations rely on the [original verification release](https://github.com/RunzeZhangMATH/quartic-fibonacci-verification/releases/tag/v1.0.0).
 
 ## Orbit experiments
 
@@ -101,7 +127,7 @@ The links below refer to the main paper. The [original ZIP](fibonacci-drift-v3-v
 | Large degrees, Sections 16–21 | [Interval verifier](verification/certificate/run_review.py) · [Matrix](verification/certificate/second_matrix.py) · [Scalar bounds](verification/bridge.py) | [Quadratic form](logs/functional.log) |
 | Degree 32 | [Original test](verification/finite32/) · [Tighter bounds](verification/ab32/run.py) | [Excursions](logs/ab32.log) |
 | Degrees 64 and 128 | [Driver](verification/high/run.py) · [Row checks](verification/high/code/) · [64](verification/high/64/) · [128](verification/high/128/) | [Full grid checks](logs/high160.log) |
-| Landing depths and partial quartic audit | [Depth bounds](verification/depth/check_depth.py) · [Scope](verification/depth/README.md) | [Depths](logs/depth.log) · [Quartic audit](logs/quartic.log) |
+| Landing depths and partial audit for degree 4 | [Depth bounds](verification/depth/check_depth.py) · [Scope](verification/depth/README.md) | [Depths](logs/depth.log) · [Degree 4 audit](logs/quartic.log) |
 | Orbit experiments | [C++ iteration](verification/samples/walk.cpp) · [Tail statistics](verification/samples/tails.py) | [Trajectory statistics](logs/experiments.log) |
 
 ## Reproduction
@@ -134,6 +160,7 @@ The file treats a path with unit increments of either sign and an explicit exit 
 ## Citation
 
 - Haoyang Ji. [*Drift and the area of Fibonacci Julia sets*](fibonacci_drift.pdf). Research manuscript, revision 3.
+- Haoyang Ji. [*Zero area for Fibonacci Julia sets of degrees 4, 6, 8 and 10*](companions/degrees-4-10/fibonacci_degrees_4_to_10.pdf). Companion paper.
 - Haoyang Ji. [*An analytic proof of zero area for quartic Fibonacci Julia sets*](companions/quartic/fibonacci_quartic.pdf). Companion paper.
 - Haoyang Ji. [*Computer-assisted estimates for Fibonacci Julia sets*](companions/numerics/fibonacci_numerics.pdf). Companion paper.
 
