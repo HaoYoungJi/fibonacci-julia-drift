@@ -2,15 +2,42 @@
 
 **Produced by Haoyang Ji**
 
-Research manuscript · Revision 3 · Revised text · 114 pages
+This repository studies the planar area of the Julia set of the real Fibonacci polynomial $P_\ell(z)=z^\ell+c_{\mathrm{Fib}}(\ell)$ for even critical degree $\ell\ge 4$. The three papers are research manuscripts. The numerical programs check finite inequalities. The analytic arguments require separate mathematical review.
 
-[Read the paper](fibonacci_drift.pdf) · [LaTeX source](fibonacci_drift.tex) · [Verification code](verification/) · [Reproduction guide](REPRODUCING.md) · [Earlier verification archive](fibonacci-drift-v3-verification.zip) · [All numerical tables](results.json) · [Lean source](Crossing.lean) · [中文审阅说明](REVIEW.zh.md)
+| Paper | PDF | LaTeX | Verification |
+|---|---|---|---|
+| Drift and the area of Fibonacci Julia sets · Revision 3 | [Main paper](fibonacci_drift.pdf) | [Source](fibonacci_drift.tex) | [Code](verification/) · [Guide](REPRODUCING.md) |
+| An analytic proof of zero area for quartic Fibonacci Julia sets | [Quartic paper](companions/quartic/fibonacci_quartic.pdf) | [Source](companions/quartic/fibonacci_quartic.tex) | Purely analytic proof |
+| Computer-assisted estimates for Fibonacci Julia sets | [Numerical paper](companions/numerics/fibonacci_numerics.pdf) | [Source](companions/numerics/fibonacci_numerics.tex) | [Unpacked programs and guide](companions/numerics/) · [Data](companions/numerics/tables/) |
 
-This repository studies the area of the Julia set of the real Fibonacci polynomial $P_\ell(z)=z^\ell+c_{\mathrm{Fib}}(\ell)$ for even critical degree $\ell\ge 4$. The manuscript is a research draft. The numerical verifiers check the stated finite inequalities. The analytic reductions remain subject to mathematical review.
+[Main-paper tables](results.json) · [Lean source](Crossing.lean) · [中文审阅说明](REVIEW.zh.md) · [Checksums](SHA256SUMS)
 
-The revised introduction defines the two-branch box mapping and the principal nest before deriving the renormalization equation. Figure 1 on page 2 shows the two return branches. Figure 2 on page 4 compares the principal nest with the homothetic critical neighborhoods. Page 7 outlines the proofs and page 8 lists the notation. This revision separates hypotheses, cases and computation steps into lists. The mathematical conclusions and numerical results are unchanged.
+## Companion papers
 
-## Main results in the manuscript
+### Degree four
+
+The [quartic paper](companions/quartic/fibonacci_quartic.pdf) gives an analytic proof of zero planar area for the canonical quartic Fibonacci map and the corresponding real unicritical polynomial. The proof extends complete inverse branches, compares contributions to the drift by a Bergman space inequality on a half-plane, and uses the rigidity theorem of Kozlovski, Shen and van Strien for the polynomial transfer. It requires no numerical certificate. The quartic computations below provide separate comparisons.
+
+### Finite-degree calculations
+
+The [numerical paper](companions/numerics/fibonacci_numerics.pdf) uses the return map and sign convention of the main paper. Its two tests overlap.
+
+- **Theorem A** gives $d_\ell\le (\log q)/\theta<0$ for every even degree from 4 through 82 and for 126 and 128. The weight is $\theta=16/(5\ell)$. The [47 grid records](companions/numerics/tables/record_index.csv) cover 42 distinct degrees.
+- **Theorem B** compares gains and losses by a quadratic form for each even degree from 6 through 64. A common depth of 16 suffices. See the [30 comparisons](companions/numerics/tables/degrees.csv).
+- **Degrees 256 and 512** have experimental estimates only. The [degree summary](companions/numerics/tables/fibonacci_degree_summary.csv) separates the interval tests from the orbit experiments.
+
+Section 10 reports full grid reruns for test A at degree 4 and test E at degree 32, as well as all 30 quadratic-form comparisons. For the other 45 grid records the rerun checked the map enclosure, tree and tail bounds, applicable scalar inequalities and one selected row. The [record index](companions/numerics/tables/record_index.csv) gives paths to the original full logs. Checking a selected row does not verify the other rows.
+
+| Calculation | Programs | Records |
+|---|---|---|
+| Weighted grids A–C | [A](companions/numerics/propagation/verify.py) · [B](companions/numerics/returns/verify.py) · [C](companions/numerics/common/replay.py) | [A at 4](companions/numerics/replay/quartic.log) |
+| Weighted grids D–E | [D](companions/numerics/weighted/replay.py) · [E at 32](companions/numerics/drift_v3/verification/ab32/run.py) · [E at 64 and 128](companions/numerics/drift_v3/verification/high/run.py) | [E at 32](companions/numerics/replay/new32.log) |
+| Finite comparison | [Driver](companions/numerics/prefix/verify.py) | [All 30 degrees](companions/numerics/replay/prefix.log) |
+| Record audit and selected rows | [Audit](companions/numerics/audit.py) · [Selected rows](companions/numerics/spot.py) | [Audit log](companions/numerics/replay/record-audit.log) · [Selected rows](companions/numerics/replay/spot.log) |
+
+From the repository root, run `python3 -B companions/numerics/audit.py` with Python 3.9 or later to check the stored records against the tables and manuscript. This uses only the standard library. For interval calculations, install the dependencies under [Reproduction](#reproduction), then follow the [numerical guide](companions/numerics/README.md). Run the commands in Section 10 from `companions/numerics/`.
+
+## Main paper · Revision 3
 
 - **Theorem A, p. 1.** The paper gives $10^{1\,000\,000}$ as a sufficient starting degree for zero planar area. The proof at a specified degree is in Sections 19–21. The smallest possible threshold is unknown.
 - **Theorem B, p. 4.** Let $A_N$ and $B_N$ be the probabilities, under normalized planar area, of reaching depth $N$ in a positive or negative excursion before returning to or crossing the initial level. Positive area is characterized by the following series.
@@ -33,7 +60,7 @@ $$
 
 The drift is the mean displacement per first return to $S_B$. The displacement in one such return is $r-2$, where $r$ counts the subsequent ascents. All logarithms are natural.
 
-## Computer-assisted estimates
+## Interval estimates in the main paper
 
 Proposition 25.1 gives $d_\ell\le \log(q)/\theta$. Each cell is checked by interval arithmetic before its upper endpoint is rounded for display. The calculation at degree 128 shares some sums over 2,101 larger squares.
 
@@ -45,7 +72,7 @@ Proposition 25.1 gives $d_\ell\le \log(q)/\theta$. Each cell is checked by inter
 
 [Interval bounds](interval-bounds.csv) · [Degree 32](degree32.log) · [Degrees 64 and 128](degrees64-128.log) · [Quadratic form](quadratic-form.log) · [Table checks](table-checks.log)
 
-The quartic comparison uses [Runze Zhang's Proposition 12.1](https://arxiv.org/pdf/2611.18993v1#page=40). The archive contains a partial audit of the quartic run. The landing and loss computations rely on the [original verification release](https://github.com/RunzeZhangMATH/quartic-fibonacci-verification/releases/tag/v1.0.0).
+The main paper’s comparison with the landing criterion uses [Runze Zhang's Proposition 12.1](https://arxiv.org/pdf/2611.18993v1#page=40). The archive contains a partial audit of the quartic run. The landing and loss computations rely on the [original verification release](https://github.com/RunzeZhangMATH/quartic-fibonacci-verification/releases/tag/v1.0.0).
 
 ## Orbit experiments
 
@@ -59,13 +86,13 @@ The following estimates come from 600 orbits per degree, with two batches of 300
 | 256 | 96,000,000 | -0.848371 | 0.000609 | -4.704368 |
 | 512 | 96,000,000 | -0.792206 | 0.000845 | -4.942039 |
 
-[Orbit statistics](orbit-results.csv) · [All 18 tables, earlier runs and tail statistics](results.json)
+[Orbit statistics](orbit-results.csv) · [18 main-paper tables, earlier runs and tail statistics](results.json)
 
 The [per-orbit histograms](verification/samples/) cover 336 million recorded returns. The [earlier experiments](verification/earlier/) include a separate 40-million-return run at degree 32, finite polynomial itineraries, interpolation diagnostics and exploratory fits. Tables A.1–A.12 appear on pages 107–113.
 
-## Verification code
+## Verification code for the main paper
 
-All source files, input tables and reference logs needed for the checks are available in this repository. The [original ZIP](fibonacci-drift-v3-verification.zip) contains the original 104-page manuscript and its split LaTeX source. For the current manuscript, use the PDF and TeX files at the top of this repository.
+The links below refer to the main paper. The [original ZIP](fibonacci-drift-v3-verification.zip) contains the original 104-page manuscript and its split LaTeX source. Use the top-level PDF and TeX files for the 114-page revision.
 
 | Calculation | Source and inputs | Recorded output |
 |---|---|---|
@@ -90,7 +117,7 @@ python3 -m pip install -r requirements.txt
 sh rerun.sh --quick
 ```
 
-The quick run checks input hashes, integer arithmetic, selected scalar inequalities, recorded trajectories and the published tables. To rebuild the interval matrix and evaluate the fixed-degree grids, use the full [replay script](rerun.sh). It writes logs to a new directory.
+The quick run for the main paper checks input hashes, integer arithmetic, selected scalar inequalities, recorded trajectories and the published tables. To rebuild the interval matrix and evaluate the fixed-degree grids, use the full [replay script](rerun.sh). It writes logs to a new directory.
 
 ```sh
 WORKERS=8 sh rerun.sh
@@ -106,4 +133,8 @@ The file treats a path with unit increments of either sign and an explicit exit 
 
 ## Citation
 
-Haoyang Ji. *Drift and the area of Fibonacci Julia sets*. Research manuscript, revision 3, revised text (114 pages). [Repository](https://github.com/HaoYoungJi/fibonacci-julia-drift).
+- Haoyang Ji. [*Drift and the area of Fibonacci Julia sets*](fibonacci_drift.pdf). Research manuscript, revision 3.
+- Haoyang Ji. [*An analytic proof of zero area for quartic Fibonacci Julia sets*](companions/quartic/fibonacci_quartic.pdf). Companion paper.
+- Haoyang Ji. [*Computer-assisted estimates for Fibonacci Julia sets*](companions/numerics/fibonacci_numerics.pdf). Companion paper.
+
+For a reproducible citation of a computation, include the [repository](https://github.com/HaoYoungJi/fibonacci-julia-drift) commit, the test and the degree.

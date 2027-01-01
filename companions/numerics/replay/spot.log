@@ -1,0 +1,563 @@
+circle [1.120000 +/- 3e-11] PASS
+circle [1.001000 +/- 3e-11] PASS
+sector and derivative PASS
+finite columns through 470 bound [4.92792918e-45 +/- 4.88e-54]
+analytic tails and contraction PASS
+rho,s [2.99956906242124636773439539 +/- 9.47e-28] [0.217848944176937896960588277 +/- 2.57e-28]
+MAP PASS 4
+degree 4 C times ratio [783.5624052 +/- 3.93e-8] min B [0.0009913974329 +/- 1.92e-14] upper ratio [1008.677213 +/- 3.92e-7]
+CHECKED propagation 4 4 4784 191086 (60, 21, 3, 0) 0.42379459299246625 bound [-0.0252000000 +/- 3e-15]
+
+circle [1.120000 +/- 3e-11] PASS
+circle [1.001000 +/- 3e-11] PASS
+sector and derivative PASS
+finite columns through 470 bound [6.12455187e-27 +/- 4.38e-36]
+analytic tails and contraction PASS
+rho,s [2.91020289668191956130954601 +/- 3.38e-27] [0.369289912023496716006917123 +/- 3.16e-28]
+MAP PASS 6
+degree 6 C times ratio [1422.804574 +/- 3.75e-7] min B [0.0004364215654 +/- 1.43e-14] upper ratio [2291.362479 +/- 1.12e-7]
+CHECKED propagation 6 6 1989 143065 (38, 15, 3, 0) 0.6187816698221104 bound [-0.0378000000 +/- 3e-15]
+
+circle [1.120000 +/- 3e-11] PASS
+circle [1.001000 +/- 3e-11] PASS
+sector and derivative PASS
+finite columns through 470 bound [8.33741123e-22 +/- 2.20e-31]
+analytic tails and contraction PASS
+rho,s [2.97344196008599688825232409 +/- 1.61e-27] [0.463800495048312464260963641 +/- 4.25e-28]
+MAP PASS 8
+degree 8 C times ratio [2100.454341 +/- 4.27e-7] min B [0.0002497015621 +/- 4.16e-14] upper ratio [4004.780713 +/- 2.83e-7]
+CHECKED propagation 8 8 2552 285629 (98, 19, 4, 0) 0.7186607699763752 bound [-0.0504000000 +/- 3e-15]
+
+circle [1.120000 +/- 3e-11] PASS
+circle [1.001000 +/- 3e-11] PASS
+sector and derivative PASS
+finite columns through 470 bound [1.61516690e-15 +/- 3.72e-25]
+analytic tails and contraction PASS
+rho,s [3.05371508773506543915725860 +/- 1.23e-28] [0.530162251674635912341775978 +/- 3.83e-28]
+MAP PASS 10
+degree 10 C times ratio [2809.543209 +/- 3.17e-7] min B [0.0001626786514 +/- 4.79e-14] upper ratio [6147.088089 +/- 3.79e-7]
+CHECKED propagation 10 10 3178 508223 (118, 17, 4, 0) 0.7836697611850647 bound [-0.0630000000 +/- 3e-14]
+
+circle [1.120000 +/- 3e-11] PASS
+circle [1.001000 +/- 3e-11] PASS
+sector and derivative PASS
+finite columns through 470 bound [1.20367941e-13 +/- 2.79e-24]
+analytic tails and contraction PASS
+rho,s [3.13056462276915114716218647 +/- 3.12e-28] [0.579953849494131675141790744 +/- 2.81e-28]
+MAP PASS 12
+degree 12 C times ratio [3808.229547 +/- 4.90e-7] min B [0.0001067491705 +/- 2.05e-14] upper ratio [9367.754293 +/- 3.23e-7]
+CHECKED propagation 12 12 3924 847262 (133, 19, 4, 0) 0.828262794288459 bound [-0.0756000000 +/- 3e-14]
+
+circle [1.120000 +/- 3e-11] PASS
+circle [1.001000 +/- 3e-11] PASS
+sector and derivative PASS
+finite columns through 470 bound [3.12620231e-12 +/- 4.52e-21]
+analytic tails and contraction PASS
+rho,s [3.20013457910007595417253549 +/- 4.75e-27] [0.618971017282591091240807922 +/- 4.77e-28]
+MAP PASS 14
+degree 14 C times ratio [5665.965692 +/- 1.72e-7] min B [6.475900123e-5 +/- 2.04e-15] upper ratio [15441.86879 +/- 5.37e-8]
+CHECKED propagation 14 14 4597 1286758 (150, 16, 4, 0) 0.8619989248171763 bound [-0.0882000000 +/- 3e-14]
+
+circle [1.120000 +/- 3e-11] PASS
+circle [1.001000 +/- 3e-11] PASS
+sector and derivative PASS
+finite columns through 470 bound [3.99202048e-11 +/- 9.14e-21]
+analytic tails and contraction PASS
+rho,s [3.26224837569230851906739870 +/- 6.71e-28] [0.650510207467952006793866598 +/- 5.30e-30]
+MAP PASS 16
+degree 16 C times ratio [5755.370207 +/- 1.10e-7] min B [5.818487674e-5 +/- 1.69e-15] upper ratio [17186.59652 +/- 2.16e-6]
+CHECKED propagation 16 16 5300 1865124 (167, 15, 4, 0) 0.8862699039117323 bound [-0.100800000 +/- 3e-14]
+
+circle [1.120000 +/- 3e-11] PASS
+circle [1.001000 +/- 3e-11] PASS
+sector and derivative PASS
+finite columns through 470 bound [5.59405300e-9 +/- 1.55e-18]
+analytic tails and contraction PASS
+rho,s [3.31762229586718121322844866 +/- 4.62e-27] [0.676611490070121472921115407 +/- 3.18e-28]
+MAP PASS 18
+degree 18 C times ratio [6200.239834 +/- 5.67e-8] min B [4.972631008e-5 +/- 3.67e-15] upper ratio [20110.07851 +/- 4.12e-6]
+CHECKED propagation 18 18 6042 2609576 (185, 17, 4, 0) 0.9045515183505763 bound [-0.113400000 +/- 3e-14]
+
+circle [1.120000 +/- 3e-11] PASS
+circle [1.001000 +/- 3e-11] PASS
+sector and derivative PASS
+finite columns through 470 bound [2.42661343e-8 +/- 9.46e-18]
+analytic tails and contraction PASS
+rho,s [3.36712480547871701047882404 +/- 3.76e-27] [0.698616296489921817784120360 +/- 4.35e-28]
+MAP PASS 20
+degree 20 C times ratio [7989.307961 +/- 1.31e-7] min B [3.578355839e-5 +/- 7.56e-16] upper ratio [27945.79536 +/- 4.40e-8]
+CHECKED propagation 20 20 6975 3626347 (400, 29, 5, 0) 0.9193962133290943 bound [-0.126000000 +/- 3e-14]
+
+circle [1.120000 +/- 3e-11] PASS
+circle [1.001000 +/- 3e-11] PASS
+sector and derivative PASS
+finite columns through 470 bound [8.41294045e-8 +/- 4.89e-18]
+analytic tails and contraction PASS
+rho,s [3.41156783199110064412070480 +/- 2.15e-27] [0.717448194606480309475633346 +/- 2.75e-28]
+MAP PASS 22
+degree 22 C times ratio [8005.285317 +/- 1.87e-7] min B [3.331018997e-5 +/- 1.70e-15] upper ratio [30020.84350 +/- 1.86e-7]
+CHECKED propagation 22 22 7881 4853944 (-116, 27, 0, 0) 0.9311190076506108 bound [-0.138600000 +/- 3e-14]
+
+circle [1.120000 +/- 3e-11] PASS
+circle [1.001000 +/- 3e-11] PASS
+sector and derivative PASS
+finite columns through 470 bound [2.42881486e-7 +/- 3.10e-16]
+analytic tails and contraction PASS
+rho,s [3.45165602060114555252408169 +/- 5.24e-28] [0.733766554046152703914680056 +/- 4.94e-28]
+MAP PASS 24
+degree 24 C times ratio [11287.64673 +/- 2.23e-6] min B [2.214517801e-5 +/- 1.89e-15] upper ratio [45156.55731 +/- 1.53e-6]
+CHECKED propagation 24 24 8933 6430909 (-127, 27, 0, 0) 0.9430922672133429 bound [-0.151200000 +/- 3e-14]
+
+circle [1.120000 +/- 3e-11] PASS
+circle [1.001000 +/- 3e-11] PASS
+sector and derivative PASS
+finite columns through 470 bound [6.13997426e-7 +/- 9.10e-17]
+analytic tails and contraction PASS
+rho,s [3.48798512328219504092119612 +/- 2.31e-27] [0.748056199545738759472359039 +/- 1.13e-28]
+MAP PASS 26
+degree 26 C times ratio [12924.31750 +/- 1.50e-6] min B [1.820805345e-5 +/- 2.15e-16] upper ratio [54920.75266 +/- 3.53e-6]
+CHECKED propagation 26 26 9730 8094408 (-134, 27, 0, 0) 0.9529356662086254 bound [-0.163800000 +/- 3e-14]
+
+circle [1.120000 +/- 3e-11] PASS
+circle [1.001000 +/- 3e-11] PASS
+sector and derivative PASS
+finite columns through 470 bound [4.69633069e-6 +/- 4.18e-15]
+analytic tails and contraction PASS
+rho,s [3.52105464254243166251878998 +/- 1.01e-27] [0.760682442365404768350443220 +/- 1.34e-28]
+MAP PASS 28
+degree 28 C times ratio [14185.61352 +/- 5.91e-7] min B [1.567571097e-5 +/- 2.61e-15] upper ratio [63792.95981 +/- 4.37e-6]
+CHECKED propagation 28 28 10911 10386208 (-143, 28, 0, 0) 0.9612365526315553 bound [-0.176400000 +/- 3e-14]
+
+circle [1.120000 +/- 3e-11] PASS
+circle [1.001000 +/- 3e-11] PASS
+sector and derivative PASS
+finite columns through 470 bound [8.99196753e-6 +/- 2.13e-15]
+analytic tails and contraction PASS
+rho,s [3.55128309719599448886028092 +/- 2.71e-27] [0.771926289520685245916989480 +/- 4.67e-28]
+MAP PASS 30
+degree 30 C times ratio [13073.40121 +/- 4.39e-6] min B [1.612535081e-5 +/- 2.52e-15] upper ratio [62014.15473 +/- 3.17e-6]
+CHECKED propagation 30 30 12034 12995551 (-151, 29, 0, 0) 0.9654865967023587 bound [-0.189000000 +/- 3e-14]
+
+circle [1.120000 +/- 3e-11] PASS
+circle [1.001000 +/- 3e-11] PASS
+sector and derivative PASS
+finite columns through 470 bound [1.60195565e-5 +/- 6.86e-15]
+analytic tails and contraction PASS
+rho,s [3.57902215471186371696890427 +/- 4.05e-27] [0.782007763092403359559698486 +/- 2.54e-28]
+MAP PASS 32
+degree 32 C times ratio [14855.71832 +/- 2.09e-6] min B [1.349218822e-5 +/- 4.17e-15] upper ratio [74116.96186 +/- 1.37e-6]
+CHECKED propagation 32 32 13371 16257845 (-159, 29, 0, 0) 0.9720704667605046 bound [-0.201600000 +/- 3e-14]
+
+circle 0.56 passed
+circle 0.505 passed
+sector passed
+finite inverse and columns through 320 passed, error below [1.601956e-5 +/- 3.51e-12]
+analytic tails passed
+disk 0.65 polynomial errors 9.84890021842169e-16 1.3970828266482876e-13
+disk 0.68 polynomial errors 9.258093035172405e-14 1.405213981072581e-11
+disk 0.7 polynomial errors 1.8554655371048248e-12 2.7455011098708385e-10
+parameters [3.57902215471186371696890427 +/- 4.05e-27] [0.782007763092403359559698486 +/- 2.54e-28]
+MAP PASS
+Arb precision 144
+lambda [0.79956385224954 +/- 1.48e-15]
+beta [0.88365471665073 +/- 2.78e-15]
+C [7.8812716053051 +/- 3.66e-14]
+log area [22.487659416556 +/- 1.94e-13]
+Z lower [14.519124165112 +/- 4.33e-13]
+Z upper [24.441928084109 +/- 2.99e-13]
+H lower [29.937746685720 +/- 4.79e-13]
+H upper [58.223112058004 +/- 3.90e-13]
+excess upper [2.4717025601956 +/- 1.46e-14]
+Y lower [3.7985934484948 +/- 3.70e-14]
+J lower [0.011057424069160 +/- 1.87e-16]
+B lower [9.0676458781770e-5 +/- 7.22e-20]
+A exponential prefactor upper [22.252203052992 +/- 3.19e-13]
+ratio exponential prefactor upper [9510.6635941088 +/- 2.14e-11]
+rounded ratio bound N=92 [0.96997825763610 +/- 3.84e-15]
+rounded ratio bound N=100 [0.43583932571985 +/- 4.58e-15]
+rounded ratio bound N=120 [0.058984438591951 +/- 1.87e-16]
+rounded ratio bound N=150 [0.0029366622768175 +/- 2.76e-17]
+SCALAR PASS
+CHECKED drift_v3 32 32 9826 10060608 (-164, 28, 0, 0) 0.9768392889189914 bound [-0.232600000 +/- 3e-14]
+
+circle [1.120000 +/- 3e-11] PASS
+circle [1.001000 +/- 3e-11] PASS
+sector and derivative PASS
+finite columns through 800 bound [2.44197582e-6 +/- 4.94e-15]
+analytic tails and contraction PASS
+rho,s [3.60456864230949383075369601 +/- 3.48e-27] [0.791101804431859328911344552 +/- 4.48e-28]
+MAP PASS 34
+degree 34 C times ratio [4444481.138 +/- 3.57e-4] min B [4.298867642e-8 +/- 7.10e-19] upper ratio [23261939.73 +/- 6.75e-4]
+CHECKED returns 34 34 14791 20114361 (-172, 29, 0, 0) 0.9852097905176106 bound [-0.00106250000 +/- 3e-16]
+
+circle [1.120000 +/- 3e-11] PASS
+circle [1.001000 +/- 3e-11] PASS
+sector and derivative PASS
+finite columns through 800 bound [4.36709725e-6 +/- 3.70e-15]
+analytic tails and contraction PASS
+rho,s [3.62817440887444847252435657 +/- 3.24e-27] [0.799349398309281278877353040 +/- 4.28e-29]
+MAP PASS 36
+degree 36 C times ratio [4312976.037 +/- 5.24e-5] min B [4.232570668e-8 +/- 2.79e-18] upper ratio [23626303.69 +/- 4.42e-4]
+CHECKED returns 36 36 16115 24364347 (-179, 28, 0, 0) 0.9898707377336978 bound [-0.00112500000 +/- 3e-16]
+
+circle [1.120000 +/- 3e-11] PASS
+circle [1.001000 +/- 3e-11] PASS
+sector and derivative PASS
+finite columns through 800 bound [7.45055944e-6 +/- 4.33e-15]
+analytic tails and contraction PASS
+rho,s [3.65005430847524093641186677 +/- 2.40e-27] [0.806865526457882575339451492 +/- 3.66e-28]
+MAP PASS 38
+degree 38 C times ratio [5025447.047 +/- 3.24e-4] min B [3.477946508e-8 +/- 1.24e-18] upper ratio [28752598.63 +/- 1.35e-3]
+CHECKED returns 38 38 17163 28694866 (-190, 30, 0, 0) 0.9902423613055548 bound [-0.00118750000 +/- 3e-16]
+
+circle [1.120000 +/- 3e-11] PASS
+circle [1.001000 +/- 3e-11] PASS
+sector and derivative PASS
+finite columns through 800 bound [2.68664163e-5 +/- 4.73e-14]
+analytic tails and contraction PASS
+rho,s [3.67039263352295804389276174 +/- 6.56e-29] [0.813744965074961856804548334 +/- 4.21e-29]
+MAP PASS 40
+degree 40 C times ratio [4761289.585 +/- 4.50e-4] min B [3.521408676e-8 +/- 2.67e-18] upper ratio [28397726.36 +/- 2.75e-3]
+CHECKED returns 40 40 18487 34014296 (-196, 32, 0, 0) 0.9904325326854092 bound [-0.00125000000 +/- 3e-16]
+
+circle [1.120000 +/- 3e-11] PASS
+circle [1.001000 +/- 3e-11] PASS
+sector and derivative PASS
+finite columns through 800 bound [4.06463802e-5 +/- 6.37e-15]
+analytic tails and contraction PASS
+rho,s [3.68934829995533429139337067 +/- 3.68e-27] [0.820066583716163601676797972 +/- 4.96e-28]
+MAP PASS 42
+degree 42 C times ratio [4728404.667 +/- 3.63e-4] min B [3.407414460e-8 +/- 1.0e-21] upper ratio [29347765.34 +/- 3.47e-3]
+CHECKED returns 42 42 20174 40668850 (-204, 32, 0, 0) 0.9940078009809908 bound [-0.00131250000 +/- 3e-16]
+
+circle [1.120000 +/- 3e-11] PASS
+circle [1.001000 +/- 3e-11] PASS
+sector and derivative PASS
+finite columns through 800 bound [5.89018272e-5 +/- 6.65e-15]
+analytic tails and contraction PASS
+rho,s [3.70705903842562362739411866 +/- 3.13e-27] [0.825896582087316225021177076 +/- 4.65e-28]
+MAP PASS 44
+degree 44 C times ratio [4552241.492 +/- 3.87e-4] min B [3.406475783e-8 +/- 2.27e-18] upper ratio [29355852.31 +/- 2.94e-3]
+CHECKED returns 44 44 21622 47566329 (-208, 32, 0, 0) 0.9952199666552624 bound [-0.00137500000 +/- 3e-16]
+
+circle [1.120000 +/- 3e-11] PASS
+circle [1.001000 +/- 3e-11] PASS
+sector and derivative PASS
+finite columns through 800 bound [8.41059184e-5 +/- 8.89e-15]
+analytic tails and contraction PASS
+rho,s [3.72364479638736195437318101 +/- 1.69e-28] [0.831290960884617541369114163 +/- 6.23e-29]
+MAP PASS 46
+degree 46 C times ratio [4649039.459 +/- 4.98e-5] min B [3.215109422e-8 +/- 1.62e-18] upper ratio [31103140.48 +/- 5.00e-3]
+CHECKED returns 46 46 23392 55951445 (-219, 32, 0, 0) 0.9933634727244267 bound [-0.00143750000 +/- 3e-16]
+
+circle [1.120000 +/- 3e-11] PASS
+circle [1.001000 +/- 3e-11] PASS
+sector and derivative PASS
+finite columns through 800 bound [0.000115057932 +/- 4.37e-13]
+analytic tails and contraction PASS
+rho,s [3.73921051332471384638129802 +/- 1.74e-27] [0.836297431537624700383142895 +/- 3.56e-28]
+MAP PASS 48
+degree 48 C times ratio [4842750.106 +/- 2.25e-4] min B [2.979093539e-8 +/- 2.31e-18] upper ratio [33567257.52 +/- 2.53e-3]
+CHECKED returns 48 48 25305 65588181 (-228, 32, 0, 0) 0.995086741208862 bound [-0.00150000000 +/- 3e-16]
+
+circle [1.120000 +/- 3e-11] PASS
+circle [1.001000 +/- 3e-11] PASS
+sector and derivative PASS
+finite columns through 800 bound [0.000157064360 +/- 1.51e-13]
+analytic tails and contraction PASS
+rho,s [3.75384839659631037897109333 +/- 3.65e-27] [0.840956909051831667217606736 +/- 4.11e-28]
+MAP PASS 50
+degree 50 C times ratio [4548560.292 +/- 1.88e-4] min B [3.065244786e-8 +/- 2.03e-18] upper ratio [32623821.90 +/- 4.90e-3]
+CHECKED returns 50 50 26140 73189482 (0, 19, 0, 1) 0.9951914117955208 bound [-0.00156250000 +/- 3e-16]
+
+circle [1.120000 +/- 3e-11] PASS
+circle [1.001000 +/- 3e-11] PASS
+sector and derivative PASS
+finite columns through 800 bound [0.000206483997 +/- 3.69e-13]
+analytic tails and contraction PASS
+rho,s [3.76763979781173967103865096 +/- 1.77e-27] [0.845304691068468753291553087 +/- 3.08e-28]
+MAP PASS 52
+degree 52 C times ratio [4469385.321 +/- 2.92e-4] min B [3.018293781e-8 +/- 2.55e-18] upper ratio [33131301.08 +/- 7.37e-4]
+CHECKED returns 52 52 28104 84758990 (-200, 96, 0, 0) 0.9961817089656226 bound [-0.00162500000 +/- 3e-16]
+
+circle [1.120000 +/- 3e-11] PASS
+circle [1.001000 +/- 3e-11] PASS
+sector and derivative PASS
+finite columns through 800 bound [0.000270150820 +/- 2.46e-13]
+analytic tails and contraction PASS
+rho,s [3.78065676814275623673320057 +/- 1.92e-27] [0.849371397952422514585222981 +/- 3.65e-28]
+MAP PASS 54
+degree 54 C times ratio [5471787.297 +/- 9.94e-5] min B [2.387938423e-8 +/- 4.62e-18] upper ratio [41877126.75 +/- 3.42e-3]
+CHECKED returns 54 54 30021 97265201 (-158, 106, 0, 0) 0.997177852858989 bound [-0.00168750000 +/- 3e-16]
+
+circle [1.120000 +/- 3e-11] PASS
+circle [1.001000 +/- 3e-11] PASS
+sector and derivative PASS
+finite columns through 800 bound [0.000343224889 +/- 1.59e-13]
+analytic tails and contraction PASS
+rho,s [3.79296335426434789942469998 +/- 4.84e-28] [0.853183728902739026530689474 +/- 4.04e-28]
+MAP PASS 56
+degree 56 C times ratio [5704153.658 +/- 1.09e-4] min B [2.220986891e-8 +/- 2.69e-18] upper ratio [45025029.37 +/- 4.40e-3]
+CHECKED returns 56 56 32262 112010660 (8, 9, 0, 1) 0.9978509324555125 bound [-0.00175000000 +/- 3e-16]
+
+circle [1.120000 +/- 3e-11] PASS
+circle [1.001000 +/- 3e-11] PASS
+sector and derivative PASS
+finite columns through 800 bound [0.000634986452 +/- 2.15e-15]
+analytic tails and contraction PASS
+rho,s [3.80461668366665462358548905 +/- 2.54e-27] [0.856765075005127566953575759 +/- 3.30e-28]
+MAP PASS 58
+degree 58 C times ratio [5534131.787 +/- 9.27e-5] min B [2.221705451e-8 +/- 3.87e-18] upper ratio [45010467.04 +/- 3.50e-3]
+CHECKED returns 58 58 34167 126824717 (-8, 9, 0, 1) 0.9983942284620427 bound [-0.00181250000 +/- 3e-16]
+
+circle [1.120000 +/- 3e-11] PASS
+circle [1.001000 +/- 3e-11] PASS
+sector and derivative PASS
+finite columns through 800 bound [0.000777099721 +/- 3.42e-13]
+analytic tails and contraction PASS
+rho,s [3.81566787802153143396147013 +/- 2.48e-27] [0.860136020014803105983664851 +/- 1.22e-28]
+MAP PASS 60
+degree 60 C times ratio [6079832.996 +/- 1.25e-4] min B [1.964407709e-8 +/- 2.06e-18] upper ratio [50905929.33 +/- 4.15e-4]
+CHECKED returns 60 60 36259 143582290 (-7, 8, 0, 1) 0.9995076629554422 bound [-0.00187500000 +/- 3e-16]
+
+circle [1.120000 +/- 3e-11] PASS
+circle [1.001000 +/- 3e-11] PASS
+sector and derivative PASS
+finite columns through 800 bound [0.000939034127 +/- 4.25e-13]
+analytic tails and contraction PASS
+rho,s [3.82616282545689869655728243 +/- 3.85e-27] [0.863314752275626480554489202 +/- 3.78e-28]
+MAP PASS 62
+degree 62 C times ratio [7569530.441 +/- 1.75e-4] min B [1.533935604e-8 +/- 4.32e-18] upper ratio [65191784.92 +/- 3.42e-3]
+CHECKED returns 62 62 37878 159690110 (2, 24, 0, 1) 0.9998926070732571 bound [-0.00193750000 +/- 3e-16]
+
+circle [1.120000 +/- 3e-11] PASS
+circle [1.001000 +/- 3e-11] PASS
+sector and derivative PASS
+finite columns through 800 bound [0.000939034127 +/- 4.25e-13]
+analytic tails and contraction PASS
+rho,s [3.82616282545689869655728243 +/- 3.85e-27] [0.863314752275626480554489202 +/- 3.78e-28]
+MAP PASS 62
+tail [0.002687973019 +/- 2.79e-14] [-0.03935351682595312936706768456497 +/- 5.91e-33] [0.04085515199385093660949658964052 +/- 4.21e-33]
+value errors [1.1735366539783562334680967304961e-14 +/- 8.25e-46]
+bounds [12350.6191245608268391377519647478 +/- 3.90e-29] [208645270.10994080747028260514 +/- 5.29e-21]
+MARGIN PASS 64 62
+tail [0.002687973019 +/- 2.79e-14] [-0.03935351682595312936706768456497 +/- 5.91e-33] [0.04085515199385093660949658964052 +/- 4.21e-33]
+CHECKED common 64 62 59632 229219973 (-356, 40, 0, 0) 0.9970415668757888 bound [-0.000968750000 +/- 3e-17]
+
+circle [1.120000 +/- 3e-11] PASS
+circle [1.001000 +/- 3e-11] PASS
+sector and derivative PASS
+finite columns through 930 bound [0.000576298444 +/- 3.55e-13]
+analytic tails and contraction PASS
+rho,s [3.83614283647147721574675957 +/- 1.67e-27] [0.866317405740535316170119627 +/- 3.42e-28]
+MAP PASS 64
+tail [0.002570181448 +/- 3.65e-13] [-0.04000000000000000000000000000000 +/- 1.12e-33] [0.04000000000000000000000000000000 +/- 9.53e-34]
+value errors [1.0416182578348276067048097171270e-14 +/- 5.93e-46]
+bounds [12249.0289864045777975997571863019 +/- 2.28e-29] [206359542.40259066835077021391 +/- 3.00e-21]
+MARGIN PASS 64 64
+tail [0.002570181448 +/- 3.65e-13] [-0.04000000000000000000000000000000 +/- 1.12e-33] [0.04000000000000000000000000000000 +/- 9.53e-34]
+CHECKED common 64 64 59632 244247237 (-359, 40, 0, 0) 0.9973460484589508 bound [-0.00100000000 +/- 3e-16]
+
+circle [1.120000 +/- 3e-11] PASS
+circle [1.001000 +/- 3e-11] PASS
+sector and derivative PASS
+finite columns through 800 bound [0.000576298444 +/- 3.55e-13]
+analytic tails and contraction PASS
+rho,s [3.83614283647147721574675957 +/- 1.67e-27] [0.866317405740535316170119627 +/- 3.42e-28]
+MAP PASS 64
+Arb precision 160 degree 64
+lambda [0.88702734932174 +/- 3.90e-15]
+beta [0.93250621403699 +/- 1.83e-15]
+C [19.032516392808 +/- 8.54e-14]
+log area [24.103196306360 +/- 1.92e-13]
+Z lower [18.771588157917 +/- 1.88e-13]
+Z upper [25.128712714382 +/- 2.51e-13]
+H lower [36.248767474179 +/- 4.81e-13]
+H upper [62.013203374932 +/- 4.82e-13]
+excess upper [1.0407127591122 +/- 4.70e-14]
+Y lower [1.9045704060382 +/- 3.54e-14]
+J lower [0.0011518101959013 +/- 4.89e-17]
+B lower [5.1782617115417e-6 +/- 4.12e-21]
+A exponential prefactor upper [51.499068078812 +/- 4.23e-14]
+ratio exponential prefactor upper [228170.24883090 +/- 3.46e-9]
+drift upper [-0.10025083647089 +/- 4.36e-15]
+SCALAR PASS
+ROUNDED BOUNDS PASS
+CHECKED drift_v3 64 64 39903 163438974 (2179, 48, 6, 0) 0.9937154377122281 bound [-0.100250000 +/- 3e-14]
+
+circle [1.120000 +/- 3e-11] PASS
+circle [1.001000 +/- 3e-11] PASS
+sector and derivative PASS
+finite columns through 930 bound [0.000697935021 +/- 1.74e-13]
+analytic tails and contraction PASS
+rho,s [3.84564520341740485497766254 +/- 3.01e-27] [0.869158344005581468166912226 +/- 6.59e-29]
+MAP PASS 66
+tail [0.002461585079 +/- 3.89e-13] [-0.04059446056371899280319312135977 +/- 1.92e-33] [0.03920786406180842861518418489060 +/- 5.02e-33]
+value errors [9.503412790375226560964758455224e-15 +/- 4.98e-46]
+bounds [12153.9472911874365123435017087458 +/- 6.22e-29] [204221292.68968465783408390133 +/- 1.53e-21]
+MARGIN PASS 64 66
+tail [0.002461585079 +/- 3.89e-13] [-0.04059446056371899280319312135977 +/- 1.92e-33] [0.03920786406180842861518418489060 +/- 5.02e-33]
+CHECKED common 64 66 59632 259751557 (-360, 41, 0, 0) 0.9972582088963178 bound [-0.00103125000 +/- 3e-16]
+
+circle [1.120000 +/- 3e-11] PASS
+circle [1.001000 +/- 3e-11] PASS
+sector and derivative PASS
+finite columns through 930 bound [0.000697935021 +/- 1.74e-13]
+analytic tails and contraction PASS
+rho,s [3.84564520341740485497766254 +/- 3.01e-27] [0.869158344005581468166912226 +/- 6.59e-29]
+MAP PASS 66
+tail [0.002461585079 +/- 3.89e-13] [-0.03944948221033207102815591028406 +/- 3.53e-33] [0.04073895901690291505868339400841 +/- 3.53e-33]
+value errors [9.503412790375226560964758455224e-15 +/- 4.98e-46]
+bounds [11822.0994373098790630183345115416 +/- 2.28e-29] [198645293.709969548268340127107 +/- 9.65e-22]
+MARGIN PASS 68 66
+tail [0.002461585079 +/- 3.89e-13] [-0.03944948221033207102815591028406 +/- 3.53e-33] [0.04073895901690291505868339400841 +/- 3.53e-33]
+CHECKED common 68 66 81978 357088783 (-419, 47, 0, 0) 0.9965104082350219 bound [-0.00103125000 +/- 3e-16]
+
+circle [1.120000 +/- 3e-11] PASS
+circle [1.001000 +/- 3e-11] PASS
+sector and derivative PASS
+finite columns through 930 bound [0.00110712759 +/- 2.86e-12]
+analytic tails and contraction PASS
+rho,s [3.85470367968793377349955184 +/- 4.32e-27] [0.871850398221441139992318916 +/- 5.85e-29]
+MAP PASS 68
+tail [0.002361194886 +/- 2.24e-14] [-0.04000000000000000000000000000000 +/- 1.12e-33] [0.04000000000000000000000000000000 +/- 9.54e-34]
+value errors [1.0289891104122918782647073936291e-14 +/- 7.79e-46]
+bounds [11735.2537067074101496742832505632 +/- 5.22e-29] [196693748.468001644313458011026 +/- 7.87e-22]
+MARGIN PASS 68 68
+tail [0.002361194886 +/- 2.24e-14] [-0.04000000000000000000000000000000 +/- 1.12e-33] [0.04000000000000000000000000000000 +/- 9.54e-34]
+CHECKED common 68 68 81978 379058887 (-423, 49, 0, 0) 0.9961594365383543 bound [-0.00106250000 +/- 3e-16]
+
+circle [1.120000 +/- 3e-11] PASS
+circle [1.001000 +/- 3e-11] PASS
+sector and derivative PASS
+finite columns through 930 bound [0.00129770009 +/- 4.35e-12]
+analytic tails and contraction PASS
+rho,s [3.86334889174292403570849626 +/- 2.86e-28] [0.874405067432049461445999626 +/- 3.41e-28]
+MAP PASS 70
+tail [0.002268154491 +/- 3.21e-13] [-0.04050845854374272861861081246329 +/- 2.62e-33] [0.03931252139263386857632897454387 +/- 1.58e-33]
+value errors [1.1179481023918898098498359700805e-14 +/- 5.60e-46]
+bounds [11653.6340449196100316214311227479 +/- 4.58e-29] [194860481.794717441277827170431 +/- 7.81e-22]
+MARGIN PASS 68 70
+tail [0.002268154491 +/- 3.21e-13] [-0.04050845854374272861861081246329 +/- 2.62e-33] [0.03931252139263386857632897454387 +/- 1.58e-33]
+CHECKED common 68 70 81978 401684815 (-422, 48, 0, 0) 0.9964599201251279 bound [-0.00109375000 +/- 3e-16]
+
+circle [1.120000 +/- 3e-11] PASS
+circle [1.001000 +/- 3e-11] PASS
+sector and derivative PASS
+finite columns through 930 bound [0.00151563959 +/- 4.13e-12]
+analytic tails and contraction PASS
+rho,s [3.87160869471146641622787208 +/- 1.31e-27] [0.876832688118026147711636243 +/- 3.19e-29]
+MAP PASS 72
+tail [0.002181719134 +/- 3.46e-13] [-0.04097902624344969883263031078418 +/- 2.93e-33] [0.03867166128503685453339169287788 +/- 5.25e-33]
+value errors [1.239526138945010428854311525620e-14 +/- 9.35e-46]
+bounds [11576.7810275852904964811846736119 +/- 3.50e-29] [193135046.403242626664606258769 +/- 7.65e-22]
+MARGIN PASS 68 72
+tail [0.002181719134 +/- 3.46e-13] [-0.04097902624344969883263031078418 +/- 2.93e-33] [0.03867166128503685453339169287788 +/- 5.25e-33]
+CHECKED common 68 72 81978 424966567 (-423, 49, 0, 0) 0.9963998752914439 bound [-0.00112500000 +/- 3e-16]
+
+circle [1.120000 +/- 3e-11] PASS
+circle [1.001000 +/- 3e-11] PASS
+sector and derivative PASS
+finite columns through 930 bound [0.00178621137 +/- 3.10e-12]
+analytic tails and contraction PASS
+rho,s [3.87950848039499312755671947 +/- 2.10e-27] [0.879142578354776263103600570 +/- 1.75e-28]
+MAP PASS 74
+tail [0.002101238452 +/- 3.55e-13] [-0.0400000000000000000000000000000000 +/- 1.74e-35] [0.0400000000000000000000000000000000 +/- 1.74e-35]
+CHECKED weighted 74 74 78398 429300252 (-422, 49, 0, 0) 0.9975635063567329 bound [-0.0231250000 +/- 3e-15]
+
+circle [1.120000 +/- 3e-11] PASS
+circle [1.001000 +/- 3e-11] PASS
+sector and derivative PASS
+finite columns through 1300 bound [0.00205470177 +/- 4.67e-12]
+analytic tails and contraction PASS
+rho,s [3.88707144495299338811439084 +/- 2.72e-27] [0.881343160931339441234969358 +/- 4.76e-28]
+MAP PASS 76
+tail [0.002026142305 +/- 1.90e-13] [-0.0400000000000000000000000000000000 +/- 1.74e-35] [0.0400000000000000000000000000000000 +/- 1.74e-35]
+CHECKED weighted 76 76 101849 588270469 (-482, 56, 0, 0) 0.9964946285140066 bound [-0.0237500000 +/- 3e-15]
+
+circle [1.120000 +/- 3e-11] PASS
+circle [1.001000 +/- 3e-11] PASS
+sector and derivative PASS
+finite columns through 1500 bound [0.00163745724 +/- 7.91e-13]
+analytic tails and contraction PASS
+rho,s [3.89431882230775796944345159 +/- 6.40e-29] [0.883442068942743744093092848 +/- 2.19e-28]
+MAP PASS 78
+tail [0.001955929035 +/- 4.48e-13] [-0.0400000000000000000000000000000000 +/- 1.74e-35] [0.0400000000000000000000000000000000 +/- 1.74e-35]
+CHECKED weighted 78 78 102194 621738932 (-484, 56, 0, 0) 0.996678610711707 bound [-0.0243750000 +/- 3e-15]
+
+circle [1.120000 +/- 3e-11] PASS
+circle [1.001000 +/- 3e-11] PASS
+sector and derivative PASS
+finite columns through 1500 bound [0.00187888204 +/- 3.51e-12]
+analytic tails and contraction PASS
+rho,s [3.90127008829309755453967025 +/- 4.96e-28] [0.885446236711446953960767149 +/- 1.91e-28]
+MAP PASS 80
+tail [0.001890155695 +/- 1.04e-13] [-0.0400000000000000000000000000000000 +/- 1.74e-35] [0.0400000000000000000000000000000000 +/- 1.74e-35]
+CHECKED weighted 80 80 102764 657680224 (-486, 54, 0, 0) 0.9973734904148895 bound [-0.0250000000 +/- 3e-15]
+
+circle [1.120000 +/- 3e-11] PASS
+circle [1.001000 +/- 3e-11] PASS
+sector and derivative PASS
+finite columns through 1500 bound [0.00212662662 +/- 2.99e-12]
+analytic tails and contraction PASS
+rho,s [3.90794313974698578670590977 +/- 7.5e-30] [0.887361978371877824505405340 +/- 4.04e-29]
+MAP PASS 82
+tail [0.001828429883 +/- 2.75e-13] [-0.0400000000000000000000000000000000 +/- 1.74e-35] [0.0400000000000000000000000000000000 +/- 1.74e-35]
+CHECKED weighted 82 82 103104 693261941 (-484, 52, 0, 0) 0.9975640088807398 bound [-0.0256250000 +/- 3e-15]
+
+circle [1.120000 +/- 3e-11] PASS
+circle [1.001000 +/- 3e-11] PASS
+sector and derivative PASS
+finite columns through 1650 bound [0.0110065081 +/- 2.61e-11]
+analytic tails and contraction PASS
+rho,s [4.00790831776391200536461359 +/- 4.75e-27] [0.915135521421478785983452854 +/- 8.95e-29]
+MAP PASS 126
+tail [0.001050915206 +/- 3.06e-13] [-0.03990369116660234124095637364789 +/- 3.16e-33] [0.04015850790952802399428210505385 +/- 5.88e-33]
+value errors [1.1744489863219725477606479620533e-14 +/- 9.19e-46]
+bounds [28806.0352986559852135848006245064 +/- 6.31e-29] [462917734.71874444278128414907 +/- 1.99e-21]
+MARGIN PASS 128 126
+tail [0.001050915206 +/- 3.06e-13] [-0.03990369116660234124095637364789 +/- 3.16e-33] [0.04015850790952802399428210505385 +/- 5.88e-33]
+CHECKED common 128 126 300499 4770696096 (-852, 69, 0, 0) 0.9981429549275782 bound [-0.00196875000 +/- 3e-16]
+
+circle [1.120000 +/- 3e-11] PASS
+circle [1.001000 +/- 3e-11] PASS
+sector and derivative PASS
+finite columns through 1650 bound [0.0117621685 +/- 3.88e-11]
+analytic tails and contraction PASS
+rho,s [4.01102442019616352565884527 +/- 2.21e-27] [0.915974437092522827917202863 +/- 6.34e-29]
+MAP PASS 128
+tail [0.001030613780 +/- 4.64e-13] [-0.04000000000000000000000000000000 +/- 1.49e-33] [0.04000000000000000000000000000000 +/- 1.30e-33]
+value errors [1.200391883572263381700827879120e-14 +/- 2.30e-45]
+bounds [28742.7240237237784075831067854865 +/- 7.07e-29] [461507223.19268487109369615956 +/- 1.91e-21]
+MARGIN PASS 128 128
+tail [0.001030613780 +/- 4.64e-13] [-0.04000000000000000000000000000000 +/- 1.49e-33] [0.04000000000000000000000000000000 +/- 1.30e-33]
+CHECKED common 128 128 300499 4923349588 (-857, 74, 0, 0) 0.9981274381421187 bound [-0.00200000000 +/- 3e-16]
+
+circle [1.120000 +/- 3e-11] PASS
+circle [1.001000 +/- 3e-11] PASS
+sector and derivative PASS
+finite columns through 1650 bound [0.0117621685 +/- 3.88e-11]
+analytic tails and contraction PASS
+rho,s [4.01102442019616352565884527 +/- 2.21e-27] [0.915974437092522827917202863 +/- 6.34e-29]
+MAP PASS 128
+Arb precision 160 degree 128
+lambda [0.93925125668211 +/- 2.93e-15]
+beta [0.96302851544774 +/- 1.87e-15]
+C [48.770575499286 +/- 9.12e-15]
+log area [25.202009703715 +/- 5.45e-14]
+Z lower [22.240695502435 +/- 4.53e-13]
+Z upper [25.732558937777 +/- 3.23e-13]
+H lower [43.086322571866 +/- 3.92e-13]
+H upper [65.990392741218 +/- 1.63e-13]
+excess upper [0.46366627937843 +/- 1.70e-15]
+Y lower [0.88344913158748 +/- 4.70e-15]
+J lower [0.00010763662877155 +/- 3.56e-19]
+B lower [2.5410570121132e-7 +/- 1.64e-21]
+A exponential prefactor upper [130.54867705940 +/- 1.26e-12]
+ratio exponential prefactor upper [5944622.6129701 +/- 1.74e-8]
+drift upper [-0.040020013343341 +/- 3.41e-16]
+SCALAR PASS
+ROUNDED BOUNDS PASS
+CHECKED drift_v3 128 128 296607 65614549 (-850, 74, 0, 0) 0.9984348645171306 bound [-0.0400200000 +/- 3e-15]
+
+COMPLETE 47

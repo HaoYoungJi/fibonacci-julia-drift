@@ -1,0 +1,25 @@
+{
+  "group_count": 8200,
+  "symmetry_expanded_square_count": 1759472,
+  "each_group_hull_and_exact_accepted_area_matches": true,
+  "total_group_area": "5543321/4194304",
+  "dependency_hash_checks": [
+    [
+      "threshold_work/kernel/E3_strip_complete_w6.json",
+      "threshold_work/loss/union_strip_L12.json"
+    ],
+    [
+      "threshold_work/kernel/E3_strip_complete_w6.json",
+      "threshold_work/kernel/E3_strip_w6_charts.json"
+    ],
+    [
+      "threshold_work/kernel/support_Ct5_strip_w6.json",
+      "threshold_work/kernel/E3_strip_complete_w6.json"
+    ],
+    [
+      "threshold_work/kernel/support_Ct5_strip_w6.json",
+      "threshold_work/kernel/E3_strip_w6_charts.json"
+    ]
+  ]
+}
+PASS all 8200 kernel weights and hulls

@@ -1,0 +1,171 @@
+{"status": "EXACT_REPLAY_PASS", "record": "headroom_work/physical_geometry/inner_sources_L8_V7.json"}
+{"status": "EXACT_REPLAY_PASS", "record": "headroom_work/physical_geometry/inner_sources_L9_V7.json"}
+{"status": "EXACT_REPLAY_PASS", "record": "headroom_work/physical_geometry/inner_sources_L10_V7.json"}
+{
+  "status": "SOURCE_CHAIN_REPLAY_PASS",
+  "seconds": 34.95179670798825,
+  "scope": "Complete exact source-cover replay relative to authenticated V-inner and conditional canonical proper physical map."
+}
+wave 0 candidates 305 status {'ENTRY': 289, 'LOCAL_EVALUATION_FAILURE': 1, 'OUTSIDE_SOURCE': 15}
+wave 1 candidates 247 status {'ENTRY': 235, 'LOCAL_EVALUATION_FAILURE': 3, 'OUTSIDE_SOURCE': 9}
+wave 2 candidates 235 status {'ENTRY': 220, 'LOCAL_EVALUATION_FAILURE': 5, 'OUTSIDE_SOURCE': 10}
+wave 3 candidates 221 status {'OUTSIDE_SOURCE': 35, 'ENTRY': 171, 'LOCAL_EVALUATION_FAILURE': 13, 'BUDGET': 2}
+wave 4 candidates 171 status {'OUTSIDE_SOURCE': 66, 'LOCAL_EVALUATION_FAILURE': 32, 'ENTRY': 73}
+wave 5 candidates 73 status {'OUTSIDE_SOURCE': 43, 'LOCAL_EVALUATION_FAILURE': 21, 'ENTRY': 9}
+wave 6 candidates 13 status {'OUTSIDE_SOURCE': 7, 'LOCAL_EVALUATION_FAILURE': 6}
+wave 7 candidates 0 status {}
+wave 8 candidates 0 status {}
+wave 9 candidates 0 status {}
+PASS: inherited full inner proof and every finite frontier test exactly replayed
+{'level': 8, 'selected_count': 32584, 'added_count': 997, 'upper_half_area_lower': '64981/32768', 'upper_half_area_gain': '1993/32768'}
+seconds 21.055370832968038
+{
+  "status": "REPLAY_PASS",
+  "level": 10,
+  "seconds": 8.527898249973077,
+  "branches": [
+    {
+      "branch": 0,
+      "selected_count": 573520,
+      "unattached_count": 0,
+      "area_lower": "35845/65536"
+    },
+    {
+      "branch": 1,
+      "selected_count": 64124,
+      "unattached_count": 0,
+      "area_lower": "16031/262144"
+    }
+  ]
+}
+{
+  "status": "FULL_SOURCE_AND_V_INNER_CHAIN_PASS",
+  "seconds": 64.76619608403416,
+  "scope": "Exact numerical geometry replay; inherited canonical identification/proper physical branches remain conditional."
+}
+{"status": "PASS", "radius": "139/100", "boundary_cells": 956, "minimum_left_margin": 1.87993101843228, "minimum_right_margin": 12.688051539743325, "seconds": 2.6910239579738118}
+{"column": 0, "statuses": {}, "chart_count": 0}
+{"column": 16, "statuses": {}, "chart_count": 0}
+{"column": 32, "statuses": {}, "chart_count": 0}
+{"column": 48, "statuses": {}, "chart_count": 0}
+{"column": 64, "statuses": {}, "chart_count": 0}
+{"column": 80, "statuses": {}, "chart_count": 0}
+{"column": 96, "statuses": {}, "chart_count": 0}
+{"column": 112, "statuses": {}, "chart_count": 0}
+{"column": 128, "statuses": {"ACCEPTED": 16}, "chart_count": 66}
+{"column": 144, "statuses": {"ACCEPTED": 353}, "chart_count": 625}
+{"column": 160, "statuses": {"ACCEPTED": 831}, "chart_count": 1268}
+{"column": 176, "statuses": {"ACCEPTED": 1528}, "chart_count": 1887}
+{"column": 192, "statuses": {"ACCEPTED": 2422}, "chart_count": 2743}
+{"selected_count": 14840, "unattached_full_count": 0, "upper_half_area_lower": "29543/8192", "statuses": {"ACCEPTED": 2436}}
+PASS seconds 11.652753875008784
+{"wave": 0, "candidates": 268, "statuses": {"ENTRY": 268}}
+{"wave": 1, "candidates": 268, "statuses": {"ENTRY": 268}}
+{"wave": 2, "candidates": 268, "statuses": {"ENTRY": 268}}
+{"wave": 3, "candidates": 265, "statuses": {"ENTRY": 240, "CONNECTED_DISK_DOMAIN": 4, "OUTSIDE_PROVED_SOURCE": 21}}
+{"wave": 4, "candidates": 239, "statuses": {"ENTRY": 168, "OUTSIDE_PROVED_SOURCE": 62, "CONNECTED_DISK_DOMAIN": 9}}
+{"wave": 5, "candidates": 169, "statuses": {"ENTRY": 94, "OUTSIDE_PROVED_SOURCE": 61, "CONNECTED_DISK_DOMAIN": 14}}
+{"wave": 6, "candidates": 98, "statuses": {"ENTRY": 52, "OUTSIDE_PROVED_SOURCE": 37, "CONNECTED_DISK_DOMAIN": 9}}
+{"wave": 7, "candidates": 54, "statuses": {"ENTRY": 48, "OUTSIDE_PROVED_SOURCE": 5, "CONNECTED_DISK_DOMAIN": 1}}
+{"wave": 8, "candidates": 51, "statuses": {"ENTRY": 45, "OUTSIDE_PROVED_SOURCE": 5, "CONNECTED_DISK_DOMAIN": 1}}
+{"wave": 9, "candidates": 47, "statuses": {"ENTRY": 42, "OUTSIDE_PROVED_SOURCE": 5}}
+{"wave": 10, "candidates": 45, "statuses": {"ENTRY": 40, "CONNECTED_DISK_DOMAIN": 1, "OUTSIDE_PROVED_SOURCE": 4}}
+{"wave": 11, "candidates": 41, "statuses": {"ENTRY": 35, "CONNECTED_DISK_DOMAIN": 2, "OUTSIDE_PROVED_SOURCE": 4}}
+{"wave": 12, "candidates": 36, "statuses": {"OUTSIDE_PROVED_SOURCE": 4, "ENTRY": 31, "CONNECTED_DISK_DOMAIN": 1}}
+{"wave": 13, "candidates": 31, "statuses": {"ENTRY": 31}}
+{"wave": 14, "candidates": 32, "statuses": {"CONNECTED_DISK_DOMAIN": 1, "ENTRY": 31}}
+{"wave": 15, "candidates": 32, "statuses": {"ENTRY": 32}}
+{"wave": 16, "candidates": 33, "statuses": {"OUTSIDE_PROVED_SOURCE": 1, "ENTRY": 32}}
+{"wave": 17, "candidates": 33, "statuses": {"OUTSIDE_PROVED_SOURCE": 1, "ENTRY": 32}}
+{"wave": 18, "candidates": 33, "statuses": {"OUTSIDE_PROVED_SOURCE": 1, "ENTRY": 32}}
+{"wave": 19, "candidates": 33, "statuses": {"OUTSIDE_PROVED_SOURCE": 1, "ENTRY": 32}}
+{"wave": 20, "candidates": 33, "statuses": {"OUTSIDE_PROVED_SOURCE": 1, "ENTRY": 32}}
+{"wave": 21, "candidates": 33, "statuses": {"ENTRY": 33}}
+{"wave": 22, "candidates": 34, "statuses": {"OUTSIDE_PROVED_SOURCE": 2, "ENTRY": 32}}
+{"wave": 23, "candidates": 33, "statuses": {"OUTSIDE_PROVED_SOURCE": 1, "ENTRY": 32}}
+{"wave": 24, "candidates": 33, "statuses": {"OUTSIDE_PROVED_SOURCE": 2, "ENTRY": 31}}
+{"wave": 25, "candidates": 32, "statuses": {"OUTSIDE_PROVED_SOURCE": 1, "ENTRY": 31}}
+{"wave": 26, "candidates": 32, "statuses": {"OUTSIDE_PROVED_SOURCE": 3, "ENTRY": 29}}
+{"wave": 27, "candidates": 29, "statuses": {"ENTRY": 26, "OUTSIDE_PROVED_SOURCE": 3}}
+{"wave": 28, "candidates": 26, "statuses": {"OUTSIDE_PROVED_SOURCE": 6, "ENTRY": 19, "CONNECTED_DISK_DOMAIN": 1}}
+{"wave": 29, "candidates": 19, "statuses": {"ENTRY": 18, "OUTSIDE_PROVED_SOURCE": 1}}
+{"wave": 30, "candidates": 18, "statuses": {"ENTRY": 14, "OUTSIDE_PROVED_SOURCE": 4}}
+{"wave": 31, "candidates": 15, "statuses": {"OUTSIDE_PROVED_SOURCE": 15}}
+{"selected_count": 34702, "added_count": 2118, "upper_half_area_lower": "69211/32768", "upper_half_area_gain": "2115/16384"}
+PASS seconds 11.947963916987646
+{"wave": 0, "candidates": 295, "statuses": {"ENTRY": 281, "W_SOURCE_UNKNOWN": 14}, "chart_count": 23}
+{"wave": 1, "candidates": 277, "statuses": {"ENTRY": 84, "W_SOURCE_UNKNOWN": 193}, "chart_count": 50}
+{"wave": 2, "candidates": 91, "statuses": {"ENTRY": 23, "W_SOURCE_UNKNOWN": 68}, "chart_count": 59}
+{"wave": 3, "candidates": 26, "statuses": {"ENTRY": 14, "W_SOURCE_UNKNOWN": 12}, "chart_count": 61}
+{"wave": 4, "candidates": 15, "statuses": {"ENTRY": 12, "W_SOURCE_UNKNOWN": 3}, "chart_count": 61}
+{"wave": 5, "candidates": 12, "statuses": {"W_SOURCE_UNKNOWN": 1, "ENTRY": 11}, "chart_count": 61}
+{"wave": 6, "candidates": 12, "statuses": {"W_SOURCE_UNKNOWN": 2, "ENTRY": 10}, "chart_count": 61}
+{"wave": 7, "candidates": 10, "statuses": {"ENTRY": 10}, "chart_count": 61}
+{"wave": 8, "candidates": 11, "statuses": {"W_SOURCE_UNKNOWN": 1, "ENTRY": 10}, "chart_count": 61}
+{"wave": 9, "candidates": 11, "statuses": {"W_SOURCE_UNKNOWN": 1, "ENTRY": 10}, "chart_count": 61}
+{"wave": 10, "candidates": 11, "statuses": {"W_SOURCE_UNKNOWN": 1, "ENTRY": 10}, "chart_count": 61}
+{"wave": 11, "candidates": 11, "statuses": {"W_SOURCE_UNKNOWN": 2, "ENTRY": 9}, "chart_count": 61}
+{"wave": 12, "candidates": 9, "statuses": {"ENTRY": 8, "W_SOURCE_UNKNOWN": 1}, "chart_count": 61}
+{"wave": 13, "candidates": 8, "statuses": {"ENTRY": 5, "W_SOURCE_UNKNOWN": 3}, "chart_count": 62}
+{"wave": 14, "candidates": 5, "statuses": {"ENTRY": 5}, "chart_count": 62}
+{"wave": 15, "candidates": 6, "statuses": {"W_SOURCE_UNKNOWN": 3, "ENTRY": 3}, "chart_count": 62}
+{"wave": 16, "candidates": 3, "statuses": {"ENTRY": 2, "W_SOURCE_UNKNOWN": 1}, "chart_count": 62}
+{"wave": 17, "candidates": 2, "statuses": {"ENTRY": 2}, "chart_count": 62}
+{"wave": 18, "candidates": 3, "statuses": {"ENTRY": 2, "W_SOURCE_UNKNOWN": 1}, "chart_count": 62}
+{"wave": 19, "candidates": 3, "statuses": {"W_SOURCE_UNKNOWN": 3}, "chart_count": 62}
+{"selected_count": 35213, "added_count": 511, "upper_half_area_lower": "35115/16384", "upper_half_area_gain": "1019/32768"}
+PASS seconds 9.77079495799262
+{"wave": 0, "candidates": 752, "statuses": {"ENTRY": 743, "W_SOURCE_UNKNOWN": 9}, "chart_count": 53}
+{"wave": 1, "candidates": 612, "statuses": {"ENTRY": 510, "W_SOURCE_UNKNOWN": 102}, "chart_count": 135}
+{"wave": 2, "candidates": 505, "statuses": {"ENTRY": 211, "W_SOURCE_UNKNOWN": 294}, "chart_count": 187}
+{"wave": 3, "candidates": 228, "statuses": {"W_SOURCE_UNKNOWN": 191, "ENTRY": 37}, "chart_count": 204}
+{"wave": 4, "candidates": 51, "statuses": {"W_SOURCE_UNKNOWN": 47, "ENTRY": 4}, "chart_count": 206}
+{"wave": 5, "candidates": 5, "statuses": {"ENTRY": 4, "W_SOURCE_UNKNOWN": 1}, "chart_count": 206}
+{"wave": 6, "candidates": 5, "statuses": {"W_SOURCE_UNKNOWN": 2, "ENTRY": 3}, "chart_count": 206}
+{"wave": 7, "candidates": 4, "statuses": {"W_SOURCE_UNKNOWN": 2, "ENTRY": 2}, "chart_count": 207}
+{"wave": 8, "candidates": 3, "statuses": {"W_SOURCE_UNKNOWN": 2, "ENTRY": 1}, "chart_count": 207}
+{"wave": 9, "candidates": 2, "statuses": {"W_SOURCE_UNKNOWN": 2}, "chart_count": 207}
+{"selected_count": 142171, "added_count": 1515, "upper_half_area_lower": "70987/32768", "upper_half_area_gain": "757/32768"}
+PASS seconds 21.915064540982712
+{
+  "status": "REPLAY_PASS",
+  "level": 10,
+  "seconds": 13.767862875014544,
+  "branches": [
+    {
+      "branch": 0,
+      "selected_count": 596456,
+      "unattached_count": 0,
+      "area_lower": "74557/131072"
+    },
+    {
+      "branch": 1,
+      "selected_count": 70336,
+      "unattached_count": 0,
+      "area_lower": "1099/16384"
+    }
+  ]
+}
+{
+  "status": "REPLAY_PASS",
+  "level": 10,
+  "seconds": 19.91602912498638,
+  "branches": [
+    {
+      "branch": 0,
+      "selected_count": 599532,
+      "unattached_count": 0,
+      "area_lower": "149883/262144"
+    },
+    {
+      "branch": 1,
+      "selected_count": 71140,
+      "unattached_count": 0,
+      "area_lower": "17785/262144"
+    }
+  ]
+}
+{"status": "PASS", "point": ["147/100", "1/1024"], "corridor_pieces": 256, "max_steps": 4, "seconds": 4.645046333025675}
+{"status": "PASS_EXACT_GRID_DISK_INCLUSIONS", "W_disk": "3/2", "Buff_V_core": "7086261684101282156113743979950697992861/10000000000000000000000000000000000000000", "preferred_V_core": "197259/200000"}
+PASS full exact integer inclusion replay; canonical JSON tuple/list normalization only
+PASS every new production inner-geometry numerical block exactly replayed; canonical bridge remains conditional

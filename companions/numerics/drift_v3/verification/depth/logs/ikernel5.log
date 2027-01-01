@@ -1,0 +1,8 @@
+{
+  "status": "PASS",
+  "rows": 5905,
+  "fresh_minimum": "3240802860456799/72057594037927936",
+  "paper_gamma": "6481603931109663/144115188075855872",
+  "margin": "1789803935/144115188075855872",
+  "scope": "Fresh independent whole-box kernel sums; geometric weights have a separate accounting check."
+}

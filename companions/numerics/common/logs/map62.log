@@ -1,0 +1,7 @@
+circle [1.120000 +/- 3e-11] PASS
+circle [1.001000 +/- 3e-11] PASS
+sector and derivative PASS
+finite columns through 800 bound [0.000939034127 +/- 4.25e-13]
+analytic tails and contraction PASS
+rho,s [3.82616282545689869655728243 +/- 3.85e-27] [0.863314752275626480554489202 +/- 3.78e-28]
+MAP PASS 62

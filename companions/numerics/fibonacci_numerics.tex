@@ -1,0 +1,1913 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[left=27mm,right=27mm,top=25mm,bottom=24mm,headheight=22pt,headsep=7mm,footskip=12mm]{geometry}
+\usepackage{tikz}
+\usepackage{amsmath,amsthm,amssymb,mathtools,booktabs,enumitem}
+\usepackage{lmodern}
+\usepackage{microtype,fancyhdr,xcolor}
+\usepackage{etoolbox,needspace,titlesec,tabularx}
+\definecolor{link}{HTML}{135558}
+\definecolor{ink}{HTML}{162F40}
+\definecolor{mute}{HTML}{405966}
+\definecolor{hair}{HTML}{B8CFCE}
+\definecolor{wash}{HTML}{F1F7F6}
+\newcommand{\papertext}[1]{{\sffamily\color{mute}#1}}
+\newcommand{\tabtitle}[2]{\par\Needspace{8\baselineskip}\smallskip
+ \refstepcounter{table}\label{#1}\noindent{\small\sffamily\bfseries\color{link}Table~\thetable\quad #2}\par\nobreak\vspace{2pt}\nobreak}
+\newcommand{\datapath}[1]{\par\nobreak\noindent{\footnotesize\sffamily\color{mute}#1}\par}
+\newcommand{\entry}[1]{\textsf{\small\bfseries\color{link}#1}}
+\newcommand{\runningpart}[1]{\markboth{#1}{#1}}
+\newcommand{\runtitle}{Numerical estimates for Fibonacci Julia sets}
+\titleformat{\section}{\normalfont\Large\bfseries\color{ink}}{\textcolor{link}{\thesection}}{.65em}{}
+\titlespacing*{\section}{0pt}{15pt plus 4pt minus 2pt}{7pt}
+\titleformat{\subsection}{\normalfont\large\bfseries\color{link}}{\thesubsection}{.65em}{}
+\titlespacing*{\subsection}{0pt}{11pt plus 3pt minus 1pt}{5pt}
+\newtheoremstyle{paperplain}{8pt plus 2pt minus 2pt}{6pt plus 2pt minus 2pt}{\itshape}{}{\bfseries\color{ink}}{.}{.5em}{\thmname{#1}\thmnumber{ #2}\thmnote{\normalfont\bfseries\color{link}\enspace(#3)}}
+\newtheoremstyle{mainresult}{9pt}{6pt}{\normalfont}{}{\bfseries\color{link}}{.}{.5em}{\thmname{#1}\thmnumber{ #2}\thmnote{\color{ink}\enspace(#3)}}
+\newcommand{\sectionguard}{\Needspace{7\baselineskip}}
+\AtBeginEnvironment{mainthm}{\Needspace{6.4\baselineskip}}
+\AtBeginEnvironment{prop}{\Needspace{6\baselineskip}}
+\AtBeginEnvironment{lemma}{\Needspace{5\baselineskip}}
+\AtBeginEnvironment{cor}{\Needspace{5\baselineskip}}
+\AtBeginEnvironment{proof}{\Needspace{3.3\baselineskip}}
+\AtBeginEnvironment{remark}{\Needspace{4\baselineskip}}
+\BeforeBeginEnvironment{align}{\allowdisplaybreaks[1]}
+\BeforeBeginEnvironment{align*}{\allowdisplaybreaks[1]}
+\clubpenalty=9500\widowpenalty=9500\displaywidowpenalty=9500
+\setlength{\aboverulesep}{.45ex}
+\setlength{\belowrulesep}{.48ex}
+\newcommand{\keyeq}[1]{\begingroup\setlength{\fboxsep}{5pt}\fcolorbox{hair}{wash}{$\displaystyle #1$}\endgroup}
+\usepackage[colorlinks=true,linkcolor=link,citecolor=link,urlcolor=link,pdfencoding=auto,bookmarksopen=true,bookmarksdepth=2,bookmarksopenlevel=1,linktoc=all]{hyperref}
+\hypersetup{pdfauthor={Haoyang Ji},pdftitle={Numerical estimates for Fibonacci Julia sets}}
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\sectionmark}[1]{}
+\renewcommand{\subsectionmark}[1]{}
+\fancyhead[L]{\footnotesize\papertext{\runtitle}}
+\fancyhead[R]{\footnotesize\sffamily\bfseries\color{link}\rightmark}
+\fancyfoot[C]{\small\sffamily\color{mute}\thepage}\renewcommand\headrulewidth{.35pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{hair}\leaders\hrule height \headrulewidth\hfill}}
+\setlength\emergencystretch{2em}\setlength\parindent{1.4em}
+\setlist{leftmargin=1.85em,labelsep=.55em,topsep=.42\baselineskip plus 1.5pt minus 1pt,
+  itemsep=.28\baselineskip plus 1pt minus .5pt,parsep=0pt,partopsep=0pt,
+  beginpenalty=10000,midpenalty=150,endpenalty=250}
+\setlist[itemize,1]{label=\textcolor{link}{\small\textbullet},leftmargin=1.48em}
+\setlist[enumerate,1]{label=\textup{(\roman*)},leftmargin=2.25em}
+\raggedbottom
+\linespread{1.065}
+\theoremstyle{mainresult}\newtheorem{mainthm}{Theorem}
+\renewcommand\themainthm{\Alph{mainthm}}
+\theoremstyle{paperplain}\newtheorem{prop}{Proposition}[section]
+\newtheorem{lemma}[prop]{Lemma}
+\newtheorem{cor}[prop]{Corollary}
+\theoremstyle{definition}\newtheorem{definition}[prop]{Definition}
+\theoremstyle{remark}\newtheorem{remark}[prop]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\area}{\operatorname{area}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\Arg}{\operatorname{Arg}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\C}{\mathbb C}\newcommand{\R}{\mathbb R}\newcommand{\Z}{\mathbb Z}
+\newcommand{\D}{\mathbb D}\newcommand{\E}{\mathbb E}
+\newcommand{\ind}{\mathbf 1}\newcommand{\eps}{\varepsilon}
+\newcommand{\cD}{\mathcal D}\newcommand{\cW}{\mathcal W}
+\newcommand{\cS}{\mathcal S}\newcommand{\cP}{\mathcal P}
+\newcommand{\cA}{\mathcal A}\newcommand{\cN}{\mathcal N}
+\newcommand{\GG}{\mathcal G}\newcommand{\FF}{\mathcal F}
+\newcommand{\TT}{\mathcal T}\newcommand{\HH}{\mathcal H}\newcommand{\MM}{\mathcal M}
+\newcommand{\wh}{\widehat h_\ell}\newcommand{\hlog}{h_{\log}}
+\newcommand{\Dr}{\mathfrak D_\ell}
+\newcommand{\cl}[1]{\overline{#1}}
+\newcommand{\sectref}[1]{Section~\ref{#1}}
+\newcommand{\subhead}[1]{\par\Needspace{3\baselineskip}\smallskip\noindent{\bfseries\color{mute}#1.}\enspace}
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\footnotesize\sffamily\bfseries\color{link}COMPLEX DYNAMICS}\hfill{\footnotesize\papertext{Companion paper\quad /\quad Numerical estimates}}\par
+\vspace{4pt}\noindent{\color{hair}\rule{\linewidth}{.6pt}}\par\vspace{5pt}
+\noindent{\fontsize{23}{26}\selectfont\bfseries\color{ink}Computer-assisted estimates for\\Fibonacci Julia sets\par}
+\vspace{1pt}
+\noindent{\small\sffamily\color{link}Produced by Haoyang Ji}\par
+\vspace{4pt}
+
+\noindent\textbf{Abstract.}
+We verify negative drift for the canonical Fibonacci maps of every
+even degree from $4$ through $82$, and at degrees $126$ and $128$. A positive step function bounds the transfer operator with an
+exponential weight. A second argument compares gains and losses by a
+quadratic form on the Dirichlet space of a disk for even degrees $6$ through $64$. We give the inequalities,
+the truncation errors and the input parameters for both tests. We also
+report orbit statistics at five degrees. The signs observed at
+degrees $256$ and $512$ remain empirical.
+
+\runningpart{Results}
+\section{Results and scope}\label{intro}
+For the canonical map of even critical degree $\ell$, count a move
+towards the critical point as $+1$. A return consists of a descent of
+two levels followed by $r$ ascents. Write $d_\ell$ for the stationary
+mean of $r-2$ per return, as in \cite{F}. We use the invariant probability,
+the continuation of inverse histories and the drift criterion of that paper.
+All numerical implications below refer to this normalization.
+
+\begin{mainthm}[Weighted transfer estimates]\label{mainrows}
+For each degree in
+\[
+ \keyeq{\mathcal E=\{4,6,\ldots,82\}\cup\{126,128\}}
+\]
+the interval tests in Tables~\ref{rowsA} and~\ref{rowsB} give
+$d_\ell\le \theta^{-1}\log q<0$ with $\theta=16/(5\ell)$.
+The following are strict upper bounds, with the last three rows
+taking precedence where the ranges overlap.
+\end{mainthm}
+\tabtitle{caps}{Upper bounds on the mean displacement per return}
+\begin{center}
+\begin{tabular*}{.95\linewidth}{@{\extracolsep{\fill}}llrr@{}}
+\toprule
+Test & Even degrees & $q$ & Upper bound on $d_\ell$\\\midrule
+A & $4$--$32$ & $.98$ &$-.0063\,\ell$\\
+B & $34$--$62$ & $.9999$ &$-\ell/32000$\\
+C & $62$--$72$, $126$, $128$ & $.99995$ &$-\ell/64000$\\
+D & $74$--$82$ & $.999$ &$-\ell/3200$\\
+\midrule
+E & $32$ & $.977$ &$-.2326$\\
+E & $64$ & $.995$ &$-.10025$\\
+E & $128$ & $.999$ &$-.04002$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\noindent
+Within the overlap at $62$ one may use B. All entries follow by rounding
+$\log(q)/\theta$ upwards. For instance $\log(1-x)<-x$ gives the entries
+for B, C and D. The decimal bounds use interval evaluation of the logarithm.
+The difference between an upper bound and an estimate of the mean is
+substantial even in degree $32$.
+
+\newpage
+\runningpart{Two finite tests}
+\subsection{A comparison of return probabilities}
+Write $\mu$ for the stationary probability in the power coordinate.
+For $m\ge1$ define
+\begin{align}
+ p_n&=\mu\{r\ge n+2\},\qquad
+ C_- = 2\mu\{r=0\}+\mu\{r=1\},\notag\\
+ V_m&=C_--\sum_{n=1}^{2m}p_n,\qquad
+ -d_\ell=V_m-\sum_{n>2m}p_n .\label{prefix}
+\end{align}
+The last identity counts each unit of positive displacement separately.
+In \sectref{tail} we construct an upper bound $E_m$ on the omitted sum
+from two quantities on round disks.
+
+\begin{mainthm}[Finite comparison]\label{second}
+For every even $\ell$ from $6$ through $64$, the parameters in
+Table~\ref{matdata} give a domain $\Omega$ and a number
+$D_\Omega=\int_\Omega h\dd A>0$ such that
+\[
+ \keyeq{ -d_\ell\ \ge\ V_m-E_m\ >\ 10^{-3}D_\Omega .}
+\]
+Here $h$ is the first continued density of the projected invariant
+probability and $m$ is the depth in Table~\ref{matdata}. One can take
+$m=16$ throughout this range.
+\end{mainthm}
+This comparison works directly with the continued densities. The factor $D_\Omega$ depends on the degree. An absolute numerical
+bound on $-d_\ell$ from this argument would require an estimate of
+$D_\Omega$ itself. The quartic case
+also admits a separate analytic treatment \cite{Q}.
+
+\subsection{Consequences for Julia sets}
+Under the negative drift criterion and the polynomial transfer of
+\cite[Proposition 3.1 and Sections 4--5]{F}, these signs give zero area for the canonical
+Julia set and for the corresponding real Fibonacci polynomial
+$P_\ell(z)=z^\ell+c_{\rm Fib}(\ell)$ at the degrees in $\mathcal E$.
+The passage to the polynomial uses the matching of the induced box
+mappings, rigidity and the control of the exceptional orbits. The box mapping rigidity theorem of
+\cite[Theorem 4]{KSS} is used in the quartic treatment \cite{Q}.
+In every application one must check its dynamical and boundary
+hypotheses separately. We use the transfer result as an
+analytic input, separately from the verification of the signs.
+
+\subhead{Organization}
+Sections~\ref{tower}--\ref{exc} prove the first reduction and explain
+the interval enclosures. Sections~\ref{disk}--\ref{tail} prove the second
+reduction. Section~\ref{repro} specifies the verification records.
+The appendices collect the data. There is no interpolation in $\ell$ and
+no use of a large-degree asymptotic in either test.
+
+\newpage
+\runningpart{Return map}
+\section{The return map and its inverse branches}\label{tower}
+Let $D_\ell:U_0\sqcup U_1\to V$ be the normalized canonical
+Fibonacci box mapping of \cite{Buff,F}. Its central branch $f$ has
+degree $\ell$ and its lateral branch $\varphi$ is conformal.
+The two source disks have disjoint closures compactly contained in
+the range. Choose the phase with $D_\ell(0)=1$ and $D_\ell^2(0)<0$.
+For $S_0=1$, $S_1=2$, $S_{n+2}=S_{n+1}+S_n$, the critical returns
+satisfy
+\[
+ \alpha=-D_\ell^2(0)
+       =\frac{|D_\ell^{S_{n+1}}(0)|}{|D_\ell^{S_n}(0)|}\in(0,1).
+\]
+One renormalization exchanges the two phases $(f,\varphi)$ and
+$(f,-\varphi)$ as germs. Its normalizing map is $z\mapsto-\alpha z$.
+Substituting $\varphi(w)=f(\alpha w)/\alpha$ into
+$f(z)=-\varphi(f(-\alpha z))/\alpha$ gives
+\[
+ f(0)=1,\quad f(z)=E(z^\ell),\quad E'(0)<0,\qquad
+ f(\alpha f(\alpha z))=-\alpha^2 f(z).
+\]
+Let $G(y)=f(\alpha^2y)$ and let $B$ be the immediate basin of its
+attracting fixed point in Buff's polynomial-like restriction.
+Put $V=\alpha B$, $Z_B=\alpha^2B$ and $S_B=B\setminus V$.
+The level walk acts by $y\mapsto y/\alpha$ on $V$ and by $G$ on $S_B$.
+From $y\in S_B$ take the unique $r\ge0$ with $G(y)\in\alpha^r S_B$.
+The first return to $S_B$ is $F_B(y)=\alpha^{-r}G(y)$.
+We discard boundaries and the exceptional fibers and their inverse
+images, which have area zero.
+
+\subsection{Two labels in the power coordinate}
+Let $u=E^{-1}$ be the normalized inverse and set
+\[
+ a=\alpha^\ell=e^{-\rho},\qquad \lambda=\alpha^2,\qquad
+ x_0=u(0)=ae^{-s},\qquad U=u/x_0.
+\]
+For $X=\pi_\ell(y)=(\alpha^2y)^\ell$ write
+$\cD=\pi_\ell(B)=u(B)$, $\cS=\cD\setminus a\cD$.
+Since $G=E\circ\pi_\ell$, the return descends to
+\[
+ \mathfrak T(X)=a^{2-r(X)}E(X)^\ell,\qquad
+ P=\{X\in\cS:r(X)\ge2\}=u(Z_B).
+\]
+The terminal label at $Y$ is $p=\ind_P(Y)$. For nonreal $Y$ the
+inverse branches with count $j$ are
+\begin{equation}\label{branches}
+ b_{jk}(Y)=u\big(\alpha^{j-2}e^{2\pi i k/\ell}Y^{1/\ell}\big),
+ \quad j\ge0,\quad 0\le k<\ell .
+\end{equation}
+Use the principal root before applying the rotation. The rule of
+\cite[Section 4]{F} is
+\[
+ \keyeq{\text{Omit }(1,0)\text{ precisely if }p=1.
+       \qquad p_j=\ind_{\{j\ge2\}}.}
+\]
+Indeed the forbidden roots lie in $E(a\cD)\subset\alpha S_B$,
+so only count one is affected. On that domain the power map is
+one-to-one, and the domain is symmetric about the real axis and
+contains $1$. It lies in the principal sector. The exceptional lift
+exists precisely over $P$. Every remaining preimage has label $p_j$.
+
+\newpage
+\runningpart{Weighted transfer}
+\subsection{The logarithmic coordinate}
+Set $z=\log(Y/x_0)$, $-\pi<\Im z\le\pi$, and let $\Sigma$ be the
+resulting domain with its actual label attached. We use $F$ for
+the induced return on $\Sigma$. A translation by $\rho$ represents a
+change of one level. The logarithmic area of $\Sigma$ is $2\pi\rho$,
+since translates of the fundamental domain tile the cylinder up to
+null sets. The projection of normalized area on $S_B$ is
+$v_0(z)\dd A/Z_0$, where $v_0=e^{2\Re z/\ell}$ and
+$Z_0=\int_\Sigma v_0\dd A$. This follows from the Jacobian of each
+of the $\ell$ roots and cancellation of the common constant.
+
+For a positive weight $H$, define
+\begin{align}
+ t_{jk}(z)&=\exp((z-s-(j-1)\rho+2\pi i k)/\ell),\quad
+ W_{jk}(z)=\log U(t_{jk}(z)),\notag\\
+ \mathcal L_\theta H(z,p)
+ &=\sum_{j,k}^{*} e^{\theta(j-2)}
+ \left|\frac{t_{jk}U'(t_{jk})}{\ell U(t_{jk})}\right|^2
+ H(W_{jk},p_j).\label{op}
+\end{align}
+The star refers to the omission above. The square is the area
+Jacobian of the inverse branch in logarithmic coordinates.
+
+\begin{prop}[Drift bound]\label{driftbound}
+Suppose $0<\inf_\Sigma H\le\sup_\Sigma H<\infty$ and
+$\mathcal L_\theta H\le qH$ almost everywhere, with $\theta>0$
+and $0<q<1$. Then $d_\ell\le\log(q)/\theta$.
+\end{prop}
+\begin{proof}
+Set $D_0=0$ and $D_n=\sum_{i=0}^{n-1}(r-2)\circ F^i$.
+For nonnegative $g$, change variables on the branches to obtain
+\[
+ \int_\Sigma e^{\theta D_n}(g\circ F^n)H\dd A
+ =\int_\Sigma g\,\mathcal L_\theta^n H\dd A
+ \le q^n\int_\Sigma gH\dd A .
+\]
+The stationary probability in this coordinate has density bounded
+above by $C_0H$ for some finite $C_0$ by \cite[Proposition 4.2]{F}
+and compactness away from zero at fixed degree. With $g=1$, Jensen's
+inequality and stationarity give
+$e^{n\theta d_\ell}\le C_0 q^n\int_\Sigma H\dd A$.
+Take logarithms, divide by $n\theta$ and pass to the limit.
+\end{proof}
+The proof compares integrals under a single stationary law. No
+independence assumption on successive counts is involved.
+
+\subhead{Rate per level}
+For any of the weights verified here, Proposition~\ref{compare} gives
+$A_N/B_N\le C_\ell e^{-\theta N}$ with a finite $C_\ell$. In particular,
+using the existence of the limit in \cite[Section 5]{F},
+\[
+ \keyeq{\chi_\ell=\lim_{N\to\infty}\frac1N\log\frac{B_N}{A_N}
+             \ \ge\ \theta,\qquad
+         \ell\chi_\ell\ge 16/5\quad(\ell\in\mathcal E).}
+\]
+The range of degrees is essential. The constant in this inequality
+comes from the exponent in \eqref{op}, whereas the estimate for
+$d_\ell$ also involves the contraction factor $q$.
+
+\newpage
+\runningpart{Enclosing the inverse}
+\section{An enclosure of the canonical inverse}\label{inverse}
+Both proofs require the actual inverse $u$. We describe the common
+validation and list the changes of parameters. The unknowns are $\rho,s$
+and an absolutely summable sequence $(c_k)_{k\ge1}$. With a fixed
+$0<h_0<1$ close to $\lambda$ and a fixed radius $R_c$, use
+\begin{align*}
+ \phi(t)&=\frac{\sqrt{1+h_0t}-\sqrt{1-h_0^2t}}
+                  {\sqrt{1+h_0t}+\sqrt{1-h_0^2t}},&
+ \psi(w)&=\frac{4w}{h_0(1-w)^2+h_0^2(1+w)^2},\\
+ P_c(z)&=1+\sum_{k\ge1}c_kz^k,&
+ U(t)&=P_c(\phi(t)/R_c).
+\end{align*}
+Here $\psi=\phi^{-1}$, with the square roots positive at zero.
+The text files for the centers are read in the order $\rho,s,c_1,
+\ldots,c_{n_0}$. The midpoint convention uses $512$ bits, except for
+E at $32$ where it uses $384$. The code fixes $h_0$ at the midpoint
+of $\exp(-2\rho_*/\ell)$ for its stored chart parameter $\rho_*$.
+The chart parameter is held fixed when differentiating. In particular
+the dependence $\lambda=e^{-2\rho/\ell}$ still enters the equation.
+The inverse form of renormalization is
+\begin{equation}\label{u}
+ U(t')=e^\rho U\left(\exp\left(\frac{\log U(-\lambda t')-s}{\ell}\right)\right),
+ \qquad U(1)=0 .
+\end{equation}
+Indeed $E(aE(aX)^\ell)=-\lambda E(X)$. Substitute $X=u(t')$,
+solve for $E(au(t'))$ on the positive root branch and apply $u$.
+
+\subsection{The residual and its derivative}
+For $t'=\psi(R_c z)$ set
+\begin{align*}
+ t&=-\lambda t',& b_1&=\phi(t)/R_c,& Y&=P_c(b_1),\\
+ b&=(Y e^{-s})^{1/\ell},& b_2&=\phi(b)/R_c,& F_*&=e^\rho P_c(b_2).
+\end{align*}
+Let $z_1=\phi(1)/R_c$ and $\Phi=(F_*-P_c,P_c(z_1))$. Include the
+constant coefficient of the first component. In the domain and
+range take the sum of the absolute values of all coordinates.
+With $D=e^\rho P_c'(b_2)\phi'(b)b/(\ell R_c)$ and $H_*=D/Y$,
+the columns in the first component are
+\begin{align*}
+ \partial_\rho\Phi_1&=F_*-\frac{2t}{\ell R_c} H_*P_c'(b_1)\phi'(t),
+ &\partial_s\Phi_1&=-D,\\
+ \partial_{c_k}\Phi_1&=H_*b_1^k+e^\rho b_2^k-z^k .
+\end{align*}
+The last row is $(0,0,z_1,z_1^2,\ldots)$. The minus sign in the
+first column comes from differentiating $\lambda$. Truncating the
+first component at degree $n_0$ gives a square block of size $n_0+2$.
+
+\newpage
+\runningpart{Validation in coefficient space}
+\subsection{From a finite matrix to a zero in coefficient space}
+Let $x_*$ be a stored center, continued by zeros. Let $T_f$ be the
+midpoint of an interval inverse of the square block at $x_*$ and
+$T=T_f\oplus(-I)$ on the remaining coefficients. The verifiers bound
+$\|I-T_f A_f\|_1<1$ for the finite derivative $A_f$. In particular
+$T$ is invertible. With $\mathcal N=I-T\Phi$ it suffices to show
+\begin{equation}\label{contract}
+ \|T\Phi(x_*)\|_1\le Y_0,\qquad
+ \sup_{\|x-x_*\|_1\le\eps}\|I-TD\Phi(x)\|_1\le Z_1,\qquad
+ Y_0+Z_1\eps<\eps .
+\end{equation}
+The fixed point of $\mathcal N$ is then a real zero by uniqueness and
+conjugation. The following are conservative bounds.
+\tabtitle{contr}{Bounds for the contraction argument}
+\begin{center}
+\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+Calculation & $\eps$ & $\|T_f\|_1$ & $Y_0$ & $Z_1$ & Inner radius\\\midrule
+A--D, E at $64,128$ & $10^{-40}$ & $64$ & $3\cdot10^{-43}$ & $.11$ & $1.001$\\
+E at $32$ & $10^{-38}$ & $32$ & $10^{-41}$ & $.012$ & $1.01$\\
+Finite comparison & $10^{-24}$ & $128$ & $2\cdot10^{-28}$ & $.09$ & $1.003$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\subhead{How the tails are bounded}
+The induced $1$-norm is a supremum of column sums. For a function
+bounded by $M$ on a circle of radius $R>1$, the sum of coefficients
+of orders at least $m$ is bounded by $M R^{-m}/(1-1/R)$, by Cauchy's
+estimate. The check uses this fact twice.
+\begin{itemize}
+\item At $x_*$, on $|z|=1.12$, enclose the residual and the columns
+through $K_c$. Sum the coefficients of orders below $m_c$ directly
+and use the circle bound above that cutoff. For $k>n_0$ the term
+$-z^k$ cancels the identity in $I-TD\Phi$.
+\item On the inner circle, enclose the arguments for complex
+perturbations of sum norm at most $10^{-6}$. If $|b_i|\le v_i<1$,
+$|H_*|\le M_1$, and $|e^\rho|\le M_2$, the remaining columns at the
+center have norm at most
+\[
+ \max(1,\|T_f\|_1)
+ \left(\frac{M_1v_1^{K_c}+M_2 v_2^{K_c}}{1-1/R}
+       +|z_1|^{K_c}\right).
+\]
+Here $R$ is the inner radius. The last term bounds the scalar row.
+\end{itemize}
+For reproducibility the ordered pairs below give $(K_c,m_c)$.
+\begin{itemize}
+\item A uses $(470,1150)$, B and C at $62$ use $(800,1350)$.
+C at $64$--$72$ and D at $74$ use $(930,1300)$.
+\item D at $76$ uses $(1300,1900)$ and D at $78$--$82$ uses
+$(1500,2150)$. E at $32,64$ uses $(320,1100)$ and $(800,1200)$,
+respectively. All tests at $126,128$ use $(1650,2400)$.
+\item The comparison uses $(400,900)$ through $32$ and
+$(1190,1800)$ thereafter.
+\end{itemize}
+
+\newpage
+\runningpart{Canonical identification}
+The inner-circle estimate also gives a bound $M_\Phi$ for $\|\Phi\|_1$
+throughout the complex neighborhood. Apply the Cauchy formula in two
+unit directions, with radius $4\cdot10^{-7}$ in each. The preconditioned
+second derivative has norm at most
+$\|T\|_1 M_\Phi/(4\cdot10^{-7})^2$. Multiplication by $\eps$ bounds
+the change of the derivative in \eqref{contract}. For example, for the
+finite comparison one uses $M_\Phi=85000$, derivative defect below
+$.081$ at the center and $8\cdot10^{19}$ for the second derivative.
+
+All circle tests use closed arcs. The outer circle controls the
+polynomial center alone. On the inner circle a perturbation of the
+unknown series is evaluated only at arguments of modulus less than
+one. The slit conditions for $\psi$ and the square roots are checked
+before composition. For the inner argument $-\lambda\psi(R_c z)$,
+the real diameter at the unperturbed parameter avoids the cuts.
+The arc exclusions throughout the perturbation prevent a crossing
+on the boundary. Indeed the image is a Jordan disk containing zero,
+so a ray from a branch point to infinity missing its boundary misses
+the disk. The positive real part bound on $Y$ then extends to the
+interior by the minimum principle. Conjugation covers the other
+semicircle, with the conjugate perturbations included.
+
+\subsection{Identification with the dynamical solution}
+We spell out the additional argument from \cite[Sections 24 and 26]{F}.
+A zero of the local equation alone would leave a choice of germ.
+The verification supplies $r_c<1$ and $L>1$ such that
+\begin{enumerate}
+\item $\Re P_c'<0$ on $|z|\le r_c$, and the chart contains the
+real segment from $-\lambda$ to $1$ in this disk,
+\item for $|\arg b|\le\pi/\ell$, $|b|\le (Le^{\rho-s})^{1/\ell}$,
+one has $|\phi(b)|<R_c r_c$ and $|U(b)|<L$.
+\end{enumerate}
+The derivative error is at most $\eps/(1-r_c)^2$. The checks take
+$r_c=.99$ except for E at $32$, where $r_c=.92$.
+For example, the finite comparison uses $L=1.10$.
+The first condition implies univalence on the disk by integration
+on segments. By real symmetry $U$ interchanges the half-planes
+locally. Starting near zero, extend by \eqref{u} in the two open
+half-planes. At each step the available radius increases by
+$1/\lambda$, the inner root belongs to the sector in (ii), and the
+new value has modulus below $Le^\rho$ and imaginary part opposite
+to that of the argument. The identity theorem gives agreement on
+overlaps.
+
+\newpage
+\runningpart{Charts and coefficients}
+On the initial real interval the only zero of the decreasing branch is $1$.
+Iteration of $t'\mapsto-\lambda t'$ reduces the continuation to the
+initial segment. At every intervening step $-1/\lambda<-\lambda t'<1$
+for $-1/\lambda<t'<1/\lambda^2$, so the inner value remains positive.
+This gives the anti-Herglotz extension to
+$\Delta=(\C\setminus\R)\cup(-1/\lambda,1/\lambda^2)$.
+At $t'=1$, sector univalence gives $u(-\lambda)=a$.
+Inverting \eqref{u} along the real branch recovers the equation for $f$
+with $E'(0)<0$. The uniqueness result of \cite[Section 4.4]{Buff},
+applied as in \cite{F}, identifies the germ. This use of uniqueness
+is independent of the fitted coefficients.
+
+\tabtitle{chart}{Chart radius and number of stored nonconstant coefficients}
+\begin{center}
+\begin{tabular*}{.94\linewidth}{@{\extracolsep{\fill}}llrr@{}}
+\toprule
+Test & Degrees & $R_c$ & $n_0$\\\midrule
+A & $4$, $6$--$8$, $10$--$16$ & $.24,\ .32,\ .40$&140\\
+A & $18$--$26$, $28$--$32$ & $.46,\ .50$&140\\
+B & $34$--$38$, $40$--$56$, $58$--$62$ & $.50,\ .53,\ .55$&175\\
+C & $62$ & $.55$ &175\\
+C & $64$--$66$, $68$--$72$ & $.56,\ .575$&200\\
+C & $126$, $128$ & $.655$&300\\
+D & $74$--$76$, $78$--$82$ & $.575,\ .60$&200, 230\\
+E & $32$, $64$, $128$ & $.50,\ .56,\ .655$&140, 200, 300\\
+\midrule
+Comparison & $6$--$16$, $18$--$32$ & $.36,\ .46$ &96, 140\\
+Comparison & $34$--$38$, $40$--$64$ & $.515,\ .555$ &180\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\subhead{Evaluation beyond the local disk}
+For the grids, $\psi(\{|w|\le .98\})\subset\Delta$ by the two real
+endpoint checks. Hence $U(\psi(w))$ has Taylor coefficients bounded
+in modulus by $65(.98)^{-k}$, or $42(.98)^{-k}$ for E at $32$.
+Use the stored coefficients $c_k R_c^{-k}$ up to the chosen cutoff
+$K_0\le n_0$. On $|w|\le r<.98$ the error in the function is at most
+\[
+ \eps\max(1,r/R_c)^{K_0}
+     +65\frac{(r/.98)^{K_0+1}}{1-r/.98}.
+\]
+For the derivative, sum the differentiated majorant termwise.
+Shorter polynomials are used only after adding back the discarded
+coefficients in absolute value. The finite comparison uses a separate
+circle of radius $.91$ for its support estimates in \sectref{visits}.
+
+\newpage
+\runningpart{Enclosing a row}
+\section{Verification of the weighted inequality}\label{grid}
+A line $(i,j,l,p,H_i)$ in a grid file specifies a positive integer
+weight on the square with lower left corner $(i,j)/(M2^l)$ and side
+$1/(M2^l)$ in the coordinates $(\Re z,|\Im z|)$. Clip the square at
+$\pi$. Reflection accounts for its conjugate. In test C the square is
+in the reference coordinate $w$ for degree $g$. The physical coordinate
+at degree $\ell$ is
+\begin{equation}\label{affine}
+ z=s_\ell+(\rho_\ell/\rho_g)(\Re w-s_g)+i\Im w .
+\end{equation}
+This real affine transformation has constant area Jacobian. Its two
+factors cancel upon conjugating a branch. All derivative estimates
+below are taken in the physical coordinate. Pull the image rectangle
+back by \eqref{affine} before locating its target cells.
+
+\subsection{An enclosure for a single branch}
+Cover the source rectangle by a disk of radius $r_z$ about its center.
+For a reference square of side $d$ take
+$r_z=d\max(1,\rho_\ell/\rho_g)/\sqrt2$. In a single-degree grid the
+factor is one. For a fixed branch write $t$ for the value of $t_{jk}$
+at the center and put
+\[
+ \delta=|t|(e^{r_z/\ell}-1),\quad w_0=\phi(t),\quad
+ L=\frac{h_0(1+h_0)}{4(|1+h_0 t|-h_0\delta)
+                              (|1-h_0^2t|-h_0^2\delta)} .
+\]
+Check that both square-root arguments have positive real part on
+the full $t$-disk. From
+$\phi'=(1-\phi^2)h_0(1+h_0)/(4(1+h_0t)(1-h_0^2t))$ and
+$|\phi|<1$, first use $d_0=2L\delta$ and then
+\[
+ d_w=L\delta\bigl(|1-w_0^2|+d_0(2|w_0|+d_0)\bigr).
+\]
+The latter bounds the variation of $\phi$ by integration along segments.
+
+Write $g,g'$ for the polynomial value and derivative at $w_0$
+approximating $U\circ\psi$ and its derivative with error at most
+$\epsilon_0=2\cdot10^{-10}$. Let $D_2$ bound the second derivative
+on the whole image disk. With $D_1=|g'|+\epsilon_0$ check
+\[
+ b_0=|g|-\epsilon_0-d_w(D_1+D_2d_w/2)>0.
+\]
+Taylor's formula gives $|U|\ge b_0$. Hence the logarithmic derivative
+in \eqref{op} has modulus at most
+\[
+ L_{jk}=\frac{(D_1+D_2d_w)L(|t|+\delta)}{\ell b_0}
+ \bigl(|1-w_0^2|+d_w(2|w_0|+d_w)\bigr).
+\]
+
+\newpage
+\runningpart{The infinite branch sum}
+Center the image at $\log g$ with radius
+$r_zL_{jk}+\epsilon_0/(|g|-\epsilon_0)$. The second summand bounds the
+error at the center by integration of the logarithmic derivative.
+The folded angle $\dist(\Im z,2\pi\Z)$ is $1$-Lipschitz even across
+the cut. Reflection permutes conjugate roots. At the cut the full
+set of roots is permuted, and the cell check uses the principal
+argument on either side. The only omission has label one, whose
+cells stay away from the cut. Thus the enclosing rectangle in folded coordinates suffices.
+
+The locator rounds both ends outwards to integer indices and descends
+the dyadic tree. It must find a cell of the required label on every
+part of the rectangle. A missing descendant aborts the check.
+The maximum of the encountered weights, denoted $H_{jk}^+$, bounds
+the transported weight. Addresses and proper ancestors are disjoint
+within each label. Cell edges and all their iterated preimages are null.
+
+\subsection{Summing all counts above the cutoff}
+Let $J_0$ be the first omitted count. Bound the real coordinate on
+every source disk by $x^+$ and put
+\[
+ T_0=\exp((x^+-s-(J_0-1)\rho)/\ell),\qquad
+ w_*=\frac{h_0(1+h_0)T_0}{4(1-h_0T_0)} .
+\]
+Here $x^+=1.95$ at degree four, $1.6$ in E at $32,64$, and $1.65$
+otherwise. Rationalizing the square roots shows
+$|\phi(t)|\le w_*$ on $|t|\le T_0$. If $D_c$ bounds $|(U\circ\psi)'|$
+on $|w|\le w_*$ and $D_c w_*<1$, take
+\[
+ D_*=\frac{(1+w_*^2)h_0(1+h_0)D_c}
+ {4(1-h_0 T_0)(1-h_0^2 T_0)(1-D_c w_*)}.
+\]
+The programs may enlarge $w_*$ before this estimate. Then
+$|U'/U|\le D_*$. The checks give $D_*T_0<.04$. Since $U(0)=1$,
+the entire tail maps into the square $|\Re z|,|\Im z|\le .04$
+with label one. Denote the maximum weight there by $H_0^+$.
+For $j\ge J_0$ one has $|t_{jk}|\le T_0\alpha^{j-J_0}$.
+Sum over the $\ell$ rotations, then use $\lambda e^\theta<1$ to obtain
+\begin{equation}\label{rowtest}
+ \keyeq{
+ \sum_{j<J_0,k}^{*}e^{\theta(j-2)}L_{jk}^2 H_{jk}^+
+ +\frac{D_*^2 T_0^2 e^{\theta(J_0-2)}}{\ell(1-\lambda e^\theta)}H_0^+
+ <qH_i .}
+\end{equation}
+The programs round the tail coefficient upwards to $.002$ in A
+at $4$, $.0066$ elsewhere in A and $.0041$ in B. In E the bounds
+are $.0082$, $.0026$ and $.00105$ in order of increasing degree.
+Tests C and D carry the computed interval directly. In all cases a strict interval comparison on
+each source cell decides the result.
+
+\newpage
+\runningpart{Coverage of the return domain}
+\subsection{Why the finite union covers the return domain}
+An inverse invariant union of cells need not cover a prescribed
+domain without an additional argument. We give a measure-theoretic
+version of the coverage argument, sufficient for Proposition~\ref{driftbound}.
+
+\begin{lemma}\label{coverage}
+Suppose the closed union of labeled cells contains the square of
+side $.08$ centered at $0$ with label one and contains the prescribed
+inverse images of its points. Then it contains almost every point
+of $\Sigma$ with its actual label.
+\end{lemma}
+\begin{proof}
+Work in the $X$-plane. By \cite[Section 4]{F} the stationary density
+$\omega$ on $\cS$ satisfies $0<c_-\le\omega\le c_+<\infty$ almost
+everywhere. For a single allowed inverse branch $b$ at $Y$, put
+\[
+ p_b(Y)=\omega(b(Y))|b'(Y)|^2/\omega(Y).
+\]
+The probabilities sum to one by invariance. Every count-zero lift
+is allowed, and its derivative is bounded away from zero. Indeed
+the roots are in $\cl B\Subset\Delta$, $u'$ is nonzero there and
+$\cl{\cS}$ stays away from zero and infinity. At least two such
+lifts occur. Thus $p_b\le1-\eta$ for a fixed $\eta>0$ at this
+degree, including for the count-zero branches themselves.
+For an allowed inverse word $b^{(n)}$ the product telescopes, giving
+\[
+ |(b^{(n)})'(Y)|^2\le(c_+/c_-)(1-\eta)^n .
+\]
+All these assertions hold simultaneously outside a null set, by
+nonsingularity and countability of the words.
+
+There is a point of the covered set in each label and each open
+half-plane. For label one take points near $x_0\in P$ on either
+side of the axis. For label zero take count-zero preimages and
+their conjugates. These choices can be made in open subsets.
+By recurrence, for almost every $X$ there are arbitrarily large $n$
+with $\mathfrak T^n X$ in a fixed compact subset of one half-plane,
+with a fixed label. This follows by a countable compact exhaustion
+and recurrence on each labeled subset. Fix a covered point $Y_*$
+with that label in the same half-plane.
+
+The inverse word from $\mathfrak T^n X$ to $X$ is also allowed at
+$Y_*$, by the label rule. Each word is univalent on the half-plane
+by the continuation of complete histories in \cite[Section 4]{F}.
+Koebe distortion on a fixed compact neighborhood of the joining
+segments bounds $|b^{(n)}(Y_*)-X|$ by a constant times
+$|(b^{(n)})'(\mathfrak T^n X)|$. This tends to zero. The images of
+$Y_*$ are covered with the label of $X$. Closedness gives the claim.
+\end{proof}
+
+\newpage
+\runningpart{Grid parameters}
+\subsection{Sharing bounds between source cells}
+\tabtitle{parameters}{Grid mesh, first omitted count and precision for the row checks}
+\begin{center}
+\begin{tabular*}{.97\linewidth}{@{\extracolsep{\fill}}llrrrl@{}}
+\toprule
+Test & Degrees & $M$ & $J_0$ & Bits & Coarse mesh\\\midrule
+A & $4$ &18&$\ell+6$&144& none\\
+A & $6$--$32$ &$8+\ell/2$&$\ell+6$&144&none\\
+B & $34$--$62$ &$8+\ell/2$&$\ell+6$&112&adaptive\\
+C$_{64}$ & $62,64,66$ &48&$\ell$&112&$1/8$\\
+C$_{68}$ & $66,68,70,72$ &56&$\ell$&112&$1/8$\\
+C$_{128}$ & $126,128$ &108&$\ell$&112&$1/12$\\
+D & $74$ &56&$\ell$&112&$1/8$\\
+D & $76$--$82$ &64&$\ell$&112&$1/8$\\
+E & $32$ &24&$\ell$&144&none\\
+E & $64$ &40&$\ell$&160&none\\
+E & $128$ &108&$\ell$&160&$1/12$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+For C, D and E at $128$ put $\delta_k=\min(k,\ell-k,|k-\ell/2|)$.
+Evaluate the following $106$ pairs on each fine cell, subject to the
+single omission described after \eqref{branches}.
+\[
+ \{j\le4,\ \delta_k\le3\}\ \cup\ \{j\le10,\ \delta_k\le1\}.
+\]
+There are $5\cdot14+6\cdot6$ pairs before the omission. For the
+complement, one enclosure on a containing coarse square serves all
+its fine cells. The code checks containment by integer inequalities.
+In B there are three groups of sizes $24,102,\ell J_0-126$.
+The first group contains $(1,0)$ and is evaluated separately. For the
+other groups, if a coarse enclosure is inconclusive, the calculation
+retries with smaller squares. The final comparison always uses the
+individual source weight.
+
+\begin{proof}[Proof of Theorem~\ref{mainrows}]
+For each row of Tables~\ref{rowsA} and~\ref{rowsB} use the chart in
+Table~\ref{chart} and the grid above. The map verification gives
+\eqref{contract} and the identification in \sectref{inverse}.
+The full grid computations verify the target inclusions and
+\eqref{rowtest} on every cell, including the common tail square.
+By Lemma~\ref{coverage} the finite weight is defined almost everywhere
+on the return domain. Its minimum is positive and its maximum
+finite. Proposition~\ref{driftbound} now gives the claimed inequalities.
+The verification record and the distinction between a full run and
+a partial replay are given in \sectref{repro}.
+\end{proof}
+
+\newpage
+\runningpart{Excursion probabilities}
+\section{Bounds for ordinary area}\label{exc}
+Start the level walk at level zero with normalized area on $B$. For
+$N\ge1$, $A_N$ is the probability of reaching $[N,\infty)$ while
+staying strictly positive from the first step. Define $B_N$ using
+$(-\infty,-N]$ and strict negativity. A crossing of zero terminates
+an excursion, even if the walk skips zero.
+
+\begin{prop}[A common integral for both excursions]\label{compare}
+Let $H$ be a verified weight and let $h_*v_0\le H\le h^*v_0$.
+Write $\gamma=\lambda e^\theta<1$, $C=(1-e^{-2\theta})/(1-q)$.
+Then for every $N\ge1$,
+\[
+ A_N\le C(h^*/h_*)e^{-\theta N},\quad
+ B_N\ge\frac{(1-\lambda)h_*}{Ch^*},\quad
+ \frac{A_N}{B_N}\le \frac{Ch^*}{(1-\lambda)h_*}e^{-\theta N}.
+\]
+The first and third bounds gain a factor $\gamma^3$ for $N\ge3$.
+\end{prop}
+\begin{proof}
+Let $M_\infty=\sup_{n\ge0}D_n$, $E_-=\{D_n<0\text{ for all }n\ge1\}$,
+$Y=\int_{E_-}H\dd A$, $J_-=\int_{E_-}v_0\dd A$ and $L=\int_\Sigma H\dd A$.
+The integral estimate in Proposition~\ref{driftbound} gives
+$\int_\Sigma\sum_{n\ge0}e^{\theta D_n}H\dd A\le L/(1-q)$.
+Thus $D_n\to-\infty$ almost everywhere and $e^{\theta M_\infty}$ is
+integrable against $H$. With $T=D_1+M_\infty\circ F$, we have
+$T\ge-2$ and $M_\infty=\max(0,T)$. Integrate
+$e^{\theta M_\infty}-e^{\theta T}\le(1-e^{-2\theta})\ind_{E_-}$
+and use the one-step transfer inequality to get
+\begin{equation}\label{max}
+ L\le\int_\Sigma e^{\theta M_\infty}H\dd A\le CY .
+\end{equation}
+The number $k$ of initial ascents has law $(1-\lambda)\lambda^k$.
+Conditional on $k$, the first point in $S_B$ has normalized area
+there, by dilation. A negative excursion succeeds at every depth almost surely
+when $k=0$ and the point lies in $E_-$. Indeed the maximum on each
+block is at one of its ends. Thus $B_N\ge(1-\lambda)J_-/Z_0$.
+A positive success requires $k\ge N-M_\infty$ and, for $N\ge3$,
+$k\ge3$. Taking $u_0=\max(3,N-M_\infty)$ in that case gives
+$\lambda^{u_0}\le\gamma^3 e^{-\theta N}e^{\theta M_\infty}$.
+For general $N$ use $\max(0,N-M_\infty)$ instead. Integrating gives
+$A_N\le CY e^{-\theta N}/(h_*Z_0)$ with the indicated improvement.
+Use $L\ge h_*Z_0$, $Y\le h^*J_-\le h^*Z_0$ and \eqref{max}.
+For the ratio cancel $J_-$ before estimating the factors.
+\end{proof}
+
+\subhead{Examples at specified depths}
+With the constants of Table~\ref{excdata} one obtains the following
+upper bounds for $A_N/B_N$ by evaluating $C_R e^{-\theta N}$.
+\begin{center}
+\begin{tabular*}{.92\linewidth}{@{\extracolsep{\fill}}rrrrrr@{}}
+\toprule
+$\ell$&$N$&Bound&$\ell$&$N$&Bound\\\midrule
+32&92&$.971$&32&150&$.003$\\
+32&100&$.436$&64&250&$.87$\\
+32&120&$.059$&128&630&$.87$\\\bottomrule
+\end{tabular*}
+\end{center}
+The depth bounds allow arbitrarily many intervening returns.
+They follow from a single inequality valid at all depths.
+
+\newpage
+\runningpart{Explicit excursion bounds}
+\subsection{Improving the prefactor at three degrees}
+For E divide the integer weights by $10^{10}$. Let $b_i$ be twice the
+full cell area before clipping and let $x_i^-,x_i^+$ be the endpoints
+of its horizontal projection. Write $D=2\pi\rho$ and choose two cuts
+$t,T>0$. Set
+\begin{align*}
+ L_-&=tD-\sum_i b_i(t-H_i)_+,&
+ L_+&=\sum_i b_i H_i,\\
+ R&=\sum_{p_i=0}b_i(H_i-Te^{2x_i^-/\ell})_+,&
+ Y_-&=L_-/C .
+\end{align*}
+The labeled domain has area $D$ and may occupy only part of each cell.
+Charging the whole possible deficit gives $L_-\le L\le L_+$.
+Since $E_-$ has first count at most one, only label zero contributes
+and $Y\le TJ_-+R$. In particular $TJ_-\ge Y_--R>0$.
+Let $Z_\pm$ be the corresponding bounds on $Z_0$ obtained from
+$-b_*\le\Re z\le4/3$, where $b_*=7$ at $32$ and $8$ otherwise.
+Thus $Z_-=D e^{-2b_*/\ell}$ and $Z_+=D e^{8/(3\ell)}$.
+For $N\ge3$ one may use
+\begin{align*}
+ C_A&>\frac{\gamma^3 C L_+}{h_*Z_-},&
+ c_B&<\frac{(1-\lambda)(Y_--R)}{TZ_+},&
+ C_R&>\frac{\gamma^3 CT}{h_*(1-\lambda)(1-R/Y_-)} .
+\end{align*}
+The last estimate uses $Y/J_-\le T/(1-R/Y_-)$ directly.
+
+\tabtitle{area}{Cut parameters and outward bounds for E}
+\begin{center}
+\begin{tabular*}{.95\linewidth}{@{\extracolsep{\fill}}rrrrrrrr@{}}\toprule
+$\ell$&$h_*$&$t$&$T$&$L_->$&$L_+<$&$R<$&$C<$\\\midrule
+32&.98&2.18&120&29.93&58.23&2.472&7.882\\
+64&.99&3&750&36&63&1.05&19.04\\
+128&.99&4.45&3900&43&66&.47&48.78\\\bottomrule
+\end{tabular*}
+\end{center}
+\tabtitle{excdata}{Constants in $A_N<C_Ae^{-\theta N}$, $B_N>c_B$ and $A_N/B_N<C_Re^{-\theta N}$}
+\begin{center}
+\begin{tabular*}{.95\linewidth}{@{\extracolsep{\fill}}llrrr@{}}\toprule
+Test & Degrees & $C_A$ & $c_B$ & $C_R$\\\midrule
+A & $4$--$32$ & $16000$ & $10^{-5}$ & $10^5$\\
+B & $34$--$62$ & $1.6\cdot10^7$ & $10^{-8}$ & $10^8$\\
+C & as in Table~\ref{caps} & --- & --- & $3\cdot10^9$\\
+E & $32$ & $23$ & $9\cdot10^{-5}$ & $9600$\\
+E & $64$ & $52$ & $5\cdot10^{-6}$ & $230000$\\
+E & $128$ & $131$ & $2.5\cdot10^{-7}$ & $6000000$\\\bottomrule
+\end{tabular*}
+\end{center}
+The scalar checks use unrounded bounds. For E at $N=1,2$ use
+$A_N\le1$ and $B_N=1-\lambda>.05$. For A--C use Proposition~\ref{compare}
+with cellwise bounds on $H/v_0$. No numerical prefactor is needed for D.
+
+\newpage
+\runningpart{The two continued densities}
+\section{A second test on round disks}\label{disk}
+We now work in the $X$-plane and use the probability normalization.
+Let $\HH(Y)=\int_Y h\dd A$ and $\MM(Y)=\int_Y w\dd A$, where
+$h$ is the continuation from $P$ and $w$ that from $\cS\setminus P$.
+Here and below the area element is planar Lebesgue measure.
+For $D_c=\{|X|<c\}$ and $j\ge-2$ write
+\[
+ \cP_j Y=\{X\in u(\Delta):E(X)^\ell\in a^jY\},\qquad
+ P_j^c=\cP_jD_c=u(\alpha^j c^{1/\ell}\D).
+\]
+The disk expression is used only for radii within the domain of $u$.
+Define $v(X)=a^{-1}u((X/a)^{1/\ell})$ on the principal sheet.
+The analytic identities of \cite[Sections 4 and 7]{F} give
+\begin{align}
+ \MM(aY)&=\MM(Y),\qquad \MM(Y)=\HH(Y)+\MM(vY),\label{scaling}\\
+ \MM(Y)&=\MM(\cP_{-1}Y)+\MM(\cP_0Y)
+                       +\sum_{j\ge1}\HH(\cP_jY).\label{increment}
+\end{align}
+Indeed the second identity in \eqref{scaling} is the contribution
+of the excluded lift after scaling. In the full inverse sum for $w$
+apply the change $X\mapsto aX$ and sum the Jacobians over the
+rotated roots. This gives \eqref{increment}, initially as a sum of
+nonnegative terms. Neither equality permits subtraction of infinite
+masses.
+
+\subsection{The outer radius at finite degree}
+Let $r_B$ be the right endpoint of $B\cap\R$, $b=(\lambda r_B)^\ell$,
+$R=b^{1/\ell}$. We use the real endpoint identities from \cite{F},
+\[
+ \lambda^{-1/2}<r_B<\lambda^{-1},\qquad
+ a<b<T_a,\quad T_a=E(a^2)^\ell,\quad
+ u(R)=ab,\quad u(-r_B)=b .
+\]
+For completeness the following inclusions work at finite degree.
+\begin{lemma}\label{inner}
+One has $\cD\subset D_b$, $P_0^b\subset D_b\setminus aD_b$,
+$P_{-1}^b\subset P_{-2}^b\subset D_b$, and $a^2D_b\subset\cD$.
+\end{lemma}
+\begin{proof}
+Since $-u$ is a Pick function analytic across
+$(-1/\lambda,1/\lambda^2)$, subtracting its Herglotz representation
+at zero and using $u(1)=0$ gives
+\[
+ \frac{u(t)}{x_0}=(1-t)\int_{[-\lambda,\lambda^2]}
+                       \frac{\dd\nu(\xi)}{1-\xi t}
+\]
+for a probability $\nu$. Indeed the reciprocal pole lies in the
+displayed interval, the linear term gives an atom at zero, and
+normalization at one fixes the total mass.
+
+\newpage
+\runningpart{Changing the integration domain}
+For $0<r<1/\lambda$ the image $u(r\D)$ lies in the disk with diameter
+$[u(r),u(-r)]$ by the same representation applied to each real
+M\"obius kernel. The midpoint is positive since
+$(1-\xi r^2)/(1-\xi^2r^2)>0$. Use $r=R$ and $r=r_B$ to get the
+claimed inclusions for $P_j^b$. Every point in $\cD$ converges under
+$X\mapsto a^2E(X)^\ell$ to $ax_0\in D_b$. Its preimage of $D_b$
+in $u(\Delta)$ is $P_{-2}^b\subset D_b$, giving $\cD\subset D_b$.
+
+For the inner inclusion let $|z|=1$ and put $\eta=r_B\xi$. Then
+\[
+ 2\Re\frac{(1-\lambda z)(1-\lambda\eta)}{1-\eta z}
+ =1-\lambda^2+
+ \frac{(1-\eta^2)|1-\lambda z|^2}{|1-\eta z|^2}.
+\]
+Divide by $1-\lambda\eta$ and integrate against $\nu$. Since
+$\lambda r_B=R$, we get
+\[
+ \frac{|u(r_Bz)|}{u(R)}
+ \ge\frac{1-\lambda^2}{2(1-\lambda r_B)}
+       \frac{|1-r_Bz|}{|1-\lambda z|}
+ \ge\frac{(1+\lambda)(r_B-1)}{2(1-\lambda r_B)}>1 .
+\]
+Indeed the square of the last modulus ratio is
+\[
+ \frac{(r_B-1)^2+2r_B(1-\Re z)}
+      {(1-\lambda)^2+2\lambda(1-\Re z)} .
+\]
+It is increasing in $1-\Re z$ since
+$r_B(1-\lambda)^2-\lambda(r_B-1)^2=(r_B-\lambda)(1-\lambda r_B)>0$.
+Thus its minimum occurs at $z=1$. The last step follows from
+$(1+3\lambda)r_B>(1+3\lambda)/\sqrt\lambda>3+\lambda$.
+As $u(1)=0$, univalence gives $aD_b\subset P_{-2}^b\subset u(\Delta)$.
+Now use $au(\Delta)\subset\cD$.
+\end{proof}
+
+\subsection{Changing the radius without losing a term}
+Write $A_c=D_c\setminus aD_c$, $U_c=A_c\setminus P_0^c$,
+$J_c=A_c\setminus P_{-1}^c$, $S_c=(aD_c\setminus P_{-1}^c)/a$
+and $M_n^c=\HH(P_n^c)$. Choose $a<\beta<b$ with
+$P_0^\beta\subset A_\beta$ and $P_{-1}^\beta\subset D_\beta$.
+Then
+\begin{equation}\label{change}
+ -d_\ell=\MM(U_\beta)+\MM(J_\beta)+\MM(S_\beta)
+                       -\sum_{n\ge1}M_n^\beta .
+\end{equation}
+To verify this, first use $\cD$ in place of $D_c$. In \eqref{prefix},
+$p_n=\HH(\cP_n\cD)$, and the two losses, counted with multiplicity,
+are the $w$-masses of
+$\cD\setminus(a\cD\cup\cP_0\cD)$ and
+$\cD\setminus\cP_{-1}\cD$. The latter counts $r=0$ a second time.
+
+\newpage
+\runningpart{One disk for all returns}
+For an enlargement with increment $Y$, the sum of the two losses
+increases by
+\[
+ 2\MM(Y)-\MM(aY)-\MM(\cP_0Y)-\MM(\cP_{-1}Y)
+   =\sum_{n\ge1}\HH(\cP_nY).
+\]
+Use this first for $\cD\subset D_b$, then for $D_\beta\subset D_b$.
+The closure of the first increment avoids zero and meets the positive
+axis only at $b$. For the second, the positive trace is in
+$[\beta,b]\subset(a,T_a)$. Continuation of $w$ and the one-sided
+bounds at the negative axis give finite mass in both cases.
+By \eqref{scaling}--\eqref{increment} all increments are finite.
+Partition the larger outer set minus the smaller excluded set in
+two ways. This proves the difference formula using finite increments
+alone. Finally split $D_\beta\setminus P_{-1}^\beta$ into $J_\beta$
+and $aS_\beta$ and apply scaling. This proves \eqref{change} even
+if $D_\beta$ does not contain $\cD$.
+
+\section{A Dirichlet space inequality}\label{dir}
+Set $r_\beta=\beta^{1/\ell}$, $A=\log(a\beta/x_0)$,
+$Z=\log(\beta/x_0)$ and choose $0<k<1$. Put
+\[
+ \omega_0=\frac{2\arctan k}{\rho},\qquad
+ T(z)=k^{-1}\tan\big(\omega_0(z-(A+Z)/2)\big).
+\]
+With $\operatorname{artanh} k<\pi\omega_0$, the map
+$T^{-1}(\xi)=(A+Z)/2+\arctan(k\xi)/\omega_0$ sends $\D$
+into $A<\Re z<Z$, $|\Im z|<\pi$. Indeed the absolute values of
+the two components of $\arctan(k\xi)$ are bounded by $\arctan k$
+and $\operatorname{artanh}k$, respectively, from the logarithmic
+formula. Let $\Omega=x_0\exp(T^{-1}(\D))\subset A_\beta$.
+For $\sigma>1$ we verify
+\begin{equation}\label{real}
+ \sigma r_\beta<1,\qquad
+ a\beta<u(\sigma r_\beta)<u(-\sigma r_\beta)<\beta .
+\end{equation}
+The function $\tau(t)=T(\log U(r_\beta t))$ interchanges the open
+half-planes and is real analytic on $[-\sigma,\sigma]$. Applying
+the diameter disk property to $-\tau$ gives $\tau(\sigma\D)\subset\D$.
+The local inverse at zero and analytic continuation therefore give
+$u(r_\beta\sigma\D)\subset\Omega$. In addition, the two values
+$u(\pm r_\beta/\alpha)$ lie strictly between $-\beta$ and $\beta$.
+The diameter disk property gives $P_{-1}^\beta\subset D_\beta$,
+as required for \eqref{change}.
+For the numerical check put $t=r_\beta/\alpha$. The endpoint beyond
+the local chart is evaluated by
+$U(-t)=a^{-1}U((e^{-s}U(\lambda t))^{1/\ell})$, which follows from
+\eqref{u}. The inner argument $\lambda t$ is less than one.
+To enclose $R$ first solve $e^{-s}U(R)=R^\ell$ on $(0,1)$. The
+two sides are respectively strictly decreasing and strictly increasing.
+The code makes sixty bisections, checking the sign at every midpoint.
+
+\newpage
+\runningpart{Comparison for every history}
+Set
+\[
+ z_*=\tanh\left(\frac{\operatorname{artanh}\tau(1)+
+                     \operatorname{artanh}\tau(-1)}2\right),\quad
+ \Psi(X)=\frac{T(\log(X/x_0))-z_*}{1-z_*T(\log(X/x_0))},
+\]
+and write $W(t)=\Psi(u(r_\beta t))$. Then $\Psi:\Omega\to\D$ is conformal. The disk automorphism
+symmetrizes the real endpoints. Thus $W$ is univalent on $\sigma\D$,
+$W(\sigma\D)\subset\D$, and $W(\D)\subset r_*\D$ whenever
+$W(-1)=-W(1)<r_*<1$.
+
+\subsection{Counting repeated visits}
+For an integer $p\ge0$ define
+\[
+ \Lambda_p=\ind_{J_\beta}+
+       \sum_{i=1}^p(\ind_{v^i U_\beta}+\ind_{v^i J_\beta}).
+\]
+The indicators add even where the sets overlap. Let
+$0\le w_0(\xi)\le\Lambda_p(\Psi^{-1}\xi)$ on $\D$.
+Iterate \eqref{scaling}, drop nonnegative terms, and use
+$\HH(U_\beta)=\HH(A_\beta)-M_0^\beta$. With
+$D_\Omega=\HH(\Omega)$ this yields
+\begin{equation}\label{compare2}
+ -d_\ell\ge D_\Omega+\int_\Omega w_0(\Psi X)h(X)\dd A(X)
+                       -\sum_{n\ge0}M_n^\beta .
+\end{equation}
+Here $D_\Omega>0$ since $\Omega$ contains $x_0$ and $h(x_0)>0$.
+
+\begin{prop}\label{form}
+Let $F_0(\xi)=\sum_{i\ge1}c_i\xi^i/\sqrt i$ with
+$\|c\|_2^2=\sum|c_i|^2<\infty$. Suppose for all such functions
+\begin{equation}\label{functional}
+ \sum_{j\ge1}\frac{j|[t^j]F_0(W(t))|^2}{1-\lambda^j}
+ -\frac1\pi\int_\D w_0(\xi)|F_0'(\xi)|^2\dd A(\xi)
+ \le \theta_0\|c\|_2^2,\qquad \theta_0<1 .
+\end{equation}
+Then $-d_\ell\ge(1-\theta_0)D_\Omega$.
+\end{prop}
+\begin{proof}
+On $\cl\Omega$ the positive real trace lies in
+$[a\beta,\beta]\subset(a^2,T_a)$ and the negative real axis is
+avoided. Hence the complete histories defining $h$ extend to a
+neighborhood of this compact set by \cite[Section 4]{F}.
+For an inverse history $\beta_n$ the initial area density contributes
+a constant times $|\beta_n|^{2/\ell-2}|\beta_n'|^2
+=\ell^2|(\beta_n^{1/\ell})'|^2$. Here the final root is included
+in the continuation theorem. In particular take
+\[
+ F_0(\xi)=\beta_n^{1/\ell}(\Psi^{-1}\xi)
+                  -\beta_n^{1/\ell}(\Psi^{-1}0)
+\]
+using a single continued root.
+
+By orthogonality, the Dirichlet integral divided by $\pi$ on $\D$
+equals $\|c\|_2^2$. On $P_n^\beta$ the same change of variables gives
+$\sum_{j\ge1}j|[t^j]F_0(W(t))|^2\lambda^{jn}$. Summing over $n\ge0$
+gives the first term of \eqref{functional}. The weighted term is the
+integral of the same derivative with the visit multiplicity.
+Multiply by the original constants and sum the nonnegative history
+contributions on each side, with the visit term on the right.
+First retain only finitely many $n$ on
+the gain side, then take the locally uniform Ces\`aro limit on
+$\cl\Omega$. Finally let the cutoff tend to infinity by monotone
+convergence. Substitution in \eqref{compare2} proves the result.
+\end{proof}
+
+\newpage
+\runningpart{The finite matrix}
+\subsection{The matrix and the omitted coefficients}
+Fix the input dimension $N$ and the output cutoff $J$. Define
+\[
+ V_{ij}=\sqrt{\frac{j}{i(1-\lambda^j)}}[t^j]W(t)^i,\qquad
+ Q=VV^*,\qquad
+ H_{ik}=\frac{\sqrt{ik}}{\pi}\int_\D w_0(\xi)
+                 \bar\xi^{\,i-1}\xi^{k-1}\dd A(\xi)
+\]
+for $1\le i,k\le N$, $1\le j\le J$. All entries are real by symmetry.
+Suppose $w_0$ vanishes outside $r_w\D$. Set
+\[
+ e_t=\frac{\sigma^{-2(J+1)}}{1-\lambda},\quad
+ e_s=\frac{r_*^{2(N+1)}}{1-\lambda},\quad
+ e_w=(2p+1)r_w^{2(N+1)} .
+\]
+
+\begin{lemma}\label{matrix}
+For $\epsilon>0$ and $0<\eta<1$, the pair of tests below implies
+\eqref{functional}.
+\begin{equation}\label{pivots}
+ \keyeq{\begin{aligned}
+ (\theta_0-e_t)I-(1+\epsilon)Q+(1-\eta)H&\succ0,\\
+ e_t+(1+\epsilon^{-1})e_s+(\eta^{-1}-1)e_w&<\theta_0 .
+ \end{aligned}}
+\end{equation}
+If $w_0=0$ it suffices to check $(\theta_0-e_t-e_s)I-Q\succ0$.
+\end{lemma}
+\begin{proof}
+Since $W$ is univalent on $\sigma\D$ with image in $\D$, the sum of
+$j|[t^j]F_0(W)|^2\sigma^{2j}$ is at most $\|c\|_2^2$. This bounds
+the output tail by $e_t\|c\|_2^2$. The input with $i>N$ has Dirichlet
+integral on $r_*\D$ bounded by $\pi r_*^{2(N+1)}\|c_{>N}\|_2^2$.
+Hence its weighted output norm squared is at most $e_s\|c_{>N}\|_2^2$.
+The same estimate with $r_w$ and $w_0\le2p+1$ gives the visit error
+$e_w\|c_{>N}\|_2^2$.
+
+On gains use $|a+b|^2\le(1+\epsilon)|a|^2+(1+\epsilon^{-1})|b|^2$.
+On visits use $|a+b|^2\ge(1-\eta)|a|^2-(\eta^{-1}-1)|b|^2$.
+In more detail, writing $c'=c_{\le N}$ and $c''=c_{>N}$,
+the left side of \eqref{functional} is at most
+\begin{align*}
+ & (c')^*\big((1+\epsilon)Q-(1-\eta)H+e_t I\big)c'\\
+ &\qquad +\big(e_t+(1+\epsilon^{-1})e_s+(\eta^{-1}-1)e_w\big)
+       \|c''\|_2^2 .
+\end{align*}
+The two lines of \eqref{pivots} thus bound the contributions by
+$\theta_0\|c'\|_2^2$ and $\theta_0\|c''\|_2^2$, respectively. When $w_0=0$, write the first $J$ output coordinates
+as an operator $[T_1,T_2]$ on the two input subspaces. Its squared
+norm is $\|T_1T_1^*+T_2T_2^*\|\le\|Q\|+e_s$.
+\end{proof}
+
+\newpage
+\runningpart{Visit multiplicities}
+\section{Verifying the visit integrals}\label{visits}
+For $6\le\ell\le16$ the matrix check sets $w_0=0$. For the remaining
+degrees of Theorem~\ref{second} we construct a lower bound for the
+number of visits on each polar rectangle. We work with $y=X/x_0$.
+Let $B_0=\beta/x_0$ and solve $U(t(y))=ay$ on the branch $t(0)=1$.
+Define
+\[
+ L(y)=s+\ell\log t(y),\qquad g_0(y)=e^{L(y)} .
+\]
+If $|\Im L(y)|<\pi$, the principal root of $x_0g_0(y)/a$ is $t(y)$,
+so $v(x_0g_0(y))=x_0y$. This angle check is essential for composing
+the correct inverses.
+
+\subsection{Validation of the forward calculation}
+Let $m(z)=P_*(z_1+z)$ for the center polynomial $P_*$ of
+\sectref{inverse}, and $\widetilde m=m-m(0)$. On $|z|\le d_0$ check
+\[
+ z_1+d_0<.99,\qquad
+ b_0=|m_1|-\sum_{j\ge2}j|m_j|d_0^{j-1}>1,\qquad
+ |m(0)|+10^{-24}+1.4aB_0<b_0d_0 .
+\]
+Use $d_0=.138,.102,.092$ on $18$--$38$, $40$--$56$, $58$--$64$,
+respectively. Rouch\'e's theorem, comparing to $m_1 z$, gives one
+simple root each for $\widetilde m(z)=ay$ and $P_c(z_1+z)=ay$
+when $|y|\le1.4B_0$. A secant of $\widetilde m$ has modulus at least
+$b_0$, by the bound on its nonlinear part. Hence the two roots differ
+by at most $(|m(0)|+10^{-24})/b_0$.
+The chart inverse $t=\psi(R_c(z_1+z))$ has $\Re t>.15$, $|t|<4$
+and $|t'|<50$. Since $|m(0)|<10^{-21}$ and $\ell\le64$, the error
+in $L$ from replacing the root is below $10^{-14}$.
+
+To bound the logarithm, use
+$|\Re\log t|\le\max(-\log .15,\log4)$, $|\Im\log t|<\pi/2$
+and $0<s<.90$. For all degrees in this test this gives
+$|s+\ell\log t|<200$.
+This holds on $|y|\le1.4B_0$. Series reversion through order $56$ incurs a tail
+at most $200(1.4)^{-57}/(1-1/1.4)$ on $|y|\le B_0$. For repeated
+evaluation keep only degrees zero through nine and add
+$\sum_{j=10}^{56}|L_j|B_0^j$ to the error, where $L_j$ are the
+computed coefficients for the polynomial inverse.
+
+\newpage
+\runningpart{Integration and positivity}
+\subsection{Which rectangles contribute}
+Divide $0\le|\xi|\le r_w$ into $n_g$ equal radial intervals and the
+upper semicircle into $2n_g$ equal angular intervals. Reflect the
+result to the lower half. For a full rectangle start with
+$y=\Psi^{-1}(\xi)/x_0$ and apply the following rules.
+\begin{enumerate}
+\item At time zero count only membership in $J_\beta$.
+The term $\HH(U_\beta)$ has already been used in \eqref{compare2}.
+\item At each of the next $p$ steps check the domain of the inverse
+and the principal argument condition, and replace $y$ by $g_0(y)$.
+When $a\beta<|x_0y|<\beta$ throughout the rectangle, count one visit
+for exclusion from $P_0^\beta$ and one for exclusion from $P_{-1}^\beta$.
+\item Drop an inconclusive contribution. Stop the chain if the input
+disk or sheet can no longer be certified. The inner radius is needed
+to count a visit, not to continue the inverse calculation.
+\end{enumerate}
+For exclusion first use the diameter disks. From degree $34$ onward
+one may also use supporting lines for $U(t\D)$ at
+$t=r_\beta,r_\beta/\alpha$. Each of $19$ directions is bounded on
+$2048$ closed arcs of the upper semicircle and reflected. Here
+$|\phi|<.62$, and a Cauchy estimate on $|w|=.91$ with bound $60$
+gives truncation error below $10^{-8}$ including the center error.
+The polynomial derivative bound $8$ accounts for arc width.
+A floating-point angle only selects which supporting lines to try.
+The strict half-plane tests use intervals. These rules give a
+piecewise constant $w_0$ satisfying the pointwise inequality in
+\sectref{dir} outside cell boundaries.
+
+\subhead{Integration}
+For a rectangle $[r_1,r_2]\times[\varphi_1,\varphi_2]$ together with
+its reflection, a single visit contributes to $H_{ik}$ exactly
+\[
+ \frac{2\sqrt{ik}}{\pi}\frac{r_2^{i+k}-r_1^{i+k}}{i+k}
+ \int_{\varphi_1}^{\varphi_2}\cos((k-i)t)\dd t .
+\]
+Use the angular width on the diagonal and the difference of sines
+divided by $k-i$ off the diagonal. The implementation groups equal
+endpoints before summing.
+
+The Taylor matrix is computed by power series arithmetic through
+degree $J$. Since $\phi(0)=0$, only the first $J$ coefficients of
+$P_c$ are needed. Beyond $n_0$ enclose each by the ball of radius
+$\eps$ centered at zero. Successive symmetric Schur complements
+must have strictly positive interval pivots. This proves positive
+definiteness by induction. With $\epsilon=.002$ and $\eta=.015$
+when visits are used, the tests in Lemma~\ref{matrix} give
+\begin{equation}\label{onepercent}
+ -d_\ell\ge(1-\theta_0)D_\Omega\ge .01D_\Omega .
+\end{equation}
+
+\newpage
+\runningpart{Return probabilities and their tail}
+\section{Returning to the original probabilities}\label{tail}
+For this step use the original radius $b$, keeping the smaller chart
+$\Omega$ for estimates. Write $M_n=M_n^b$. By Lemma~\ref{inner},
+$a^2D_b\subset\cD\subset D_b$, so
+\begin{equation}\label{sand}
+ M_{n+2}\le p_n\le M_n,\qquad
+ M_n=\sum_{j\ge1} a_j\lambda^{jn},\qquad a_j\ge0.
+\end{equation}
+For the series, pull the history primitives back by $u(Rt)$ and
+integrate on $|t|<\alpha^n$. Orthogonality gives nonnegative
+coefficients. The continuation domain contains $\cl{P_0^b}$ since
+its real trace lies in $[ab,u(-R)]\subset(a^2,T_a)$. Thus the same
+argument applies to the Ces\`aro limit. More explicitly, for finite
+averages the coefficient sums are uniformly bounded at a radius
+slightly larger than one, by compact continuation. A diagonal
+subsequence and a geometric majorant then give the series, including
+at $n=0$. Its first coefficient is
+$a_1=\pi R^2|u'(0)|^2h(x_0)$.
+
+Put $R_j=\lambda^j/(1-\lambda^j)$ and $m\ge1$. Define
+\begin{equation}\label{em}
+ \keyeq{E_m=R_1 a_1\lambda^{2m}
+            +R_2(M_{2m}-a_1\lambda^{2m}).}
+\end{equation}
+Summing the upper bound in \eqref{sand} over $n>2m$ proves
+$\sum_{n>2m}p_n\le E_m$, since $R_j\le R_2$ for $j\ge2$.
+This direction is what makes a positive value of $V_m-E_m$
+sufficient for a negative drift.
+
+\begin{proof}[Proof of Theorem~\ref{second}]
+Use only the first coefficient in the lower bound for $p_n$ in
+\eqref{sand}. For $j\ge2$ use
+$\lambda^{2mj}\le\lambda^{4m-2}\lambda^j$. The two estimates give
+\begin{align}
+ 0\le E_m-\sum_{n>2m}p_n
+ &\le c_1 a_1+c_2(M_1-\lambda a_1),\label{loss}\\
+ c_1&=(1+\lambda)\lambda^{2m+1},\qquad
+ c_2=R_2\lambda^{4m-2}.\notag
+\end{align}
+The first term is exactly
+$R_1a_1\lambda^{2m}(1-\lambda^2)$. This explains the two-level
+shift. Since $\beta/b>a$, we have
+$P_1^b\subset P_0^\beta\subset\Omega$, so $M_1\le D_\Omega$.
+For $\tau_b(t)=T(\log U(Rt))$ near zero, define
+\[
+ D_1^{\,b}=\frac{|\tau_b'(0)|^2}{(1-|\tau_b(0)|^2)^2}.
+\]
+For a single history, Cauchy--Schwarz on the derivative of $F_0$
+gives $|F_0'(\xi)|^2\le\|c\|_2^2/(1-|\xi|^2)^2$. Apply this at
+$\Psi(x_0)$. Invariance of the Poincar\'e metric cancels the disk
+automorphism in $\Psi$. Summing and taking the same limit gives
+$a_1\le D_1^{\,b}D_\Omega$. Consequently the right side of
+\eqref{loss} is bounded by
+\[
+ \bigl(c_2+(c_1-\lambda c_2)_+D_1^{\,b}\bigr)D_\Omega .
+\]
+The scalar tests in Table~\ref{matdata} give a coefficient strictly
+below $.009$. Together with \eqref{onepercent} this proves
+$V_m-E_m>(.01-.009)D_\Omega$.
+For larger $m$ both $c_1$ and $c_2$ decrease and both multipliers
+$a_1$ and $M_1-\lambda a_1$ in \eqref{loss} are nonnegative.
+Thus the same bound holds at every larger depth, including $16$.
+\end{proof}
+
+\newpage
+\runningpart{The finite comparison}
+\subhead{Three separate cutoffs}
+The number $m$ determines the last true return probability $p_{2m}$
+used in \eqref{prefix}. The integer $p$ bounds the number of inverse
+visits counted in \eqref{compare2}. The pair $(N,J)$ truncates the
+Dirichlet operator. In particular the factor $(1-\lambda^j)^{-1}$
+already sums all disk depths. Increasing a Taylor cutoff cannot
+replace the estimate of the true tail in \eqref{loss}.
+
+\subsection{Reading the test at degree 64}
+The row for $\ell=64$ uses $\beta=.91b$, $p=8$, $N=164$,
+$J=790$ and $\theta_0=.99$. The verification therefore has three
+distinct steps.
+\begin{enumerate}
+\item The real endpoint tests place $P_0^\beta$ inside $\Omega$
+and $P_{-1}^\beta$ inside $D_\beta$. The analytic inverse and these
+endpoints are computed anew for this test.
+\item The polar grid has $544$ radial intervals and $1088$ angular
+intervals on the upper half-disk. At most $17$ visits are counted
+at any point. The positive interval pivots in \eqref{pivots} and
+the scalar truncation check yield $-d_{64}\ge .01 D_\Omega$.
+\item For $m=16$ one has $2m=32$. The bound in \eqref{loss} is
+less than $.008979D_\Omega$, so $V_{16}-E_{16}>.001021D_\Omega$.
+Here $E_{16}$ uses the original disk, even though the visits were
+verified with the reduced radius.
+\end{enumerate}
+For clarity, the last comparison uses the unrounded coefficient
+$0.008978705\pm1.97\cdot10^{-10}$. The small difference between
+$.009$ and this upper endpoint is retained in the interval test.
+This calculation avoids computing any individual value of $h(X)$.
+The inequality holds for every complete history before the invariant
+density is obtained as a limit.
+
+\subhead{Comparison with the grid method}
+At the same degree E gives $d_{64}<-.10025$. This is an absolute
+bound because the weight is compared to a probability density before
+taking logarithms. The matrix test instead bounds the discrepancy
+between a finite comparison and the true mean, relative to the
+same mass $D_\Omega$. Its conclusion is usable without a numerical
+lower bound for this mass.
+
+\newpage
+\runningpart{Reproducibility}
+\section{Verification records and replay}\label{repro}
+The accompanying archive contains source code, decimal centers,
+integer weights, reference outputs and the tables in CSV format.
+The interval calculations use Arb through \texttt{python-flint}
+version 0.6.0. The recorded environment uses CPython 3.9.6.
+Run with assertions enabled. Centers, mesh refinements and weights
+may be proposed by floating-point calculations. Acceptance depends on
+reconstructing the enclosures from the saved inputs.
+
+\subhead{Full verification}
+The following commands start at the root of a fresh copy of the
+archive. The worker counts affect scheduling only. Some of the
+original programs write logs in their own directories.
+{\small\begin{verbatim}
+python3 -B propagation/verify.py --workers 3
+python3 -B returns/verify.py 3
+python3 -B common/replay.py --workers 3
+python3 -B weighted/replay.py 74 76 78 80 82
+DRIFT32_BITS=144 python3 -B drift_v3/verification/ab32/run.py 3
+python3 -B drift_v3/verification/high/run.py --bits 160 --workers 3
+python3 -B prefix/verify.py --jobs 3
+python3 -B weighted/replay.py kernel high
+\end{verbatim}}
+On systems without \texttt{fork}, use one worker for C.
+The first six commands correspond to A, B, C, D and the two parts of
+E. Check the exit status of every program. A completed map enclosure,
+a complete row count and, where relevant, the separate scalar
+comparisons are all required. The seventh command performs the
+thirty comparisons including the root, the disk geometry, the
+matrix and the bound in \eqref{loss}. The last command concerns
+the auxiliary estimates of Appendix~\ref{aux}.
+
+\subhead{Scope of the present replay}
+\begin{itemize}
+\item We repeated the full grid calculations for A at $4$ and E at
+$32$, and all thirty computations in Theorem~\ref{second}.
+We also regenerated the $61$-dimensional integer matrix of
+Appendix~\ref{aux} and compared it byte for byte with the reference.
+\item For each of the $47$ grid records we repeated the map enclosure,
+the tree and tail checks, the scalar checks where supplied, and the
+row at the address of the largest reported ratio. This last check
+alone cannot verify a maximum. For the other $45$ complete grids
+we use the archived exhaustive computations.
+\item We recomputed the orbit summaries from the stored histograms
+and the finite exit counts from the itineraries. The underlying
+orbits were not generated again. The replay of the external quartic
+data in Appendix~\ref{landing} is partial.
+\end{itemize}
+\datapath{Use \texttt{python3 -B audit.py} for the record checks and
+\texttt{python3 -B spot.py 3} for the selected rows. Full runs are listed above.}
+
+\clearpage
+\appendix
+\runningpart{Weighted grids}
+\section{Weighted transfer computations}\label{grids}
+A record corresponds to a grid and a degree. There are $47$ records
+at $42$ degrees. Two occurrences at a given degree refer to separate
+computations. The subscript in C is the reference degree of
+\eqref{affine}. The displayed ratio is the largest upper endpoint
+printed after the interval comparisons, rounded here to nine decimals.
+The mathematical bound is the rational number $q$.
+\tabtitle{rowsA}{Weighted grids through degree 46}
+\begin{center}\small
+\renewcommand{\arraystretch}{1.10}
+\begin{tabular*}{.97\linewidth}{@{\extracolsep{\fill}}rlrrrr@{}}
+\toprule
+$\ell$ & Test & Cells & Terms & Displayed ratio & $q$\\\midrule
+4 & A & 4784 & 191086 & 0.423794593 & 0.98\\
+6 & A & 1989 & 143065 & 0.618781670 & 0.98\\
+8 & A & 2552 & 285629 & 0.718660770 & 0.98\\
+10 & A & 3178 & 508223 & 0.783669761 & 0.98\\
+12 & A & 3924 & 847262 & 0.828262794 & 0.98\\
+14 & A & 4597 & 1286758 & 0.861998925 & 0.98\\
+16 & A & 5300 & 1865124 & 0.886269904 & 0.98\\
+18 & A & 6042 & 2609576 & 0.904551518 & 0.98\\
+20 & A & 6975 & 3626347 & 0.919396213 & 0.98\\
+22 & A & 7881 & 4853944 & 0.931119008 & 0.98\\
+24 & A & 8933 & 6430909 & 0.943092267 & 0.98\\
+26 & A & 9730 & 8094408 & 0.952935666 & 0.98\\
+28 & A & 10911 & 10386208 & 0.961236553 & 0.98\\
+30 & A & 12034 & 12995551 & 0.965486597 & 0.98\\
+32 & A & 13371 & 16257845 & 0.972070467 & 0.98\\
+32 & E & 9826 & 10060608 & 0.976839289 & 0.977\\
+34 & B & 14791 & 20114361 & 0.985209791 & 0.9999\\
+36 & B & 16115 & 24364347 & 0.989870738 & 0.9999\\
+38 & B & 17163 & 28694866 & 0.990242361 & 0.9999\\
+40 & B & 18487 & 34014296 & 0.990432533 & 0.9999\\
+42 & B & 20174 & 40668850 & 0.994007801 & 0.9999\\
+44 & B & 21622 & 47566329 & 0.995219967 & 0.9999\\
+46 & B & 23392 & 55951445 & 0.993363473 & 0.9999\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+The count of cells refers to the folded grid. With $n_1$ cells
+of label one and $n_c$ cells in total, the number of admissible
+pairs on the individual cells is $n_c\ell J_0-n_1$.
+For instance, in E at $32$, $9826\cdot1024-1216=10060608$.
+All terms with $j\ge J_0$ are bounded in one geometric sum per row.
+\datapath{Full precision as printed in the original logs is retained in
+\texttt{tables/fibonacci\_degree\_checks.csv}.}
+
+\newpage
+\runningpart{Weighted grids}
+\tabtitle{rowsB}{Weighted grids from degree 48 through degree 128}
+\begin{center}\small
+\renewcommand{\arraystretch}{1.10}
+\begin{tabular*}{.97\linewidth}{@{\extracolsep{\fill}}rlrrrr@{}}
+\toprule
+$\ell$ & Test & Cells & Terms & Displayed ratio & $q$\\\midrule
+48 & B & 25305 & 65588181 & 0.995086741 & 0.9999\\
+50 & B & 26140 & 73189482 & 0.995191412 & 0.9999\\
+52 & B & 28104 & 84758990 & 0.996181709 & 0.9999\\
+54 & B & 30021 & 97265201 & 0.997177853 & 0.9999\\
+56 & B & 32262 & 112010660 & 0.997850932 & 0.9999\\
+58 & B & 34167 & 126824717 & 0.998394228 & 0.9999\\
+60 & B & 36259 & 143582290 & 0.999507663 & 0.9999\\
+62 & B & 37878 & 159690110 & 0.999892607 & 0.9999\\
+62 & C$_{64}$ & 59632 & 229219973 & 0.997041567 & 0.99995\\
+64 & C$_{64}$ & 59632 & 244247237 & 0.997346048 & 0.99995\\
+64 & E & 39903 & 163438974 & 0.993715438 & 0.995\\
+66 & C$_{64}$ & 59632 & 259751557 & 0.997258209 & 0.99995\\
+66 & C$_{68}$ & 81978 & 357088783 & 0.996510408 & 0.99995\\
+68 & C$_{68}$ & 81978 & 379058887 & 0.996159437 & 0.99995\\
+70 & C$_{68}$ & 81978 & 401684815 & 0.996459920 & 0.99995\\
+72 & C$_{68}$ & 81978 & 424966567 & 0.996399875 & 0.99995\\
+74 & D & 78398 & 429300252 & 0.997563506 & 0.999\\
+76 & D & 101849 & 588270469 & 0.996494629 & 0.999\\
+78 & D & 102194 & 621738932 & 0.996678611 & 0.999\\
+80 & D & 102764 & 657680224 & 0.997373490 & 0.999\\
+82 & D & 103104 & 693261941 & 0.997564009 & 0.999\\
+126 & C$_{128}$ & 300499 & 4770696096 & 0.998142955 & 0.99995\\
+128 & C$_{128}$ & 300499 & 4923349588 & 0.998127438 & 0.99995\\
+128 & E & 296607 & 65614549 & 0.998434865 & 0.999\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+\subhead{Counting the terms}
+B, C and D report the number of admissible pairs before sharing
+enclosures between cells. E at $128$ reports the cost after sharing.
+With $2101$ coarse squares it records
+$2101(128^2-106)+106n_c-n_1$. This accounts for the large difference
+in the two term counts at $128$. The ratio in a row always includes
+the entire infinite tail.
+
+\subhead{Trial weights}
+At degrees $64$ and $128$ earlier searches on meshes $1/28$ and
+$1/72$ had trial maxima about $1.00661$ and $1.00288$. These weights
+gave no contraction. The fine meshes in E are $1/40$ and $1/108$.
+The two coarse search logs are preserved with the high-degree checks.
+
+
+\subhead{Two degree-32 grids}
+The original $160$-bit comparison with $q=.98$ used the same
+$9826$ cells as E. It gave $d_{32}<-.202$. We count this grid
+once, under the stronger threshold $.977$. Test A instead uses
+$13371$ cells at degree $32$ and includes six further counts in the
+finite sum. These are separate files. The displayed maximum for A
+cannot be substituted for its checked value of $q$.
+
+\newpage
+\runningpart{Matrix parameters}
+\section{Parameters for the finite comparison}
+The last column bounds $c_2+(c_1-\lambda c_2)_+D_1^{\,b}$ in
+\eqref{loss}. It is rounded upwards from the interval printed by
+the scalar check. The column $m$ gives a sufficient depth for each
+row. We make no minimality claim.
+\tabtitle{matdata}{Matrix dimensions, visit counts, return depths and relative errors}
+\begin{center}\small
+\renewcommand{\arraystretch}{1.065}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrrrrrrrrr@{}}
+\toprule
+$\ell$&$\beta/b$&$k$&$p$&$N$&$J$&$n_g$&$\theta_0$&$m$&Error $<$\\\midrule
+6 & .69 & .87 & 0 & 16 & 108 & --- & 0.42 & 2 & 0.003159\\
+8 & .75 & .87 & 0 & 16 & 108 & --- & 0.58 & 3 & 0.002401\\
+10 & .81 & .87 & 0 & 16 & 108 & --- & 0.70 & 3 & 0.006833\\
+12 & .83 & .87 & 0 & 16 & 108 & --- & 0.80 & 4 & 0.004481\\
+14 & .87 & .87 & 0 & 16 & 108 & --- & 0.90 & 4 & 0.008411\\
+16 & .89 & .87 & 0 & 16 & 108 & --- & 0.98 & 5 & 0.005625\\
+18 & .865 & .85 & 3 & 99 & 350 & 344 & 0.99 & 6 & 0.004256\\
+20 & .875 & .85 & 3 & 99 & 350 & 344 & 0.99 & 6 & 0.006594\\
+22 & .89 & .85 & 3 & 99 & 350 & 344 & 0.99 & 7 & 0.004855\\
+24 & .89 & .85 & 3 & 99 & 350 & 344 & 0.99 & 7 & 0.006957\\
+26 & .895 & .84 & 3 & 99 & 350 & 344 & 0.99 & 8 & 0.005320\\
+28 & .90 & .84 & 3 & 99 & 350 & 344 & 0.99 & 8 & 0.007162\\
+30 & .90 & .84 & 3 & 99 & 350 & 344 & 0.99 & 9 & 0.005588\\
+32 & .90 & .84 & 3 & 99 & 350 & 344 & 0.99 & 9 & 0.007258\\
+34 & .91 & .81 & 5 & 142 & 790 & 288 & 0.99 & 10 & 0.005812\\
+36 & .91 & .81 & 5 & 142 & 790 & 288 & 0.99 & 10 & 0.007321\\
+38 & .91 & .81 & 5 & 142 & 790 & 288 & 0.99 & 11 & 0.005916\\
+40 & .91 & .81 & 5 & 142 & 790 & 288 & 0.99 & 11 & 0.007280\\
+42 & .91 & .81 & 5 & 142 & 790 & 288 & 0.99 & 11 & 0.008831\\
+44 & .91 & .81 & 5 & 142 & 790 & 288 & 0.99 & 12 & 0.007209\\
+46 & .91 & .81 & 5 & 142 & 790 & 288 & 0.99 & 12 & 0.008609\\
+48 & .91 & .81 & 5 & 142 & 790 & 288 & 0.99 & 13 & 0.007120\\
+50 & .91 & .81 & 5 & 142 & 790 & 288 & 0.99 & 13 & 0.008394\\
+52 & .91 & .81 & 5 & 142 & 790 & 288 & 0.99 & 14 & 0.007021\\
+54 & .91 & .81 & 5 & 142 & 790 & 420 & 0.99 & 14 & 0.008189\\
+56 & .91 & .795 & 5 & 142 & 790 & 420 & 0.99 & 15 & 0.006970\\
+58 & .91 & .795 & 8 & 164 & 790 & 544 & 0.99 & 15 & 0.008054\\
+60 & .91 & .795 & 8 & 164 & 790 & 544 & 0.99 & 16 & 0.006866\\
+62 & .91 & .795 & 8 & 164 & 790 & 544 & 0.99 & 16 & 0.007871\\
+64 & .91 & .795 & 8 & 164 & 790 & 544 & 0.99 & 16 & 0.008979\\
+\bottomrule
+\end{tabular*}
+\end{center}
+Use $(\sigma,r_*)=(1.024,.81)$ through $16$, $(1.01,.89)$ from
+$18$ to $32$, and $(1.005,.91)$ thereafter. The radius $r_w$ is
+$.967$ through $32$ when visits are used, and $.976$ thereafter.
+The polar grid has $2n_g$ angular intervals per semicircle.
+For $\ell=64$ the computed error coefficient is enclosed in
+$[.008978705\pm1.97\cdot10^{-10}]$.
+\datapath{The scalar enclosures and the last count $2m$ are recorded
+in \texttt{tables/degrees.csv}. The field \texttt{theta} there means $\theta_0$.}
+
+\newpage
+\runningpart{Auxiliary inequalities}
+\section{Auxiliary estimates for large degrees}\label{aux}
+These computations enter separate arguments for large $\ell$.
+We give the numerical implications in the notation of
+\cite[Sections 13--18]{F}. Their application requires the geometric
+and density estimates of that paper.
+
+\subsection{A positive definite integer matrix}
+Write $f_*(t)=\sum f_jt^j$ for the derivative of a normalized
+univalent function on $\D$. The coefficient theorem \cite{deBranges} gives
+$|a_j|\le1$ for $a_j=f_j/(j+1)^2$, and $a_0=1$. The quantity
+to be bounded is
+$\GG(h_{f_*})+.95\FF(h_{f_*})+\TT(h_{f_*})$, with
+$h_{f_*}$ as in \cite[Section 15]{F}.
+Truncate at $j=60$ and use the interval matrix $\mathsf H$ of
+the resulting form on $a=(a_0,\ldots,a_{60})$.
+Set $M=10000\cdot 2^{88}$ and round $M\operatorname{mid}(\mathsf H)$
+down entrywise to a symmetric integer matrix $\mathsf C$.
+The verified matrix is
+\[
+ \mathsf A=\mathsf C+(M/1000)I-(8221M/1000)e_0e_0^\top .
+\]
+Fraction-free elimination checks every division exactly. All $61$
+leading principal minors are positive. A second test reverses the
+coordinate order. Hence $a^*\mathsf C a/M>8.221-.061$, by applying
+the real form to the two components of the complex vector.
+The sum of entry errors is below $.006612$. The remaining errors
+are bounded as follows.
+\tabtitle{errmatrix}{Errors external to the interval matrix}
+\begin{center}
+\begin{tabular*}{.95\linewidth}{@{\extracolsep{\fill}}lr@{}}
+\toprule
+Source & Upper bound\\\midrule
+Fej\'er quadrature, $174$ panels and $11$ iterates & $8.33\cdot10^{-9}$\\
+Series at $111012$ polygon nodes & $.00008474$\\
+Series at $25092$ weighted evaluations & $.95\cdot .00001300$\\
+Half-plane integrals & $.00000102$\\\bottomrule
+\end{tabular*}
+\end{center}
+Their sum is below $.000099$. Thus the verified lower bound is
+\[
+ \keyeq{8.221-.061-.006612-.000099=8.153289>8.15 .}
+\]
+Before this outward rounding the program reports
+$8.1532905756\pm1.18\cdot10^{-11}$ for the computed lower bound.
+This number bounds an auxiliary functional. It is neither a drift
+estimate nor a value of the critical degree.
+\datapath{See \texttt{weighted/high/second\_matrix.py},
+\texttt{integer\_test.py} and \texttt{replay/auxiliary.log}.}
+
+\newpage
+\runningpart{Scalar checks}
+\subsection{Two independent series checks}
+For the paired integral of \cite[Section 6]{W}, put
+$A_j=4j+2$, $B_j=4j+4$, $c_0=1$,
+$c_{j+1}=c_j(2j+3)/(2j+2)$. In the notation of that paper,
+\[
+ I(s)=8\pi\sum_{j\ge0}c_j^2
+ \left(\frac{1}{A_j(A_j-s)}-\frac{1}{B_j(B_j+s)}\right).
+\]
+For $0\le s\le1/2$ and $j\ge1$ the difference is bounded by
+$5/(4j)^3$, by combining the fractions. Induction gives
+$c_j^2\le2j+1$. Thus the tail after $N$ is bounded by
+$8\pi(15/64)\sum_{j>N}j^{-2}<8/N$.
+For $N=50000$ the integer recurrence rounds both endpoints in units
+of $10^{-40}$. Using $\pi<355/113$ yields
+\[
+ I(.364)<8.117,\qquad I(.3696)<8.15.
+\]
+The parameter $s$ here is local to this integral.
+
+For a separate check on the limiting return tail take $x=.11$
+and $z=e^{-2x}$. With $d_j=4^{-j}\binom{2j}{j}$ set
+\[
+ S(x)=\pi\sum_{j\ge1}(2j-1)d_j^2z^{2j+1}.
+\]
+The Wallis bound $d_j^2<1/(\pi j)$ gives a remainder less than
+$2z^{203}/(1-z^2)$ after $100$ terms. The calculation yields
+$1.84513<S(.11)<1.84515$ and $8.15-2\pi-S(.11)>.021$.
+This estimate concerns that series alone. It supplies no uniform
+bound on the finite-degree error in \eqref{loss}.
+
+\subsection{Relation to the large-degree theorem}
+In \cite{F} the lower bound $8.15$ enters the limit estimate
+$C_{\rm Fib}\ge8.15-2\pi$. The separate finite-degree argument of
+\cite[Sections 19--21]{F} gives the sufficient threshold
+$\ell_0=10^{1\,000\,000}$. Its error estimates are needed for that
+conclusion. The calculations in this appendix do not determine the
+least possible threshold. In particular they give no sign conclusion
+at an intermediate degree by continuity or extrapolation.
+\datapath{The scalar calculations are in \texttt{weighted/kernel\_bounds.py}
+and \texttt{prefix/tail\_series.py}.}
+
+\newpage
+\runningpart{Landing comparison}
+\section{Necessary depths in the landing comparison}\label{landing}
+We record a comparison with the uniform majorant in
+\cite[Theorem 7.3]{Zhang}, using the reduction of \cite[Section 22]{F}.
+Write $V^+=V\cap\{\Im z>0\}$, $P_+=\area(V^+)$ and use $\gamma$ for the loss parameter of
+that test. Let $M>\rho$ be a validated upper bound and set
+\begin{align*}
+ L&=e^{-2M/\ell},&
+ S&=\ell\log\left(1+\frac{L}{\ell(1+L/9.2)}\right),\\
+ r_*&=e^{-(2M+1.01)/\ell},&
+ \delta&=\frac{16(e^{(M-S)/\ell}-1)^2}{30r_*^2}.
+\end{align*}
+The necessary inequality is
+$e^{-4M(n-1)/\ell}<\gamma/P_+<\delta$.
+Taking logarithms gives
+$n\ge2+\lfloor-\ell\log\delta/(4M)\rfloor$.
+When $m_0=n-1$ the time-zero terms alone give
+$n\ge2+\lfloor\ell\log2/(4M)\rfloor$. The bounds on $M$ and the
+two integer parts are evaluated at 192 bits.
+\tabtitle{depths}{Necessary depths with the uniform majorant}
+\begin{center}
+\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}rrrrrr@{}}
+\toprule
+$\ell$&$M$&$a_3/P_+>$&Time-zero bound&$\gamma/P_+<$&General bound\\\midrule
+32 & 4.1 & .35879 & 3 & .011874 & 10\\
+64 & 4.4 & .57694 & 4 & .002439 & 23\\
+128 & 4.6 & .75013 & 6 & .000556 & 54\\
+256 & 4.8 & .86070 & 11 & .000139 & 120\\
+512 & 4.9 & .92629 & 20 & .00003447 & 270\\\bottomrule
+\end{tabular*}
+\end{center}
+Here $a_3$ denotes the third landing area in \cite{Zhang}, with
+$a_3/P_+\ge\alpha^8>e^{-8M/\ell}$. At degree $512$ the expression inside the floor is between $268.42$
+and $268.43$. This excludes $n\le269$. Success at $270$ is open in
+this comparison. None of these restrictions apply to \eqref{rowtest}.
+
+\subhead{External quartic computation}
+For $(n,m_0,t)=(3,2,5)$ the rational inputs from
+\cite[Proposition 12.1]{Zhang} are
+\[
+ A_3^+=\frac{23788665}{536870912},\qquad
+ \gamma=\frac{6481603931109663}{144115188075855872}.
+\]
+Their ratio is $2128573712302080/2160534643703221<1$.
+This gives $\chi_4> .00372589$ by the landing estimate in
+\cite[Section 22]{F}. The archived data cover $22$ selected jobs. We checked their success
+records and recomputed the comparison using the saved support rows.
+This does not repeat the construction of all landing and loss sets.
+Neither of our two tests uses the external quartic computation.
+\datapath{See \texttt{drift\_v3/verification/depth/check\_depth.py},
+\texttt{audit\_logs.py} and \texttt{replay/depth.log}.}
+
+\newpage
+\runningpart{Orbit statistics}
+\section{Orbit estimates at five degrees}\label{sample}
+These experiments use floating-point approximations of the canonical
+map. The return clock is that of \sectref{tower}. In particular each
+observed count contributes $r-2$, including the counts $0,1,2$.
+
+\subsection{Sampling and normalization}
+At each degree two batches of $300$ orbits use separate fits and
+random seeds. In the variable $v=X/x_0$ propose a uniform argument
+and a uniform log radius in $[-8.8,1.4]$. Retain points passing the
+numerical test for $\cS$. Alternate the two initial ranges
+$|v|\ge .6$ and $|v|<.6$. The two batches discard $2048$ and $8192$
+returns respectively. Each orbit contributes $80000$ returns through
+degree $128$, and $160000$ at $256$ and $512$.
+
+In this variable a descent gives $(a^2/x_0)t^\ell$ with $U(t)=v$.
+The code uses a local series near zero and Newton iteration from a
+table elsewhere. It rescales by $a^{-1}$ while the next point lies
+in the numerical basin. The two batches vary the trapping regions
+and floating-point contraction settings. The stored histograms retain
+every observed count, together with the displacement in each quarter
+of each orbit.
+
+For orbit $i$ let $n_i(j)$ count the returns with $r=j$ and put
+$d_i=\sum_j(j-2)n_i(j)/\sum_j n_i(j)$. With $n=600$ the reported
+standard error is
+\[
+ \widehat d=\frac1n\sum_i d_i,\qquad
+ {\rm SE}=\left(\frac{\sum_i(d_i-\widehat d)^2}{n(n-1)}\right)^{1/2}.
+\]
+Thus the sample units are whole orbits. Multiplication by $\log\ell$
+uses the natural logarithm.
+\tabtitle{orbits}{Empirical drift per return and its logarithmic normalization}
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrrrrr@{}}
+\toprule
+$\ell$&Returns ($10^6$)&$\widehat d$&SE&$(\log\ell)\widehat d$&Scaled SE\\\midrule
+32 & 48 & -1.09897950 & 0.0002757 & -3.808773 & 0.0009556\\
+64 & 48 & -1.00395083 & 0.0004180 & -4.175314 & 0.0017384\\
+128 & 48 & -0.91905015 & 0.0005982 & -4.459259 & 0.0029024\\
+256 & 96 & -0.84837100 & 0.0006091 & -4.704368 & 0.0033773\\
+512 & 96 & -0.79220606 & 0.0008450 & -4.942039 & 0.0052716\\
+\bottomrule
+\end{tabular*}
+\end{center}
+The standard error describes between-orbit dispersion. It gives no
+control of errors in the fitted map, the initial distribution or the
+unobserved tail. At $256$ and $512$ the signs in this table are
+empirical only.
+
+\newpage
+\runningpart{Long ascents}
+\subsection{How much of the mean comes from long ascents?}
+Let $\widehat p_j$ be the pooled observed frequency of $r=j$. Define
+$\widehat p_+=\sum_{j\ge3}\widehat p_j$,
+$\widehat g_+=\sum_{j\ge3}(j-2)\widehat p_j/\widehat p_+$.
+Then $\widehat d=\widehat p_+\widehat g_+-(2\widehat p_0+\widehat p_1)$.
+The first factor in the gain records the frequency of a positive
+block and the second its mean displacement conditional on $r\ge3$.
+
+\tabtitle{parts}{Positive and negative contributions per return}
+\begin{center}\small
+\begin{tabular*}{.98\linewidth}{@{\extracolsep{\fill}}rrrrrr@{}}
+\toprule
+$\ell$&$\widehat p_+$&$\widehat g_+$&Gain&Loss&Largest $r$\\\midrule
+32 & 0.057673 & 4.1872 & 0.241486 & 1.340466 & 74\\
+64 & 0.057850 & 6.3778 & 0.368951 & 1.372902 & 129\\
+128 & 0.052430 & 9.3530 & 0.490382 & 1.409432 & 250\\
+256 & 0.046137 & 12.9180 & 0.595995 & 1.444366 & 417\\
+512 & 0.040809 & 16.7569 & 0.683834 & 1.476040 & 729\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\tabtitle{batches}{Batch means and contributions to the pooled mean from $r\ge64$}
+\begin{center}\small
+\begin{tabular*}{.98\linewidth}{@{\extracolsep{\fill}}rrrrr@{}}
+\toprule
+$\ell$ & Batch 1 & Batch 2 & Count & Contribution\\\midrule
+32 & -1.0991138 & -1.0988453 & 3 & 0.00000429\\
+64 & -1.0032334 & -1.0046683 & 1109 & 0.00161848\\
+128 & -0.9191092 & -0.9189911 & 23690 & 0.03815815\\
+256 & -0.8485175 & -0.8482245 & 179410 & 0.17254114\\
+512 & -0.7916550 & -0.7927572 & 271647 & 0.33659694\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\tabtitle{tails512}{Nested tails at degree 512, with $96\,000\,000$ returns}
+\begin{center}\small
+\begin{tabular*}{.98\linewidth}{@{\extracolsep{\fill}}rrrrr@{}}
+\toprule
+Cutoff & Count & Displacement & Contribution & Remaining mean\\\midrule
+16 &1031417&54171328&.564285&$-1.371223$\\
+32 &567963&44913288&.467847&$-1.267552$\\
+64 &271647&32313306&.336597&$-1.132006$\\
+128&87911&16357940&.170395&$-.963484$\\
+256&10660&3338135&.034772&$-.827070$\\
+512&140&80013&.000833&$-.793041$\\\bottomrule
+\end{tabular*}
+\end{center}
+For cutoff $k$ the contribution is $\sum_{j\ge k}(j-2)\widehat p_j$.
+The last column assigns zero displacement to these returns while
+keeping the denominator fixed. The rows overlap and cannot be
+added. At degree $512$, fewer than $.3\%$ of the returns have
+$r\ge64$, yet these returns account for about $49.22\%$ of the
+observed gain. The value $.336597$ is already included in the mean.
+\datapath{See \texttt{drift\_v3/verification/samples/} for the orbit code,
+\texttt{summary.py}, \texttt{tails.py} and the ten histogram files.}
+
+\newpage
+\runningpart{Earlier computations}
+\section{Earlier degree-32 computations}
+These records use separate samples. They are excluded from
+Table~\ref{orbits}. Each Taylor fit in Table~\ref{prior} uses $250$
+orbits and $80000$ returns per orbit. The critical degree is $32$
+in both rows.
+\tabtitle{prior}{Earlier histograms at degree 32}
+\begin{center}\small
+\begin{tabular*}{.97\linewidth}{@{\extracolsep{\fill}}rrrrrr@{}}
+\toprule
+Taylor degree & Burn-in & Returns & Ascents & Mean & SE\\\midrule
+48&512&20000000&18028135&$-1.09859325$&.000419\\
+64&2048&20000000&18033545&$-1.09832275$&.000438\\
+Combined&---&40000000&36061680&$-1.09845800$&.000303\\\bottomrule
+\end{tabular*}
+\end{center}
+An earlier one-step sample from normalized area on $S_B$ gave a
+mean of $-.695922$ with standard error $.002563$. Its initial law
+has not undergone equilibration.
+
+\subhead{Interpolation}
+Local polynomial interpolation of the transfer operator used
+signed coefficients. A preliminary $456$-node run had a leading
+eigenvalue near $1.277$ and negative density values. The following
+refinements are diagnostics only. The inequality \eqref{rowtest}
+uses positive weights and a rigorous upper bound for each row.
+\tabtitle{interp}{Archived transfer operator approximations}
+\begin{center}\small
+\begin{tabular*}{.97\linewidth}{@{\extracolsep{\fill}}rrrrr@{}}
+\toprule
+Nodes & Order & Largest $j$ & Leading eigenvalue & Mean\\\midrule
+1559&3&60&1.000016554&$-1.098781$\\
+2335&3&80&.999999819&$-1.098737$\\
+3265&4&96&.999999661&$-1.098720$\\\bottomrule
+\end{tabular*}
+\end{center}
+
+\subhead{A different return time}
+Let $q_\alpha(z)=f(\alpha z)$, let $K_q$ be the set of points
+remaining in $V$ under all iterates of $q_\alpha$, and start in
+$K_q\setminus\alpha K_q$. With
+$j=\max\{k:q_\alpha(x)\in\alpha^kK_q\}$ the new displacement is
+$j-1$. The record contains $1848262$ such returns for $10^6$
+returns to $S_B$, giving means $-.593467$ and $-1.096812$ on their
+respective clocks. In separate simulations with $500$ orbits of
+$5000$ steps and $300$ discarded steps, the first clock gave
+$4.5568652$ for real initial points sampled by length and
+$-.5945592$ for complex initial points sampled by area.
+\datapath{See \texttt{drift\_v3/logs/} and
+\texttt{drift\_v3/verification/earlier/drift32/principal/group.log}.}
+
+\newpage
+\runningpart{Polynomial itineraries}
+\subsection{Finite itineraries of the polynomial}
+In a separate experiment set $P_c(z)=z^{32}+c$ at
+$c\simeq-1.02258527473511049627$ and
+$H_c(w)=P_c(cw)/c=1-|c|^{31}w^{32}$.
+Put $d_i=H_c^i(0)$, $S_0=1$, $S_1=2$ and $S_n=S_{n-1}+S_{n-2}$.
+The numerical test starts with $\widehat I^1=\{|w|<R\}$,
+$R=.9082174303010669$. At levels $2$ through $24$ it tests $|w|\le R$,
+\[
+ H_c^{S_n}(w)\in\widehat I^{n-1},\qquad
+ |\arg(H_c^i(w)/d_i)|<\pi/32\quad(1\le i<S_n).
+\]
+Sample by length on the real diameter or by area on the disk and
+retain points in $\widehat I^9\setminus\widehat I^{10}$.
+At level $n$ apply $H_c^{S_n}$, start at $n-1$ and increase the
+level as long as the next test succeeds. Stop at level $1$ or $24$,
+or after $32$ returns. The maximum tested level is $24$.
+\tabtitle{poly}{Exit counts for $16000$ initial points in each law}
+\begin{center}\small
+\begin{tabular*}{.98\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Initial law & Lower exit & Upper exit & Unresolved & Net change / returns\\\midrule
+Length &3&15997&0&$239931/79877$\\
+Area &15112&368&520&$-116895/218156$\\\bottomrule
+\end{tabular*}
+\end{center}
+The recorded levels determine these ratios by telescoping the
+increments. The finite membership tests do not identify a principal
+nest rigorously. The experiment gives no polynomial transfer theorem.
+\datapath{See \texttt{replay/dimensions.log} and the files
+\texttt{real\_traces9.txt} and \texttt{traces9.txt} in the principal directory.}
+
+\begingroup\small\raggedright
+\begin{thebibliography}{99}
+\bibitem{deBranges}
+L. de Branges, \href{https://doi.org/10.1007/BF02392821}{A proof of the Bieberbach conjecture},
+\emph{Acta Math.} \textbf{154} (1985), 137--152.
+\bibitem{Buff}
+X. Buff, \href{https://doi.org/10.1017/S0143385700000705}{Fibonacci fixed point of renormalization},
+\emph{Ergodic Theory Dynam. Systems} \textbf{20} (2000), 1287--1317.
+We use the numbering of the author's preprint
+\href{https://www.math.univ-toulouse.fr/~buff/Preprints/Fibonacci/Fibonacci.pdf}{Fixed points of renormalization}.
+\bibitem{F}
+H. Ji, \emph{Drift and the area of Fibonacci Julia sets},
+working manuscript, \texttt{fibonacci\_drift.tex}.
+\bibitem{Q}
+H. Ji, \emph{An analytic proof of zero area for quartic Fibonacci Julia sets},
+companion manuscript, \texttt{fibonacci\_quartic.tex}.
+\bibitem{W}
+H. Ji, \emph{The positive pressure root for the Fibonacci level walk},
+research note, \texttt{weighted/fibonacci\_weighted\_root.tex}.
+\bibitem{KSS}
+O. Kozlovski, W. Shen and S. van Strien,
+\href{https://doi.org/10.4007/annals.2007.166.145}{Density of hyperbolicity in dimension one},
+\emph{Ann. of Math.} (2) \textbf{166} (2007), 145--182.
+See \href{https://annals.math.princeton.edu/wp-content/uploads/annals-v166-n1-p04.pdf\#page=17}{Theorem~4 in Section~3}.
+\bibitem{Zhang}
+R. Zhang, \emph{Zero area of quartic Fibonacci Julia sets},
+\href{https://arxiv.org/abs/2611.18993v1}{arXiv:2611.18993v1},
+with the \href{https://github.com/RunzeZhangMATH/quartic-fibonacci-verification/releases/tag/v1.0.0}{verification package, version 1.0.0}.
+\end{thebibliography}
+\endgroup
+\end{document}
+

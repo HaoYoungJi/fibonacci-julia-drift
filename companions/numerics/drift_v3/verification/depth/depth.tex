@@ -1,0 +1,231 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,microtype}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[colorlinks=true,urlcolor=blue!55!black,linkcolor=blue!55!black,citecolor=blue!55!black]{hyperref}
+\usepackage{xcolor}
+\newcommand{\C}{\mathbb C}
+\newcommand{\D}{\mathbb D}
+\newcommand{\HH}{\mathbb H}
+\newcommand{\ar}{\operatorname{area}}
+\newcommand{\dd}{\,d}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\sct}[1]{\par\medskip\noindent{\large\bfseries #1}\par\smallskip}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{3pt}
+\pagestyle{myheadings}
+\markboth{Fibonacci maps}{Fibonacci maps \hfill Necessary depths in the area criterion\qquad}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Necessary depths in Zhang's area criterion}\\[5pt]
+{\large Canonical Fibonacci maps of high even critical degree}
+\end{center}
+\noindent
+We give two obstructions to applying \cite[Theorem 7.3]{Z} at small depth.
+The second uses the full class of univalent maps in \cite[(7.1)]{Z}.
+Neither obstruction determines the area of the Julia set or the sign of a drift.
+The estimates below are deductions from the canonical geometry. They are separate from the quartic calculation in \cite{Z}.
+
+\sct{1. An obstruction at time zero}
+Use Zhang's normalization \cite[\S\S2--3, 6--7]{Z}. Write $h(z)=-\alpha^2z$,
+$h_j=h^{\circ j}$, $W_j=h_j(V)$, $V^+=V\cap\HH$ and $P=\ar(V^+)$.
+With $D$ the physical map, put
+\[
+ L_j^+=\{z\in V^+:D^k(hz)\in W_j\ \text{for some defined } k\ge0\},
+ \qquad a_j=\ar(L_j^+).
+\]
+The time-zero part is $h_{j-1}(V)\cap\HH$. The pieces are nested and $V$ is real symmetric, so
+\begin{equation}
+ a_j\ge P\alpha^{4(j-1)}. \label{time0}
+\end{equation}
+Let $E\subset A^+_{n,m_0}$ be an admissible loss set.
+By the disjointness in \cite[\S6]{Z} and the normalization in \cite[(7.6)]{Z},
+$E$ is disjoint from $L_{m_0+1}^+$. Define
+$g_E(z)=\int_E\overline C(z,w)^{-2}\dd A(w)$ as in \cite[(7.4)]{Z}.
+The identity is univalent, so $\overline C\ge C_*\ge1$. The hypotheses
+of Theorem 7.3 therefore require
+\[
+ a_n\le A_n^+<\gamma\le\ar(E)\le P-a_{m_0+1}.
+\]
+In particular,
+\begin{equation}
+ \boxed{\alpha^{4(n-1)}+\alpha^{4m_0}<1.} \label{cheap}
+\end{equation}
+The quartic parameters $(n,m_0,t)=(3,2,5)$ require $2\alpha^8<1$.
+At degree $512$, the bounds on page 3 give $a_3/P>0.926$ and
+$\ar(E)/P<0.074$ when $m_0=2$. This obstruction persists at arbitrarily fine resolution.
+
+\sct{2. A stronger restriction for every choice of $m_0$ and $t$}
+Let $\xi=f(\alpha^2)$ and put $p=-\xi/\alpha^2$, $q=\xi/\alpha$.
+By \cite[Lemma 3.3]{Z}, $\Omega_*=\C\setminus((-\infty,p]\cup[q,\infty))$
+contains $\overline V$ and $q>1$. Write $R$ for the conformal radius
+of $\Omega_*$ at $1$. We claim that
+\begin{equation}
+ \boxed{P\alpha^{4(n-1)}<\gamma\le\frac{\pi}{60}R^2,\qquad
+ R=\frac{4(1-p)(q-1)}{q-p}<4(q-1).} \label{main}
+\end{equation}
+The restriction applies to the uniform lower bound on $g_E$ in Theorem 7.3.
+A proof using weighted averages directly in Proposition 7.2 would need a separate analysis.
+
+\newpage
+\sct{Proof of the conformal radius bound}
+For each fixed $t\ge1$, the upper half of some disk about $1$ lies in $L_t^+$.
+Indeed, $1=D(0)\in V$ and \cite[(3.4)--(3.5)]{Z} gives
+\[
+ h(1)=D^3(0),\qquad D^{S_{2t}-3}(h(1))=h_t(1)\in W_t.
+\]
+This is a finite physical itinerary through open domains. Its validity and the final inclusion persist on a neighborhood, whose radius may depend on $t$.
+
+Since $C_t^+$ covers $L_t^+$ up to a null set, we can choose $z_i\to1$ in
+$C_t^+$ with $g_E(z_i)\ge\gamma$. For the supremum $C_*$ in \cite[(7.1)]{Z},
+the function $C_*^{-2}$ is upper semicontinuous and bounded by $1$.
+Reverse Fatou on the finite-area set $E$ gives
+\[
+ \gamma\le\limsup_i\int_E C_*(z_i,w)^{-2}\dd A(w)
+ \le\int_E C_*(1,w)^{-2}\dd A(w).
+\]
+This argument requires no continuity of the chosen majorant $\overline C$.
+
+Take the symmetric Riemann map $\phi:\Omega_*\to\D$ with
+$\phi(1)=0$ and $\phi'(1)=1/R>0$. For each $w$ put $r=|\phi(w)|$.
+Choose a rotation of the Koebe function $k(\zeta)=\zeta/(1+\zeta)^2$
+whose derivative at $\phi(w)$ has modulus $(1-r)/(1+r)^3$.
+Composing this rotation of $k$ with $\phi$ gives a competitor in the
+supremum defining $C_*(1,w)$. The rotation may depend on $w$. Hence
+\[
+ C_*(1,w)^{-2}\le R^2|\phi'(w)|^2\frac{(1-r)^2}{(1+r)^6}.
+\]
+Since $\phi(E)\subset\D\cap\HH$, changing variables yields
+\[
+ \gamma\le\pi R^2\int_0^1\frac{r(1-r)^2}{(1+r)^6}\dd r
+ =\frac{\pi R^2}{8}\int_0^1(x^2-x^4)\dd x
+ =\frac{\pi R^2}{60}.
+\]
+Here $x=(1-r)/(1+r)$. The map $\chi(z)=\sqrt{(z-p)/(q-z)}$ onto the right half-plane gives $R=2\chi(1)/\chi'(1)$, proving \eqref{main}.
+
+\sct{3. Bounds on the canonical parameters}
+Put $\lambda=\alpha^2$, $a=\alpha^\ell$, $\rho=-\log a$.
+Write $f(z)=F(z^\ell)$, $u=F^{-1}$, $x_0=u(0)$, $s=\log(a/x_0)$ and
+$t_0=\ee^{-s/\ell}$. By \cite[\S2.2 and Lemma 3.3]{Z} and \cite{B},
+$u$ is univalent and interchanges the half-planes on
+$\Delta=\C\setminus((-\infty,-1/\lambda]\cup[1/\lambda^2,\infty))$.
+In Zhang's notation $u=a\iota$. The positive zero $t_0$ of $q_\alpha$
+satisfies $\alpha<\xi<t_0<1$. Thus $0<s<\rho$. We have
+$G(t_0)=t_0$ and $G'(t_0)=-\lambda$ by differentiating
+$q_\alpha\circ G=-\lambda q_\alpha$ at the simple zero.
+Since $G(z)=F(a^2z^\ell)$, this gives
+$u(t_0)=ax_0$ and $t_0u'(t_0)=-\ell ax_0/\lambda$.
+
+\newpage
+\noindent
+For $b(z)=\ee^{z/\ell}-1$, the Herglotz representation gives
+\begin{equation}
+ p_\ell(z):=\frac{u(t_0\ee^{z/\ell})}{ax_0}
+ =1-\frac{\ell}{\lambda}\int\frac{b(z)}{1-\theta b(z)}\dd\sigma(\theta),
+ \qquad -\tfrac12\le\theta\le\frac1{\ee^{(4\rho+s)/\ell}-1}<\frac{\ell}{4\rho}.
+ \label{herg}
+\end{equation}
+Indeed, apply the representation to $1-u(t_0(1+b))/(ax_0)$.
+The representing measure is supported outside the real interval of analyticity
+$(-1-\ee^{(2\rho+s)/\ell},\ee^{(4\rho+s)/\ell}-1)$ by Stieltjes inversion.
+Subtract at $b=0$, weight by the inverse square of the real variable, and
+push forward by reciprocation. The linear term gives an atom at zero. The
+derivative at zero normalizes $\sigma$ to a probability.
+
+At $b=-1$ the upper bound on $\theta$ gives
+$\ee^\rho-1\ge2\ell\sinh(2\rho/\ell)\ge4\rho$, so $\rho>2.3$.
+Since $u(1)=0$, using the two bounds on $\theta$ at $z=s$ yields, for $\ell\ge32$,
+\[
+ \ell\log\left(1+\frac{\lambda}{\ell(1+\lambda/9.2)}\right)
+ \le s\le\ell\log\frac{2\ell+\lambda}{2\ell-\lambda}<1.01 .
+\]
+The last bound follows by setting $\lambda=1$ and using the power series of
+$\operatorname{arctanh}$. Since $q_\alpha(\xi)=\alpha^4$ and
+$q_\alpha(\alpha)=\xi$, we have $u(\lambda^2)=a\xi^\ell$ and $u(\xi)=a^2$.
+Therefore
+\[
+ T=p_\ell(s-4\rho)=\xi^\ell/x_0,\qquad p_\ell(\log T-\rho)=\ee^s.
+\]
+By $\theta\ge-1/2$, $T\le1+(2\ell/\lambda)\tanh((4\rho-s)/(2\ell))\le1+4\rho/\lambda$.
+
+\noindent
+For a proposed upper bound $M\ge4$, set $L=\ee^{-2M/\ell}$,
+$Q=M-\log(1+4M/L)$ and $D_0=\ell(1-\ee^{-Q/\ell})$.
+If $\rho\ge M$ and $Q>0$, then $\rho-\log T\ge Q$, since the derivative
+of $x-\log(1+4x\ee^{2x/\ell})$ exceeds $1-1/x-2/\ell$.
+Using $\theta\le\ell/(4M)$ at $z=\log T-\rho$ in \eqref{herg} gives
+\begin{equation}
+ 1+\frac{D_0}{L(1+D_0/(4M))}\le\ee^s
+ \le\left(\frac{2\ell+L}{2\ell-L}\right)^\ell. \label{test}
+\end{equation}
+For the five rows below the left side exceeds the right side. Thus $\rho<M$.
+The entries are rounded outwards by weakening the bounds in \texttt{depth.log}.
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}\toprule
+$\ell$ & $M$ & $a_3/P$ exceeds & $\gamma/P$ below & necessary $n$\\\midrule
+32 &4.1&0.3587&0.01188&$\ge10$\\
+64 &4.4&0.5769&0.002439&$\ge23$\\
+128&4.6&0.7501&0.000556&$\ge54$\\
+256&4.8&0.8607&0.000139&$\ge120$\\
+512&4.9&0.9262&0.00003447&$\ge270$\\\bottomrule
+\end{tabular}
+\end{center}
+\noindent
+The last two columns refer to the hypotheses of Theorem 7.3. We derive them
+on the next page, using the unrounded bounds throughout.
+
+\newpage
+\sct{4. Area normalization and the depth test}
+By \cite[(2.4)--(2.5)]{Z}, $\{z:z^\ell\in u(\Delta)\}\subset V$.
+The disk of center $1$ and radius $9.2/\ell$ lies in $\Delta$ since
+$\ell\ge32$ and $\lambda^{-2}-1>4\rho/\ell$. Differentiating the
+representation in the variable $b$ at $b=\ee^{s/\ell}-1$ gives
+\[
+ |u'(1)|\ge ax_0\frac{\ell}{\lambda}
+ \frac{\ee^{s/\ell}}{(1+(\ee^{s/\ell}-1)/2)^2}
+ > ax_0\frac{\ell}{2}.
+\]
+Indeed $1<\ee^{s/\ell}<2$. By the Koebe quarter theorem, $u(\Delta)$
+contains the disk about $0=u(1)$ of radius $ax_0$ since $9.2/8>1$.
+Consequently
+\[
+ P\ge\tfrac{\pi}{2}(ax_0)^{2/\ell}>
+ \tfrac{\pi}{2}r_*^2,\qquad r_*=\ee^{-(2M+1.01)/\ell}.
+\]
+Set $S=\ell\log(1+L/(\ell(1+L/9.2)))$. From $s\ge S$ and $\xi<t_0$,
+we get $q<\ee^{(M-S)/\ell}$. Combining with \eqref{main} yields
+\[
+ \ee^{-4M(n-1)/\ell}<\frac{\gamma}{P}<
+ \delta:=\frac{16(\ee^{(M-S)/\ell}-1)^2}{30 r_*^2},
+ \qquad
+ n\ge 2+\left\lfloor\frac{-\ell\log\delta}{4M}\right\rfloor.
+\]
+At degree $512$ the expression inside the floor is between $268.42$ and
+$268.43$. The table gives necessary lower bounds only. Passing a depth
+test supplies neither a landing cover nor a loss certificate.
+
+\smallskip\noindent
+There is also a uniform obstruction. For all $\ell\ge32$ use $M=6$.
+Then $Q\ge Q_0=6-\log(1+24\ee^{12/32})$ and
+$D_0\ge D_*=32(1-\ee^{-Q_0/32})$ by monotonicity.
+The inequality $1+D_* /(1+D_*/24)>\ee^{1.01}$ contradicts
+\eqref{test} under $\rho\ge6$. Thus we may use $M=6$ uniformly.
+Since $\delta=O(\ell^{-2})$, any successful sequence of certificates of
+this form must satisfy $n\ge(\ell/12)\log\ell-O(\ell)$.
+
+\sct{Reproduction and scope}
+The script \texttt{check\_depth.py} checks the scalar comparisons with
+192-bit Arb arithmetic. It uses no fitted parameters. The supplied
+quartic audit reruns selected jobs from \cite{Z}, including all independent
+kernel rows for the supplied boxes. It does not rerun the trajectory search.
+The depth tests are independent of that replay.
+\begin{thebibliography}{9}\small\setlength{\itemsep}{0pt}
+\bibitem{B} X. Buff, \href{https://doi.org/10.1017/S0143385700000705}{Fibonacci fixed point of renormalization},
+\emph{Ergodic Theory Dynam. Systems} \textbf{20} (2000), 1287--1317.
+\href{https://www.math.univ-toulouse.fr/~buff/Preprints/Fibonacci/Fibonacci.pdf}{Author's preprint}, Theorems 1 and B.
+\bibitem{Z} R. Zhang, \href{https://arxiv.org/abs/2611.18993v1}{Zero area of quartic Fibonacci Julia sets},
+arXiv:2611.18993v1 (2026).
+\href{https://github.com/RunzeZhangMATH/quartic-fibonacci-verification/releases/tag/v1.0.0}{Verification package v1.0.0}.
+\end{thebibliography}
+\end{document}

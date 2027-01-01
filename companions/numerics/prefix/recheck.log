@@ -1,0 +1,343 @@
+CHECK 6
+circles, sector and derivative PASS
+finite columns through 400 bound [2.75602191e-17 +/- 4.13e-26]
+analytic tails and contraction PASS 6
+geom 6 [0.379057 +/- 4.01e-7] [0.114487941 +/- 1.43e-10] [-0.57623432 +/- 3.10e-10] Q11 [0.389684630 +/- 2.15e-10] [4.31200695e-9 +/- 1.80e-18]
+PASS 6 [0.42000 +/- 3e-10] [0.01039866 +/- 1.40e-9]
+RETURN_TAIL 6 2 [0.2509076 +/- 4.20e-8] [0.003158233 +/- 2.59e-10]
+VERIFIED 6
+
+CHECK 8
+circles, sector and derivative PASS
+finite columns through 400 bound [4.31420519e-14 +/- 2.57e-24]
+analytic tails and contraction PASS 8
+geom 8 [0.475513 +/- 2.70e-7] [0.0976166181 +/- 2.64e-11] [-0.65313211 +/- 3.97e-9] Q11 [0.534497284 +/- 2.14e-11] [2.08592717e-7 +/- 3.89e-16]
+PASS 8 [0.58000 +/- 3e-10] [0.01231103 +/- 3.37e-9]
+RETURN_TAIL 8 3 [0.2774273 +/- 1.65e-8] [0.002400161 +/- 3.47e-10]
+VERIFIED 8
+
+CHECK 10
+circles, sector and derivative PASS
+finite columns through 400 bound [4.63480530e-12 +/- 3.43e-21]
+analytic tails and contraction PASS 10
+geom 10 [0.542947 +/- 3.00e-7] [0.0876312266 +/- 2.62e-12] [-0.70887121 +/- 2.34e-9] Q11 [0.643652691 +/- 3.90e-10] [2.64965538e-6 +/- 3.28e-15]
+PASS 10 [0.70000 +/- 3e-10] [0.01412741 +/- 1.73e-9]
+RETURN_TAIL 10 3 [0.2816352 +/- 2.80e-8] [0.006832562 +/- 9.47e-11]
+VERIFIED 10
+
+CHECK 12
+circles, sector and derivative PASS
+finite columns through 400 bound [1.27286127e-10 +/- 5.54e-20]
+analytic tails and contraction PASS 12
+geom 12 [0.593475 +/- 3.46e-7] [0.0775053834 +/- 4.05e-11] [-0.74085992 +/- 2.44e-9] Q11 [0.733613432 +/- 2.44e-10] [1.01905749e-5 +/- 3.32e-14]
+PASS 12 [0.80000 +/- 3e-10] [0.01588331 +/- 4.98e-9]
+RETURN_TAIL 12 4 [0.2870133 +/- 2.78e-8] [0.004480345 +/- 5.87e-11]
+VERIFIED 12
+
+CHECK 14
+circles, sector and derivative PASS
+finite columns through 400 bound [1.54139952e-9 +/- 3.62e-18]
+analytic tails and contraction PASS 14
+geom 14 [0.633078 +/- 2.80e-7] [0.0719950878 +/- 2.69e-11] [-0.77622426 +/- 2.33e-9] Q11 [0.796888067 +/- 3.42e-10] [3.47440092e-5 +/- 2.15e-14]
+PASS 14 [0.90000 +/- 3e-10] [0.01759765 +/- 6.93e-10]
+RETURN_TAIL 14 4 [0.2810337 +/- 3.33e-9] [0.008410217 +/- 2.73e-10]
+VERIFIED 14
+
+CHECK 16
+circles, sector and derivative PASS
+finite columns through 400 bound [1.08614331e-8 +/- 4.52e-17]
+analytic tails and contraction PASS 16
+geom 16 [0.665124 +/- 4.94e-7] [0.0665457019 +/- 4.16e-11] [-0.79967248 +/- 2.39e-9] Q11 [0.850197165 +/- 1.12e-10] [5.61382083e-5 +/- 5.15e-15]
+PASS 16 [0.98000 +/- 3e-10] [0.01928170 +/- 3.16e-9]
+RETURN_TAIL 16 5 [0.2773458 +/- 1.27e-8] [0.005624682 +/- 4.29e-11]
+VERIFIED 16
+
+CHECK 18
+circles, sector and derivative PASS
+finite columns through 400 bound [5.59405300e-9 +/- 1.54e-18]
+analytic tails and contraction PASS 18
+push 18 [+/- 3.28e-6]
+grid 344 seconds 3.029
+tail, high, m11, H11 [0.00300193 +/- 2.22e-9] [0.559420 +/- 8.46e-8] [0.941684 +/- 4.25e-7] [0.429117 +/- 3.43e-7]
+secs 3.48921799659729
+PASS 18 344
+RETURN_TAIL 18 6 [0.2875575 +/- 2.49e-8] [0.004255971 +/- 3.20e-10]
+VERIFIED 18
+
+CHECK 20
+circles, sector and derivative PASS
+finite columns through 400 bound [2.42661343e-8 +/- 9.46e-18]
+analytic tails and contraction PASS 20
+push 20 [+/- 3.28e-6]
+grid 344 seconds 2.996
+tail, high, m11, H11 [0.00323745 +/- 1.14e-9] [0.559420 +/- 7.49e-8] [0.989533 +/- 9.18e-8] [0.445084 +/- 5.83e-8]
+secs 3.4464972019195557
+PASS 20 344
+RETURN_TAIL 20 6 [0.2828643 +/- 1.96e-8] [0.006593442 +/- 2.01e-10]
+VERIFIED 20
+
+CHECK 22
+circles, sector and derivative PASS
+finite columns through 400 bound [8.41294045e-8 +/- 4.89e-18]
+analytic tails and contraction PASS 22
+push 22 [+/- 3.28e-6]
+grid 344 seconds 3.006
+tail, high, m11, H11 [0.00347090 +/- 3.37e-9] [0.559420 +/- 6.54e-8] [1.02141 +/- 1.82e-6] [0.436381 +/- 3.36e-8]
+secs 3.4488680362701416
+PASS 22 344
+RETURN_TAIL 22 7 [0.2758471 +/- 1.42e-8] [0.004854140 +/- 4.43e-10]
+VERIFIED 22
+
+CHECK 24
+circles, sector and derivative PASS
+finite columns through 400 bound [2.42881486e-7 +/- 3.10e-16]
+analytic tails and contraction PASS 24
+push 24 [+/- 3.28e-6]
+grid 344 seconds 3.078
+tail, high, m11, H11 [0.00370265 +/- 3.06e-9] [0.559420 +/- 5.59e-8] [1.06948 +/- 4.17e-6] [0.464605 +/- 1.70e-7]
+secs 3.5375938415527344
+PASS 24 344
+RETURN_TAIL 24 7 [0.2725367 +/- 2.75e-8] [0.006956004 +/- 1.29e-10]
+VERIFIED 24
+
+CHECK 26
+circles, sector and derivative PASS
+finite columns through 400 bound [6.13997426e-7 +/- 9.10e-17]
+analytic tails and contraction PASS 26
+push 26 [+/- 3.28e-6]
+grid 344 seconds 3.097
+tail, high, m11, H11 [0.00393300 +/- 4.72e-9] [0.559420 +/- 4.65e-8] [1.11031 +/- 4.60e-6] [0.469501 +/- 4.24e-7]
+secs 3.5497190952301025
+PASS 26 344
+RETURN_TAIL 26 8 [0.2691293 +/- 4.20e-8] [0.005319813 +/- 3.05e-10]
+VERIFIED 26
+
+CHECK 28
+circles, sector and derivative PASS
+finite columns through 400 bound [1.38050077e-6 +/- 1.07e-15]
+analytic tails and contraction PASS 28
+push 28 [+/- 3.28e-6]
+grid 344 seconds 3.09
+tail, high, m11, H11 [0.00416217 +/- 4.02e-9] [0.559420 +/- 3.71e-8] [1.14125 +/- 4.82e-6] [0.471012 +/- 4.48e-7]
+secs 3.5452470779418945
+PASS 28 344
+RETURN_TAIL 28 8 [0.2637476 +/- 3.59e-9] [0.007161807 +/- 4.53e-10]
+VERIFIED 28
+
+CHECK 30
+circles, sector and derivative PASS
+finite columns through 400 bound [2.83293846e-6 +/- 3.61e-15]
+analytic tails and contraction PASS 30
+push 30 [+/- 3.28e-6]
+grid 344 seconds 3.23
+tail, high, m11, H11 [0.00439034 +/- 3.15e-9] [0.559420 +/- 2.78e-8] [1.18051 +/- 3.92e-6] [0.487933 +/- 4.90e-7]
+secs 3.767148017883301
+PASS 30 344
+RETURN_TAIL 30 9 [0.2596076 +/- 2.31e-8] [0.005587934 +/- 1.51e-10]
+VERIFIED 30
+
+CHECK 32
+circles, sector and derivative PASS
+finite columns through 400 bound [5.40023447e-6 +/- 2.40e-15]
+analytic tails and contraction PASS 32
+push 32 [+/- 3.28e-6]
+grid 344 seconds 3.173
+tail, high, m11, H11 [0.00461763 +/- 4.54e-9] [0.559420 +/- 1.85e-8] [1.21803 +/- 1.84e-6] [0.503026 +/- 2.17e-9]
+secs 3.6944611072540283
+PASS 32 344
+RETURN_TAIL 32 9 [0.2553909 +/- 2.63e-8] [0.007257207 +/- 1.41e-10]
+VERIFIED 32
+
+CHECK 34
+circles, sector and derivative PASS
+finite columns through 1190 bound [2.82081404e-6 +/- 3.01e-15]
+analytic tails and contraction PASS 34
+push 34 [+/- 3.28e-6]
+grid 288 seconds 8.049
+tail, high, m11, H11 [0.00195936 +/- 4.17e-9] [0.694042 +/- 3.84e-7] [1.24097 +/- 2.78e-6] [0.693802 +/- 1.68e-7]
+secs 10.28863000869751
+PASS 34 288
+RETURN_TAIL 34 10 [0.2532016 +/- 3.95e-8] [0.005811592 +/- 1.28e-10]
+VERIFIED 34
+
+CHECK 36
+circles, sector and derivative PASS
+finite columns through 1190 bound [5.01009545e-6 +/- 3.73e-15]
+analytic tails and contraction PASS 36
+push 36 [+/- 3.28e-6]
+grid 288 seconds 7.59
+tail, high, m11, H11 [0.00205073 +/- 2.62e-9] [0.694042 +/- 3.84e-7] [1.27369 +/- 1.83e-6] [0.720938 +/- 2.08e-7]
+secs 9.646096229553223
+PASS 36 288
+RETURN_TAIL 36 10 [0.2488938 +/- 3.48e-8] [0.007320452 +/- 3.97e-10]
+VERIFIED 36
+
+CHECK 38
+circles, sector and derivative PASS
+finite columns through 1190 bound [8.41479127e-6 +/- 2.55e-15]
+analytic tails and contraction PASS 38
+push 38 [+/- 3.28e-6]
+grid 288 seconds 7.573
+tail, high, m11, H11 [0.00214187 +/- 2.01e-9] [0.694042 +/- 3.84e-7] [1.30512 +/- 4.28e-6] [0.746297 +/- 3.50e-7]
+secs 9.656617879867554
+PASS 38 288
+RETURN_TAIL 38 11 [0.2446290 +/- 6.06e-9] [0.005915108 +/- 1.73e-10]
+VERIFIED 38
+
+CHECK 40
+circles, sector and derivative PASS
+finite columns through 1190 bound [3.97819650e-5 +/- 6.48e-16]
+analytic tails and contraction PASS 40
+push 40 [+/- 3.28e-6]
+grid 288 seconds 7.576
+tail, high, m11, H11 [0.00223280 +/- 2.83e-9] [0.694042 +/- 3.84e-7] [1.33534 +/- 2.59e-6] [0.770427 +/- 4.74e-7]
+secs 9.496686220169067
+PASS 40 288
+RETURN_TAIL 40 11 [0.2404260 +/- 2.66e-8] [0.007279624 +/- 7.76e-11]
+VERIFIED 40
+
+CHECK 42
+circles, sector and derivative PASS
+finite columns through 1190 bound [5.87790321e-5 +/- 6.55e-15]
+analytic tails and contraction PASS 42
+push 42 [+/- 3.28e-6]
+grid 288 seconds 7.325
+tail, high, m11, H11 [0.00232354 +/- 2.94e-9] [0.694042 +/- 3.83e-7] [1.36446 +/- 7.04e-7] [0.793265 +/- 4.64e-7]
+secs 9.345005989074707
+PASS 42 288
+RETURN_TAIL 42 11 [0.2362981 +/- 2.61e-8] [0.008830217 +/- 4.88e-10]
+VERIFIED 42
+
+CHECK 44
+circles, sector and derivative PASS
+finite columns through 1190 bound [8.49267667e-5 +/- 2.45e-14]
+analytic tails and contraction PASS 44
+push 44 [+/- 3.28e-6]
+grid 288 seconds 7.337
+tail, high, m11, H11 [0.00241412 +/- 4.72e-9] [0.694042 +/- 3.83e-7] [1.39254 +/- 3.28e-6] [0.815256 +/- 3.58e-7]
+secs 9.355993270874023
+PASS 44 288
+RETURN_TAIL 44 12 [0.2322545 +/- 3.17e-8] [0.007208210 +/- 7.90e-12]
+VERIFIED 44
+
+CHECK 46
+circles, sector and derivative PASS
+finite columns through 1190 bound [0.000117812417 +/- 1.07e-13]
+analytic tails and contraction PASS 46
+push 46 [+/- 3.28e-6]
+grid 288 seconds 7.548
+tail, high, m11, H11 [0.00250456 +/- 7.48e-10] [0.694042 +/- 3.83e-7] [1.41966 +/- 3.85e-6] [0.835998 +/- 7.43e-8]
+secs 9.660446882247925
+PASS 46 288
+RETURN_TAIL 46 12 [0.2283014 +/- 1.08e-8] [0.008608141 +/- 1.06e-10]
+VERIFIED 46
+
+CHECK 48
+circles, sector and derivative PASS
+finite columns through 1190 bound [0.000161831273 +/- 1.54e-13]
+analytic tails and contraction PASS 48
+push 48 [+/- 3.28e-6]
+grid 288 seconds 8.037
+tail, high, m11, H11 [0.00259486 +/- 1.03e-9] [0.694042 +/- 3.83e-7] [1.44588 +/- 3.41e-6] [0.855812 +/- 2.55e-7]
+secs 10.068165063858032
+PASS 48 288
+RETURN_TAIL 48 13 [0.2244426 +/- 2.50e-8] [0.007119099 +/- 4.05e-10]
+VERIFIED 48
+
+CHECK 50
+circles, sector and derivative PASS
+finite columns through 1190 bound [0.000214682373 +/- 2.50e-13]
+analytic tails and contraction PASS 50
+push 50 [+/- 3.28e-6]
+grid 288 seconds 7.97
+tail, high, m11, H11 [0.00268504 +/- 2.62e-9] [0.694042 +/- 3.82e-7] [1.47126 +/- 1.66e-6] [0.874746 +/- 7.93e-8]
+secs 9.99904727935791
+PASS 50 288
+RETURN_TAIL 50 13 [0.2206803 +/- 3.42e-9] [0.008393147 +/- 4.10e-10]
+VERIFIED 50
+
+CHECK 52
+circles, sector and derivative PASS
+finite columns through 1190 bound [0.000282997428 +/- 2.10e-13]
+analytic tails and contraction PASS 52
+push 52 [+/- 3.28e-6]
+grid 288 seconds 8.148
+tail, high, m11, H11 [0.00277512 +/- 4.95e-9] [0.694042 +/- 3.82e-7] [1.49584 +/- 1.76e-7] [0.892797 +/- 5.02e-8]
+secs 9.884113788604736
+PASS 52 288
+RETURN_TAIL 52 14 [0.2170152 +/- 3.68e-8] [0.007020615 +/- 1.37e-10]
+VERIFIED 52
+
+CHECK 54
+circles, sector and derivative PASS
+finite columns through 1190 bound [0.000362806764 +/- 2.63e-13]
+analytic tails and contraction PASS 54
+push 54 [+/- 3.28e-6]
+grid 420 seconds 14.512
+tail, high, m11, H11 [0.00286509 +/- 1.97e-9] [0.694042 +/- 3.82e-7] [1.51967 +/- 4.42e-6] [0.960441 +/- 7.79e-8]
+secs 16.389302015304565
+PASS 54 420
+RETURN_TAIL 54 14 [0.2134473 +/- 2.93e-8] [0.008188461 +/- 2.30e-10]
+VERIFIED 54
+
+CHECK 56
+circles, sector and derivative PASS
+finite columns through 1190 bound [0.000461502356 +/- 6.48e-14]
+analytic tails and contraction PASS 56
+push 56 [+/- 3.28e-6]
+grid 420 seconds 14.55
+tail, high, m11, H11 [0.00295497 +/- 9.43e-11] [0.694042 +/- 3.82e-7] [1.55301 +/- 5.23e-7] [0.982656 +/- 1.32e-7]
+secs 16.413837909698486
+PASS 56 420
+RETURN_TAIL 56 15 [0.2118918 +/- 1.49e-8] [0.006969952 +/- 1.14e-10]
+VERIFIED 56
+
+CHECK 58
+circles, sector and derivative PASS
+finite columns through 1190 bound [0.000571014078 +/- 6.44e-14]
+analytic tails and contraction PASS 58
+push 58 [+/- 3.28e-6]
+grid 544 seconds 38.35
+tail, high, m11, H11 [0.00304477 +/- 1.19e-9] [0.368327 +/- 1.42e-7] [1.57559 +/- 3.75e-6] [1.02993 +/- 4.74e-6]
+secs 40.69496703147888
+PASS 58 544
+RETURN_TAIL 58 15 [0.2084810 +/- 1.33e-8] [0.008053413 +/- 3.83e-10]
+VERIFIED 58
+
+CHECK 60
+circles, sector and derivative PASS
+finite columns through 1190 bound [0.000712468875 +/- 1.07e-13]
+analytic tails and contraction PASS 60
+push 60 [+/- 3.28e-6]
+grid 544 seconds 39.303
+tail, high, m11, H11 [0.00313449 +/- 9.59e-10] [0.368327 +/- 1.42e-7] [1.59754 +/- 4.71e-6] [1.04664 +/- 1.56e-6]
+secs 42.9612238407135
+PASS 60 544
+RETURN_TAIL 60 16 [0.2051642 +/- 8.08e-9] [0.006865478 +/- 4.64e-10]
+VERIFIED 60
+
+CHECK 62
+circles, sector and derivative PASS
+finite columns through 1190 bound [0.000863379182 +/- 2.22e-13]
+analytic tails and contraction PASS 62
+push 62 [+/- 3.28e-6]
+grid 544 seconds 39.18
+tail, high, m11, H11 [0.00322414 +/- 2.54e-9] [0.368327 +/- 1.42e-7] [1.61890 +/- 4.43e-6] [1.06242 +/- 5.62e-7]
+secs 42.750940799713135
+PASS 62 544
+RETURN_TAIL 62 16 [0.2019392 +/- 1.42e-8] [0.007870745 +/- 2.11e-11]
+VERIFIED 62
+
+CHECK 64
+circles, sector and derivative PASS
+finite columns through 1190 bound [0.00103522379 +/- 2.89e-12]
+analytic tails and contraction PASS 64
+push 64 [+/- 3.28e-6]
+grid 544 seconds 27.834
+tail, high, m11, H11 [0.00331373 +/- 1.05e-9] [0.368327 +/- 1.42e-7] [1.63968 +/- 2.99e-6] [1.07745 +/- 1.95e-6]
+secs 29.499052047729492
+PASS 64 544
+RETURN_TAIL 64 16 [0.1988036 +/- 3.34e-8] [0.008978705 +/- 1.97e-10]
+VERIFIED 64
+
+COMPLETE 30

@@ -1,0 +1,20 @@
+All decimal intervals are Arb enclosures.
+ell 32 R [4.10 +/- 3e-7] gap [0.03205775097 +/- 1.91e-12] S [0.7060457065 +/- 7.13e-12]
+  lower bound on a3/P [0.3587964654 +/- 5.96e-12] balanced n >= 3
+  upper bound on gamma/P [0.01187326947 +/- 4.48e-12] n-1 > [8.650664720 +/- 1.96e-10] necessary n >= 10
+ell 64 R [4.40 +/- 3e-7] gap [0.03040786186 +/- 2.60e-12] S [0.7912057412 +/- 1.70e-11]
+  lower bound on a3/P [0.5769498104 +/- 1.96e-11] balanced n >= 4
+  upper bound on gamma/P [0.002438401618 +/- 4.33e-13] n-1 > [21.87786374 +/- 8.91e-10] necessary n >= 23
+ell 128 R [4.60 +/- 3e-7] gap [0.006239922447 +/- 2.57e-13] S [0.8423757894 +/- 4.83e-11]
+  lower bound on a3/P [0.7501365668 +/- 2.91e-11] balanced n >= 6
+  upper bound on gamma/P [0.0005552256866 +/- 1.54e-14] n-1 > [52.14703224 +/- 1.23e-9] necessary n >= 54
+ell 256 R [4.80 +/- 3e-7] gap [0.04732746273 +/- 3.95e-12] S [0.8704283285 +/- 1.64e-11]
+  lower bound on a3/P [0.8607079764 +/- 2.51e-11] balanced n >= 11
+  upper bound on gamma/P [0.0001386382496 +/- 1.04e-16] n-1 > [118.4485672 +/- 2.48e-8] necessary n >= 120
+ell 512 R [4.90 +/- 3e-7] gap [0.05853865515 +/- 2.59e-12] S [0.8857420135 +/- 3.14e-11]
+  lower bound on a3/P [0.9262950190 +/- 4.10e-11] balanced n >= 20
+  upper bound on gamma/P [3.446794360e-5 +/- 2.88e-15] n-1 > [268.4207239 +/- 2.13e-10] necessary n >= 270
+Uniform rho < 6 check passed.
+22 selected jobs exited successfully.
+5905 rows. Exact minimum 3240802860456799/72057594037927936
+A3 upper 23788665/536870912 paper gamma 6481603931109663/144115188075855872 ratio 2128573712302080/2160534643703221 0.985206934082594

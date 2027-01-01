@@ -1,0 +1,45 @@
+ell,analytic_quartic,d_strict_upper_from_interval_test,winning_q,finite_comparison_depth_m,sample_drift,sample_orbit_se,sample_log_ell_times_drift,sample_returns,interval_sources
+4,d4 < -H(U)/3,-0.0063*ell,0.98,,,,,,propagation
+6,,-0.0063*ell,0.98,2,,,,,propagation
+8,,-0.0063*ell,0.98,3,,,,,propagation
+10,,-0.0063*ell,0.98,3,,,,,propagation
+12,,-0.0063*ell,0.98,4,,,,,propagation
+14,,-0.0063*ell,0.98,4,,,,,propagation
+16,,-0.0063*ell,0.98,5,,,,,propagation
+18,,-0.0063*ell,0.98,6,,,,,propagation
+20,,-0.0063*ell,0.98,6,,,,,propagation
+22,,-0.0063*ell,0.98,7,,,,,propagation
+24,,-0.0063*ell,0.98,7,,,,,propagation
+26,,-0.0063*ell,0.98,8,,,,,propagation
+28,,-0.0063*ell,0.98,8,,,,,propagation
+30,,-0.0063*ell,0.98,9,,,,,propagation
+32,,-0.2326,0.977,9,-1.0989795,0.0002757318607306401,-3.808772709590892,48000000,propagation + drift_v3
+34,,-ell/32000,0.9999,10,,,,,returns
+36,,-ell/32000,0.9999,10,,,,,returns
+38,,-ell/32000,0.9999,11,,,,,returns
+40,,-ell/32000,0.9999,11,,,,,returns
+42,,-ell/32000,0.9999,11,,,,,returns
+44,,-ell/32000,0.9999,12,,,,,returns
+46,,-ell/32000,0.9999,12,,,,,returns
+48,,-ell/32000,0.9999,13,,,,,returns
+50,,-ell/32000,0.9999,13,,,,,returns
+52,,-ell/32000,0.9999,14,,,,,returns
+54,,-ell/32000,0.9999,14,,,,,returns
+56,,-ell/32000,0.9999,15,,,,,returns
+58,,-ell/32000,0.9999,15,,,,,returns
+60,,-ell/32000,0.9999,16,,,,,returns
+62,,-ell/32000,0.9999,16,,,,,returns + common
+64,,-0.10025,0.995,16,-1.0039508333333333,0.0004180016940192118,-4.175314137274845,48000000,common + drift_v3
+66,,-ell/64000,0.99995,,,,,,common
+68,,-ell/64000,0.99995,,,,,,common
+70,,-ell/64000,0.99995,,,,,,common
+72,,-ell/64000,0.99995,,,,,,common
+74,,-ell/3200,0.999,,,,,,weighted
+76,,-ell/3200,0.999,,,,,,weighted
+78,,-ell/3200,0.999,,,,,,weighted
+80,,-ell/3200,0.999,,,,,,weighted
+82,,-ell/3200,0.999,,,,,,weighted
+126,,-ell/64000,0.99995,,,,,,common
+128,,-0.04002,0.999,,-0.9190501458333333,0.0005981884232072075,-4.459259121643071,48000000,common + drift_v3
+256,,,,,-0.8483709999999999,0.0006090544076847667,-4.70436773375057,96000000,
+512,,,,,-0.7922060625,0.0008450282955678622,-4.942038587799337,96000000,

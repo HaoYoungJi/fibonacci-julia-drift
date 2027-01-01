@@ -1,0 +1,179 @@
+Degree 34
+circle [1.120000 +/- 3e-11] PASS
+circle [1.001000 +/- 3e-11] PASS
+sector and derivative PASS
+finite columns through 800 bound [2.44197582e-6 +/- 4.94e-15]
+analytic tails and contraction PASS
+rho,s [3.60456864230949383075369601 +/- 3.48e-27] [0.791101804431859328911344552 +/- 4.48e-28]
+MAP PASS 34
+degree 34 prec 112 cells 14791 classes [24, 102, 1234]
+FULL PASS 14791 20114361 (0.9852097905176106, (-172, 29, 0, 0)) Counter({8: 12786, 4: 1723, 2: 249, 1: 24, 0: 9})
+degree 34 C times ratio [4444481.138 +/- 3.57e-4] min B [4.298867642e-8 +/- 7.10e-19] upper ratio [23261939.73 +/- 6.75e-4]
+
+Degree 36
+circle [1.120000 +/- 3e-11] PASS
+circle [1.001000 +/- 3e-11] PASS
+sector and derivative PASS
+finite columns through 800 bound [4.36709725e-6 +/- 3.70e-15]
+analytic tails and contraction PASS
+rho,s [3.62817440887444847252435657 +/- 3.24e-27] [0.799349398309281278877353040 +/- 4.28e-29]
+MAP PASS 36
+degree 36 prec 112 cells 16115 classes [24, 102, 1386]
+FULL PASS 16115 24364347 (0.9898707377336978, (-179, 28, 0, 0)) Counter({8: 13434, 4: 2416, 2: 237, 1: 23, 0: 5})
+degree 36 C times ratio [4312976.037 +/- 5.24e-5] min B [4.232570668e-8 +/- 2.79e-18] upper ratio [23626303.69 +/- 4.42e-4]
+
+Degree 38
+circle [1.120000 +/- 3e-11] PASS
+circle [1.001000 +/- 3e-11] PASS
+sector and derivative PASS
+finite columns through 800 bound [7.45055944e-6 +/- 4.33e-15]
+analytic tails and contraction PASS
+rho,s [3.65005430847524093641186677 +/- 2.40e-27] [0.806865526457882575339451492 +/- 3.66e-28]
+MAP PASS 38
+degree 38 prec 112 cells 17163 classes [24, 102, 1546]
+FULL PASS 17163 28694866 (0.9902423613055548, (-190, 30, 0, 0)) Counter({8: 16231, 4: 783, 2: 147, 1: 2})
+degree 38 C times ratio [5025447.047 +/- 3.24e-4] min B [3.477946508e-8 +/- 1.24e-18] upper ratio [28752598.63 +/- 1.35e-3]
+
+Degree 40
+circle [1.120000 +/- 3e-11] PASS
+circle [1.001000 +/- 3e-11] PASS
+sector and derivative PASS
+finite columns through 800 bound [2.68664163e-5 +/- 4.73e-14]
+analytic tails and contraction PASS
+rho,s [3.67039263352295804389276174 +/- 6.56e-29] [0.813744965074961856804548334 +/- 4.21e-29]
+MAP PASS 40
+degree 40 prec 112 cells 18487 classes [24, 102, 1714]
+FULL PASS 18487 34014296 (0.9904325326854092, (-196, 32, 0, 0)) Counter({8: 17422, 4: 859, 2: 195, 1: 11})
+degree 40 C times ratio [4761289.585 +/- 4.50e-4] min B [3.521408676e-8 +/- 2.67e-18] upper ratio [28397726.36 +/- 2.75e-3]
+
+Degree 42
+circle [1.120000 +/- 3e-11] PASS
+circle [1.001000 +/- 3e-11] PASS
+sector and derivative PASS
+finite columns through 800 bound [4.06463802e-5 +/- 6.37e-15]
+analytic tails and contraction PASS
+rho,s [3.68934829995533429139337067 +/- 3.68e-27] [0.820066583716163601676797972 +/- 4.96e-28]
+MAP PASS 42
+degree 42 prec 112 cells 20174 classes [24, 102, 1890]
+FULL PASS 20174 40668850 (0.9940078009809908, (-204, 32, 0, 0)) Counter({8: 18784, 4: 1090, 2: 281, 1: 19})
+degree 42 C times ratio [4728404.667 +/- 3.63e-4] min B [3.407414460e-8 +/- 1.0e-21] upper ratio [29347765.34 +/- 3.47e-3]
+
+Degree 44
+circle [1.120000 +/- 3e-11] PASS
+circle [1.001000 +/- 3e-11] PASS
+sector and derivative PASS
+finite columns through 800 bound [5.89018272e-5 +/- 6.65e-15]
+analytic tails and contraction PASS
+rho,s [3.70705903842562362739411866 +/- 3.13e-27] [0.825896582087316225021177076 +/- 4.65e-28]
+MAP PASS 44
+degree 44 prec 112 cells 21622 classes [24, 102, 2074]
+FULL PASS 21622 47566329 (0.9952199666552624, (-208, 32, 0, 0)) Counter({8: 20047, 4: 1242, 2: 305, 1: 28})
+degree 44 C times ratio [4552241.492 +/- 3.87e-4] min B [3.406475783e-8 +/- 2.27e-18] upper ratio [29355852.31 +/- 2.94e-3]
+
+Degree 46
+circle [1.120000 +/- 3e-11] PASS
+circle [1.001000 +/- 3e-11] PASS
+sector and derivative PASS
+finite columns through 800 bound [8.41059184e-5 +/- 8.89e-15]
+analytic tails and contraction PASS
+rho,s [3.72364479638736195437318101 +/- 1.69e-28] [0.831290960884617541369114163 +/- 6.23e-29]
+MAP PASS 46
+degree 46 prec 112 cells 23392 classes [24, 102, 2266]
+FULL PASS 23392 55951445 (0.9933634727244267, (-219, 32, 0, 0)) Counter({8: 21050, 4: 1935, 2: 337, 1: 61, 0: 9})
+degree 46 C times ratio [4649039.459 +/- 4.98e-5] min B [3.215109422e-8 +/- 1.62e-18] upper ratio [31103140.48 +/- 5.00e-3]
+
+Degree 48
+circle [1.120000 +/- 3e-11] PASS
+circle [1.001000 +/- 3e-11] PASS
+sector and derivative PASS
+finite columns through 800 bound [0.000115057932 +/- 4.37e-13]
+analytic tails and contraction PASS
+rho,s [3.73921051332471384638129802 +/- 1.74e-27] [0.836297431537624700383142895 +/- 3.56e-28]
+MAP PASS 48
+degree 48 prec 112 cells 25305 classes [24, 102, 2466]
+FULL PASS 25305 65588181 (0.995086741208862, (-228, 32, 0, 0)) Counter({8: 23336, 4: 1849, 2: 95, 1: 25})
+degree 48 C times ratio [4842750.106 +/- 2.25e-4] min B [2.979093539e-8 +/- 2.31e-18] upper ratio [33567257.52 +/- 2.53e-3]
+
+Degree 50
+circle [1.120000 +/- 3e-11] PASS
+circle [1.001000 +/- 3e-11] PASS
+sector and derivative PASS
+finite columns through 800 bound [0.000157064360 +/- 1.51e-13]
+analytic tails and contraction PASS
+rho,s [3.75384839659631037897109333 +/- 3.65e-27] [0.840956909051831667217606736 +/- 4.11e-28]
+MAP PASS 50
+degree 50 prec 112 cells 26140 classes [24, 102, 2674]
+FULL PASS 26140 73189482 (0.9951914117955208, (0, 19, 0, 1)) Counter({8: 23526, 4: 2367, 2: 196, 1: 51})
+degree 50 C times ratio [4548560.292 +/- 1.88e-4] min B [3.065244786e-8 +/- 2.03e-18] upper ratio [32623821.90 +/- 4.90e-3]
+
+Degree 52
+circle [1.120000 +/- 3e-11] PASS
+circle [1.001000 +/- 3e-11] PASS
+sector and derivative PASS
+finite columns through 800 bound [0.000206483997 +/- 3.69e-13]
+analytic tails and contraction PASS
+rho,s [3.76763979781173967103865096 +/- 1.77e-27] [0.845304691068468753291553087 +/- 3.08e-28]
+MAP PASS 52
+degree 52 prec 112 cells 28104 classes [24, 102, 2890]
+FULL PASS 28104 84758990 (0.9961817089656226, (-200, 96, 0, 0)) Counter({8: 26383, 4: 1288, 2: 392, 1: 39, 0: 2})
+degree 52 C times ratio [4469385.321 +/- 2.92e-4] min B [3.018293781e-8 +/- 2.55e-18] upper ratio [33131301.08 +/- 7.37e-4]
+
+Degree 54
+circle [1.120000 +/- 3e-11] PASS
+circle [1.001000 +/- 3e-11] PASS
+sector and derivative PASS
+finite columns through 800 bound [0.000270150820 +/- 2.46e-13]
+analytic tails and contraction PASS
+rho,s [3.78065676814275623673320057 +/- 1.92e-27] [0.849371397952422514585222981 +/- 3.65e-28]
+MAP PASS 54
+degree 54 prec 112 cells 30021 classes [24, 102, 3114]
+FULL PASS 30021 97265201 (0.997177852858989, (-158, 106, 0, 0)) Counter({8: 27653, 4: 2104, 2: 222, 1: 39, 0: 3})
+degree 54 C times ratio [5471787.297 +/- 9.94e-5] min B [2.387938423e-8 +/- 4.62e-18] upper ratio [41877126.75 +/- 3.42e-3]
+
+Degree 56
+circle [1.120000 +/- 3e-11] PASS
+circle [1.001000 +/- 3e-11] PASS
+sector and derivative PASS
+finite columns through 800 bound [0.000343224889 +/- 1.59e-13]
+analytic tails and contraction PASS
+rho,s [3.79296335426434789942469998 +/- 4.84e-28] [0.853183728902739026530689474 +/- 4.04e-28]
+MAP PASS 56
+degree 56 prec 112 cells 32262 classes [24, 102, 3346]
+FULL PASS 32262 112010660 (0.9978509324555125, (8, 9, 0, 1)) Counter({8: 30716, 4: 1352, 2: 182, 1: 12})
+degree 56 C times ratio [5704153.658 +/- 1.09e-4] min B [2.220986891e-8 +/- 2.69e-18] upper ratio [45025029.37 +/- 4.40e-3]
+
+Degree 58
+circle [1.120000 +/- 3e-11] PASS
+circle [1.001000 +/- 3e-11] PASS
+sector and derivative PASS
+finite columns through 800 bound [0.000634986452 +/- 2.15e-15]
+analytic tails and contraction PASS
+rho,s [3.80461668366665462358548905 +/- 2.54e-27] [0.856765075005127566953575759 +/- 3.30e-28]
+MAP PASS 58
+degree 58 prec 112 cells 34167 classes [24, 102, 3586]
+FULL PASS 34167 126824717 (0.9983942284620427, (-8, 9, 0, 1)) Counter({8: 31713, 4: 1975, 2: 436, 1: 36, 0: 7})
+degree 58 C times ratio [5534131.787 +/- 9.27e-5] min B [2.221705451e-8 +/- 3.87e-18] upper ratio [45010467.04 +/- 3.50e-3]
+
+Degree 60
+circle [1.120000 +/- 3e-11] PASS
+circle [1.001000 +/- 3e-11] PASS
+sector and derivative PASS
+finite columns through 800 bound [0.000777099721 +/- 3.42e-13]
+analytic tails and contraction PASS
+rho,s [3.81566787802153143396147013 +/- 2.48e-27] [0.860136020014803105983664851 +/- 1.22e-28]
+MAP PASS 60
+degree 60 prec 112 cells 36259 classes [24, 102, 3834]
+FULL PASS 36259 143582290 (0.9995076629554422, (-7, 8, 0, 1)) Counter({8: 33616, 4: 2282, 2: 311, 1: 48, 0: 2})
+degree 60 C times ratio [6079832.996 +/- 1.25e-4] min B [1.964407709e-8 +/- 2.06e-18] upper ratio [50905929.33 +/- 4.15e-4]
+
+Degree 62
+circle [1.120000 +/- 3e-11] PASS
+circle [1.001000 +/- 3e-11] PASS
+sector and derivative PASS
+finite columns through 800 bound [0.000939034127 +/- 4.25e-13]
+analytic tails and contraction PASS
+rho,s [3.82616282545689869655728243 +/- 3.85e-27] [0.863314752275626480554489202 +/- 3.78e-28]
+MAP PASS 62
+degree 62 prec 112 cells 37878 classes [24, 102, 4090]
+FULL PASS 37878 159690110 (0.9998926070732571, (2, 24, 0, 1)) Counter({8: 36420, 4: 1235, 2: 209, 1: 14})
+degree 62 C times ratio [7569530.441 +/- 1.75e-4] min B [1.533935604e-8 +/- 4.32e-18] upper ratio [65191784.92 +/- 3.42e-3]

@@ -1,0 +1,1 @@
+{'loss_groups': 8200, 'support_rows': 5905, 'pairs': 48421000, 'chart_arithmetic': '120-bit fixed-point outward integer intervals', 'source': 'Only boxes, accepted areas, and slit endpoints read; all chi and T values independently recomputed', 'elapsed_seconds': 1.7324018478393555}

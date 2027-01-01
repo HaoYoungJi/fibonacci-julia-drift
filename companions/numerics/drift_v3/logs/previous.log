@@ -1,0 +1,39 @@
+files h48.txt
+trajectories 250 blocks 20000000 sum r 18028135 net -21971865 drift -1.09859325
+SE across trajectories 0.00041893259400921904
+by quarter [-1.0986222, -1.0975972, -1.0981946, -1.099959]
+largest r 62
+[ 0,  1)  n=  8695111  p=0.434755550  contribution=-0.869511100
+[ 1,  2)  n=  9416211  p=0.470810550  contribution=-0.470810550
+[ 2,  3)  n=   734961  p=0.036748050  contribution=+0.000000000
+[ 3, 10)  n=   973426  p=0.048671300  contribution=+0.134449400
+[10, 20)  n=   161748  p=0.008087400  contribution=+0.086910200
+[20, 40)  n=    18315  p=0.000915750  contribution=+0.019894800
+[40,501)  n=      228  p=0.000011400  contribution=+0.000474000
+[ 3,501)  n=  1153717  p=0.057685850  contribution=+0.241728400
+files h64.txt
+trajectories 250 blocks 20000000 sum r 18033545 net -21966455 drift -1.09832275
+SE across trajectories 0.000437551485496095
+by quarter [-1.0983986, -1.0974696, -1.0986576, -1.0987652]
+largest r 68
+[ 0,  1)  n=  8699652  p=0.434982600  contribution=-0.869965200
+[ 1,  2)  n=  9411310  p=0.470565500  contribution=-0.470565500
+[ 2,  3)  n=   734102  p=0.036705100  contribution=+0.000000000
+[ 3, 10)  n=   974486  p=0.048724300  contribution=+0.134655000
+[10, 20)  n=   161754  p=0.008087700  contribution=+0.086986750
+[20, 40)  n=    18462  p=0.000923100  contribution=+0.020078500
+[40,501)  n=      234  p=0.000011700  contribution=+0.000487700
+[ 3,501)  n=  1154936  p=0.057746800  contribution=+0.242207950
+files h48.txt h64.txt
+trajectories 500 blocks 40000000 sum r 36061680 net -43938320 drift -1.098458
+SE across trajectories 0.0003026413191156689
+by quarter [-1.0985104, -1.0975334, -1.0984261, -1.0993621]
+largest r 68
+[ 0,  1)  n= 17394763  p=0.434869075  contribution=-0.869738150
+[ 1,  2)  n= 18827521  p=0.470688025  contribution=-0.470688025
+[ 2,  3)  n=  1469063  p=0.036726575  contribution=+0.000000000
+[ 3, 10)  n=  1947912  p=0.048697800  contribution=+0.134552200
+[10, 20)  n=   323502  p=0.008087550  contribution=+0.086948475
+[20, 40)  n=    36777  p=0.000919425  contribution=+0.019986650
+[40,501)  n=      462  p=0.000011550  contribution=+0.000480850
+[ 3,501)  n=  2308653  p=0.057716325  contribution=+0.241968175
